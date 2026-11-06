@@ -1,6 +1,8 @@
 # Package — estimation_module
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Rôle et statut
 
@@ -35,7 +37,7 @@ Identifier la question de mesure, corriger les unités et timestamps, isoler les
 
 ## Dépendances déclarées dans le manifeste
 
-Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. Les groupes à installer sont dans [Installation Minos](Installation-Minos).
+Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
 
 | Catégorie | Dépendance |
 |---|---|
@@ -51,8 +53,8 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 
 | Commande | Module ciblé | Présence du module source |
 |---|---|---|
-| `ros2 run estimation_module covariance` | `estimation_module.covariance_matrix_test:main` | Présent; runtime à vérifier |
-| `ros2 run estimation_module pass_through_ekf` | `estimation_module.pass_through_ekf:main` | Présent; runtime à vérifier |
+| `ros2 run estimation_module covariance` | `estimation_module.covariance_matrix_test:main` | Présent; imports/exécution à vérifier |
+| `ros2 run estimation_module pass_through_ekf` | `estimation_module.pass_through_ekf:main` | Présent; imports/exécution à vérifier |
 
 ## Launchs présents
 
@@ -61,11 +63,11 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 | `ekf.launch.py` | `ros2 launch estimation_module ekf.launch.py --show-args` |
 | `tf_publisher.launch.py` | `ros2 launch estimation_module tf_publisher.launch.py --show-args` |
 
-Les valeurs déclarées et leurs lignes source sont recensées dans [Référence des launchs](Reference-launchs). Une commande d’inspection peut échouer si une dépendance ou ressource manque déjà au chargement du launch.
+Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
 
-## Interfaces créées par les modules Python locaux
+## Interfaces déclarées dans les modules Python locaux
 
-Lecture statique des appels actifs; les launchs peuvent renommer les nœuds et remapper les topics. Les dépendances externes lancées ne sont pas développées dans cette table.
+Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
 
 | Sens | Type dans le code | Nom dans le code | Source |
 |---|---|---|---|
@@ -81,15 +83,16 @@ Lecture statique des appels actifs; les launchs peuvent renommer les nœuds et r
 
 ## Fichiers sources de référence
 
-Chemins relatifs au workspace d’origine. Les fichiers volumineux de meshes et les bibliothèques tierces incluses ne sont pas recopiés dans le wiki.
+Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
 
-| Chemin | Fonction du fichier |
+| Chemin | Fonction |
 |---|---|
-| `src/estimation_module/config/ekf.yaml` | Paramètres/configuration |
-| `src/estimation_module/estimation_module/covariance_matrix_test.py` | Implémentation ou ressource du package |
-| `src/estimation_module/estimation_module/pass_through_ekf.py` | Implémentation ou ressource du package |
-| `src/estimation_module/launch/ekf.launch.py` | Composition de nœuds et arguments |
-| `src/estimation_module/launch/tf_publisher.launch.py` | Composition de nœuds et arguments |
-| `src/estimation_module/package.xml` | Manifeste, nom ROS et dépendances |
-| `src/estimation_module/setup.cfg` | Emplacement des scripts installés |
-| `src/estimation_module/setup.py` | Installation Python, ressources et entry points |
+| `src/estimation_module/config/ekf.yaml` | Configuration |
+| `src/estimation_module/estimation_module/__init__.py` | Implémentation ou ressource |
+| `src/estimation_module/estimation_module/covariance_matrix_test.py` | Implémentation ou ressource |
+| `src/estimation_module/estimation_module/pass_through_ekf.py` | Implémentation ou ressource |
+| `src/estimation_module/launch/ekf.launch.py` | Composition, arguments, remappings |
+| `src/estimation_module/launch/tf_publisher.launch.py` | Composition, arguments, remappings |
+| `src/estimation_module/package.xml` | Manifeste et dépendances déclarées |
+| `src/estimation_module/setup.cfg` | Configuration |
+| `src/estimation_module/setup.py` | Installation / compilation |

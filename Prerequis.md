@@ -1,6 +1,8 @@
 # Prérequis et conventions
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Plateforme visée
 

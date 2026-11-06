@@ -1,52 +1,61 @@
 # Package — minos_bringup
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
 
-## Rôle et utilisation
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-Point d’entrée du projet : assemble les packages sans implémenter lui-même l’odométrie, le SLAM ou la navigation. Choisir `robot.launch.py` pour le réel et `sim.launch.py` pour Gazebo. Les deux lancent le même EKF principal mais utilisent des capteurs et fichiers RTAB-Map différents.
+## Rôle et points d’entrée
+
+Assemble les autres packages. **`robot.launch.py` est le vrai robot; `sim.launch.py` est Gazebo.** Les deux utilisent maintenant le même launch SLAM caméra et le même EKF roues/ICP/IMU, avec des topics capteurs et une horloge différents.
 
 | Launch | Fonction |
 |---|---|
-| `robot.launch.py` | Description, pilotes, hardware, EKF, SLAM, Nav2, téléop, mux et RViz selon arguments |
-| `sim.launch.py` | Description/Gazebo, EKF, SLAM caméra, Nav2, téléop et RViz principal |
-| `twist_mux.launch.py` | Une instance du mux avec fichier de configuration sélectionnable |
-| `rviz.launch.py` | RViz + reconstruction du nuage RGB-D `/voxel_cloud` |
-| `tf_tree.launch.py` | Modèle et joint_state_publisher optionnel pour inspection TF |
+| `robot.launch.py` | Modèle, pilotes, PLC/modes/roues, EKF, SLAM caméra/ICP, Nav2, mux, RViz |
+| `sim.launch.py` | Gazebo/modèle/bridge, EKF, SLAM caméra/ICP, Nav2, mux, RViz |
+| `twist_mux.launch.py` | Mux avec YAML sélectionnable, sortie `/cmd_vel` |
+| `rviz.launch.py` | RViz et reconstruction RGB-D `/voxel_cloud` |
+| `tf_tree.launch.py` | Inspection du modèle/TF, articulation de démonstration optionnelle |
 
-```bash
-ros2 launch minos_bringup robot.launch.py --show-args
-ros2 launch minos_bringup sim.launch.py --show-args
-```
-
-## Arguments à connaître
+## Défauts importants
 
 | Argument | Simulation | Réel |
 |---|---|---|
 | `navigation` | true | false |
 | `rtabmap` | true | true |
 | `teleop` | false | false |
+| `twist_mux` | true | true |
 | Interface principale | `main_rviz=true` | `rviz=false` |
 | `localization` | false : cartographie | false : cartographie |
-| `database_path` | Base par monde | Base `minos_real.db` |
+| `database_path` | `minos_sim_<world>.db` | `minos_real.db` |
 
-Le réel expose aussi `lidar`, `camera`, `imu`, `hardware` et `twist_mux`, tous true. Il n’expose pas un bouton pour couper l’EKF. `localization` choisit le mode RTAB-Map et n’est pas le bouton du package d’estimation.
+Le réel expose aussi `camera`, `lidar`, `imu`, `hardware`, tous true. L’EKF est inclus sans interrupteur dédié. `localization` est le mode RTAB-Map, pas le lancement de l’EKF.
 
-## Fichiers et comportements importants
+## Caméra et odométrie
 
-Les deux bringups créent `~/Minos/src/minos_navigation/maps` lors de leur chargement. Ce chemin est codé indépendamment du workspace courant. `database_path` permet de choisir un autre fichier, mais son dossier parent doit exister. Le workspace `~/Minos` est donc la convention des procédures.
+Les deux parents incluent `rtabmap_cam.launch.py` avec `visual_odometry=false`, `icp_odometry=true` et `odom_topic=/odometry/filtered`. Le nœud ICP publie `/icp_odom` pour l’EKF. Le réel transmet les topics RealSense; la simulation ceux du bridge.
 
-`robot.launch.py` passe des noms d’images au fichier RTAB LiDAR, alors que ses déclarations et souscriptions caméra sont commentées. Ces arguments ne réactivent pas la caméra dans le SLAM réel. L’image peut néanmoins servir au panneau/nuage et à la surveillance du hardware.
+`camera=false` désactive le pilote réel, mais ne sélectionne pas `rtabmap.launch.py`. `lidar=false` ne modifie pas non plus `subscribe_scan=true` transmis au SLAM. Pour un profil sans caméra, utiliser [les lancements séparés documentés](Camera-et-ICP) ou adapter explicitement le parent.
 
-## Limites et vérification
+## Cartes et interfaces de launch
 
-La téléop complète peut créer un deuxième mux en réel et force le temps simulé. En simulation sans téléop, aucun mux n’est démarré par ce parent. Le launch `tf_tree` ne doit pas ajouter un joint_state_publisher aux messages déjà fournis par Gazebo ou le hardware. La fiche [État du code](Etat-du-code) et les guides [Simulation](Simulation)/[Robot réel](Robot-reel) précisent les parcours de validation.
+Les deux parents créent `~/Minos/src/minos_navigation/maps` au chargement. Aucune `.db` n’est livrée. Le dossier d’une base personnalisée doit exister et une localisation nécessite un fichier cartographié non vide.
 
-Un ancien README dit que `rtabmap` est false au lancement réel et utilise `rviz` pour la simulation; les valeurs ci-dessus sont celles du source transmis. Le package déclare plusieurs dépendances locales mais pas tous les pilotes hardware qu’il inclut : [Installation](Installation-Minos).
+```bash
+ros2 launch minos_bringup robot.launch.py --show-args
+ros2 launch minos_bringup sim.launch.py --show-args
+```
+
+Les paramètres optionnels des enfants ne sont pas tous transmis par le parent. Par exemple `icp_odometry=true` est explicitement imposé; un argument ajouté à la CLI du parent ne constitue pas un remplacement documenté de cette valeur.
+
+## Limites actuelles
+
+Le mux principal écoute `/cmd_vel_nav_safe`. Il est maintenant indépendant de la téléop en simulation. `teleop=true` peut pourtant créer un deuxième mux, car la téléop complète garde son nœud et impose le temps simulé. Utiliser `teleop=false` avec un launch joystick séparé pour conserver le mux du bringup.
+
+Les anciens README ne reflètent pas tous ces défauts de paramètres. Les pilotes effectivement inclus ne sont pas tous déclarés dans le manifeste; suivre [Installation](Installation-Minos). Le launch TF d’inspection ne doit pas concurrencer les `/joint_states` de Gazebo ou du hardware.
 
 ## Dépendances déclarées dans le manifeste
 
-Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. Les groupes à installer sont dans [Installation Minos](Installation-Minos).
+Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
 
 | Catégorie | Dépendance |
 |---|---|
@@ -63,7 +72,7 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 
 ## Exécutables installés ou déclarés
 
-Aucun exécutable autonome propre à ce package; ressources de launch/configuration, interfaces ou plugin selon son rôle décrit plus haut.
+Aucun entry point Python. Les exécutables C++/plugins et commandes applicables sont décrits plus haut.
 
 ## Launchs présents
 
@@ -75,20 +84,28 @@ Aucun exécutable autonome propre à ce package; ressources de launch/configurat
 | `tf_tree.launch.py` | `ros2 launch minos_bringup tf_tree.launch.py --show-args` |
 | `twist_mux.launch.py` | `ros2 launch minos_bringup twist_mux.launch.py --show-args` |
 
-Les valeurs déclarées et leurs lignes source sont recensées dans [Référence des launchs](Reference-launchs). Une commande d’inspection peut échouer si une dépendance ou ressource manque déjà au chargement du launch.
+Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
+
+## Interfaces déclarées dans les modules Python locaux
+
+Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
+
+Les interfaces C++ ou celles des composants externes sont décrites dans le contrat fonctionnel ci-dessus et dans [Topics et interfaces](Topics-et-interfaces).
 
 ## Fichiers sources de référence
 
-Chemins relatifs au workspace d’origine. Les fichiers volumineux de meshes et les bibliothèques tierces incluses ne sont pas recopiés dans le wiki.
+Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
 
-| Chemin | Fonction du fichier |
+| Chemin | Fonction |
 |---|---|
-| `src/minos_bringup/config/twist_mux.yaml` | Paramètres/configuration |
-| `src/minos_bringup/launch/robot.launch.py` | Composition de nœuds et arguments |
-| `src/minos_bringup/launch/rviz.launch.py` | Composition de nœuds et arguments |
-| `src/minos_bringup/launch/sim.launch.py` | Composition de nœuds et arguments |
-| `src/minos_bringup/launch/tf_tree.launch.py` | Composition de nœuds et arguments |
-| `src/minos_bringup/launch/twist_mux.launch.py` | Composition de nœuds et arguments |
-| `src/minos_bringup/package.xml` | Manifeste, nom ROS et dépendances |
-| `src/minos_bringup/setup.cfg` | Emplacement des scripts installés |
-| `src/minos_bringup/setup.py` | Installation Python, ressources et entry points |
+| `src/minos_bringup/config/twist_mux.yaml` | Configuration |
+| `src/minos_bringup/launch/robot.launch.py` | Composition, arguments, remappings |
+| `src/minos_bringup/launch/rviz.launch.py` | Composition, arguments, remappings |
+| `src/minos_bringup/launch/sim.launch.py` | Composition, arguments, remappings |
+| `src/minos_bringup/launch/tf_tree.launch.py` | Composition, arguments, remappings |
+| `src/minos_bringup/launch/twist_mux.launch.py` | Composition, arguments, remappings |
+| `src/minos_bringup/minos_bringup/__init__.py` | Implémentation ou ressource |
+| `src/minos_bringup/package.xml` | Manifeste et dépendances déclarées |
+| `src/minos_bringup/rviz/minos.rviz` | Implémentation ou ressource |
+| `src/minos_bringup/setup.cfg` | Configuration |
+| `src/minos_bringup/setup.py` | Installation / compilation |

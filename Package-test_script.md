@@ -1,6 +1,8 @@
 # Package — test_script
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Rôle
 
@@ -43,7 +45,7 @@ Les objets de messages sont initialisés même avant la première mesure; le tes
 
 ## Dépendances déclarées dans le manifeste
 
-Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. Les groupes à installer sont dans [Installation Minos](Installation-Minos).
+Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
 
 | Catégorie | Dépendance |
 |---|---|
@@ -62,12 +64,18 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 
 | Commande | Module ciblé | Présence du module source |
 |---|---|---|
-| `ros2 run test_script quaternion_2_eueler` | `test_script.quaternion_2_eueler:main` | Présent; runtime à vérifier |
-| `ros2 run test_script ekf_residue_tester` | `test_script.ekf_residue_tester:main` | Présent; runtime à vérifier |
+| `ros2 run test_script quaternion_2_eueler` | `test_script.quaternion_2_eueler:main` | Présent; imports/exécution à vérifier |
+| `ros2 run test_script ekf_residue_tester` | `test_script.ekf_residue_tester:main` | Présent; imports/exécution à vérifier |
 
-## Interfaces créées par les modules Python locaux
+## Launchs présents
 
-Lecture statique des appels actifs; les launchs peuvent renommer les nœuds et remapper les topics. Les dépendances externes lancées ne sont pas développées dans cette table.
+Aucun launch propre dans ce package.
+
+Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
+
+## Interfaces déclarées dans les modules Python locaux
+
+Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
 
 | Sens | Type dans le code | Nom dans le code | Source |
 |---|---|---|---|
@@ -75,21 +83,22 @@ Lecture statique des appels actifs; les launchs peuvent renommer les nœuds et r
 | Souscription | `AccelWithCovarianceStamped` | `/accel/filtered` | `src/test_script/test_script/ekf_residue_tester.py:54` |
 | Souscription | `Imu` | `/imu/data` | `src/test_script/test_script/ekf_residue_tester.py:55` |
 | Souscription | `Odometry` | `/odom` | `src/test_script/test_script/ekf_residue_tester.py:56` |
-| Service | `Empty` | `get_stats` | `src/test_script/test_script/ekf_residue_tester.py:58` |
+| Serveur service | `Empty` | `get_stats` | `src/test_script/test_script/ekf_residue_tester.py:58` |
 | Publication | `Point` | `euler_angle` | `src/test_script/test_script/quaternion_2_eueler.py:35` |
 | Souscription | `Imu` | `/imu/data` | `src/test_script/test_script/quaternion_2_eueler.py:37` |
 
 ## Fichiers sources de référence
 
-Chemins relatifs au workspace d’origine. Les fichiers volumineux de meshes et les bibliothèques tierces incluses ne sont pas recopiés dans le wiki.
+Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
 
-| Chemin | Fonction du fichier |
+| Chemin | Fonction |
 |---|---|
-| `src/test_script/package.xml` | Manifeste, nom ROS et dépendances |
-| `src/test_script/setup.cfg` | Emplacement des scripts installés |
-| `src/test_script/setup.py` | Installation Python, ressources et entry points |
-| `src/test_script/test_script/ekf_residue_tester.py` | Implémentation ou ressource du package |
-| `src/test_script/test_script/ekf_valid.py` | Implémentation ou ressource du package |
-| `src/test_script/test_script/generate_noise.py` | Implémentation ou ressource du package |
-| `src/test_script/test_script/quaternion_2_eueler.py` | Implémentation ou ressource du package |
-| `src/test_script/test_script/welford.py` | Implémentation ou ressource du package |
+| `src/test_script/package.xml` | Manifeste et dépendances déclarées |
+| `src/test_script/setup.cfg` | Configuration |
+| `src/test_script/setup.py` | Installation / compilation |
+| `src/test_script/test_script/__init__.py` | Implémentation ou ressource |
+| `src/test_script/test_script/ekf_residue_tester.py` | Implémentation ou ressource |
+| `src/test_script/test_script/ekf_valid.py` | Implémentation ou ressource |
+| `src/test_script/test_script/generate_noise.py` | Implémentation ou ressource |
+| `src/test_script/test_script/quaternion_2_eueler.py` | Implémentation ou ressource |
+| `src/test_script/test_script/welford.py` | Implémentation ou ressource |

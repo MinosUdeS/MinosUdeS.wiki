@@ -1,6 +1,8 @@
 # Package — realsense_d415
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Rôle
 
@@ -33,7 +35,7 @@ Le Xacro publie `base_link → camera_link` et un frame optique générique; le 
 
 ## Dépendances déclarées dans le manifeste
 
-Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. Les groupes à installer sont dans [Installation Minos](Installation-Minos).
+Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
 
 | Catégorie | Dépendance |
 |---|---|
@@ -48,7 +50,7 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 
 ## Exécutables installés ou déclarés
 
-Aucun exécutable autonome propre à ce package; ressources de launch/configuration, interfaces ou plugin selon son rôle décrit plus haut.
+Aucun entry point Python. Les exécutables C++/plugins et commandes applicables sont décrits plus haut.
 
 ## Launchs présents
 
@@ -56,16 +58,23 @@ Aucun exécutable autonome propre à ce package; ressources de launch/configurat
 |---|---|
 | `rs_launch.py` | `ros2 launch realsense_d415 rs_launch.py --show-args` |
 
-Les valeurs déclarées et leurs lignes source sont recensées dans [Référence des launchs](Reference-launchs). Une commande d’inspection peut échouer si une dépendance ou ressource manque déjà au chargement du launch.
+Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
+
+## Interfaces déclarées dans les modules Python locaux
+
+Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
+
+Les interfaces C++ ou celles des composants externes sont décrites dans le contrat fonctionnel ci-dessus et dans [Topics et interfaces](Topics-et-interfaces).
 
 ## Fichiers sources de référence
 
-Chemins relatifs au workspace d’origine. Les fichiers volumineux de meshes et les bibliothèques tierces incluses ne sont pas recopiés dans le wiki.
+Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
 
-| Chemin | Fonction du fichier |
+| Chemin | Fonction |
 |---|---|
-| `src/realsense_d415/config/global_settings.yaml` | Paramètres/configuration |
-| `src/realsense_d415/launch/rs_launch.py` | Composition de nœuds et arguments |
-| `src/realsense_d415/package.xml` | Manifeste, nom ROS et dépendances |
-| `src/realsense_d415/setup.cfg` | Emplacement des scripts installés |
-| `src/realsense_d415/setup.py` | Installation Python, ressources et entry points |
+| `src/realsense_d415/config/global_settings.yaml` | Configuration |
+| `src/realsense_d415/launch/rs_launch.py` | Composition, arguments, remappings |
+| `src/realsense_d415/package.xml` | Manifeste et dépendances déclarées |
+| `src/realsense_d415/realsense_d415/__init__.py` | Implémentation ou ressource |
+| `src/realsense_d415/setup.cfg` | Configuration |
+| `src/realsense_d415/setup.py` | Installation / compilation |

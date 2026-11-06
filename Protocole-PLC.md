@@ -1,6 +1,8 @@
 # Protocole TCP entre ROS et le PLC
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Connexions et cadence
 
@@ -23,7 +25,7 @@ Format Python **`>iii`** : big endian, trois entiers signés 32 bits.
 | Arret_Urgence | 0 |
 | Stop | 1 |
 | Start | 2 |
-| Autonome, Manuel, Suiveur | 3 |
+| Autonome, Manuel | 3 |
 | État inconnu | 0 |
 
 Pour une commande `(v, w)`, les cibles par roue sont `vG=v−wL/2` et `vD=v+wL/2`. Une rampe limite les changements à 1,5 m/s² par roue, en utilisant un facteur commun. Le pas de temps est borné à 0,1 s. Si aucune commande n’a été reçue depuis 0,5 s, les cibles deviennent nulles; la rampe reste appliquée. L’ERPM est arrondi puis borné à ±100000 avant l’empaquetage.
@@ -63,3 +65,7 @@ Les messages moteur reçoivent le timestamp de réception côté ROS, pas un tim
 `fake_plc.py` simule un client TCP et émet bien des frames de 21 octets. Cependant, il décode les commandes comme **`>iiB` (9 octets)** alors que `plc_com` envoie `>iii` (12 octets). Il se désynchronise donc sur le flux sortant. Avant de l’utiliser comme test, corriger la longueur, le découpage et le format du décodeur ensemble. Il n’est pas déclaré dans les entry points ROS et se lance par `python3` dans un environnement d’essai isolé du PLC réel.
 
 Sources : `src/minos_hardware/minos_hardware/plc_com.py`, `config/constants.py`, `fake_plc.py`; schéma des messages dans [minos_interfaces](Package-minos_interfaces).
+
+## Mapping des modes de cette version
+
+Le mode Suiveur a été retiré du mapping d’émission. Un nom de mode inconnu utilise le code par défaut 0 dans `plc_com`. Les formats de trame, ports, signes et constantes physiques restent inchangés entre les deux archives.

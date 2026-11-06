@@ -1,6 +1,8 @@
 # Package — minos_navigation
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Rôle
 
@@ -34,11 +36,11 @@ Le launch RViz de ce package expose `voxel_cloud` et coupe son groupe launch lor
 
 ## Vérification avant usage
 
-Corriger le routage C03, confirmer le mux, les lifecycle et l’action, puis comparer les topics du contrôleur jusqu’au PLC/Gazebo. La configuration actuelle réutilise `/cmd_vel_nav` des deux côtés du collision monitor. Les réglages et tolérances ne peuvent pas réparer cette incohérence de topologie.
+Le circuit principal est le suivant : brut `/cmd_vel_nav`, lissé `/cmd_vel_smoothed`, surveillé `/cmd_vel_nav_safe`, puis mux `/cmd_vel`. Le contrôleur déclare maintenant `/odometry/filtered` comme odométrie. Confirmer mux, lifecycle, action, chemins docking/clavier et sortie jusqu’au PLC/Gazebo. Les deux branches de composition utilisent le même YAML.
 
 ## Dépendances déclarées dans le manifeste
 
-Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. Les groupes à installer sont dans [Installation Minos](Installation-Minos).
+Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
 
 | Catégorie | Dépendance |
 |---|---|
@@ -53,8 +55,8 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 
 | Commande | Module ciblé | Présence du module source |
 |---|---|---|
-| `ros2 run minos_navigation megageniale_demo` | `minos_navigation.megageniale_demo:main` | Présent; runtime à vérifier |
-| `ros2 run minos_navigation nav2_cancel_space` | `minos_navigation.nav2_cancel_space:main` | Présent; runtime à vérifier |
+| `ros2 run minos_navigation megageniale_demo` | `minos_navigation.megageniale_demo:main` | Présent; imports/exécution à vérifier |
+| `ros2 run minos_navigation nav2_cancel_space` | `minos_navigation.nav2_cancel_space:main` | Présent; imports/exécution à vérifier |
 
 ## Launchs présents
 
@@ -63,27 +65,30 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 | `navigation.launch.py` | `ros2 launch minos_navigation navigation.launch.py --show-args` |
 | `rviz.launch.py` | `ros2 launch minos_navigation rviz.launch.py --show-args` |
 
-Les valeurs déclarées et leurs lignes source sont recensées dans [Référence des launchs](Reference-launchs). Une commande d’inspection peut échouer si une dépendance ou ressource manque déjà au chargement du launch.
+Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
 
-## Interfaces créées par les modules Python locaux
+## Interfaces déclarées dans les modules Python locaux
 
-Lecture statique des appels actifs; les launchs peuvent renommer les nœuds et remapper les topics. Les dépendances externes lancées ne sont pas développées dans cette table.
+Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
 
 | Sens | Type dans le code | Nom dans le code | Source |
 |---|---|---|---|
+| Client action | `NavigateToPose` | `navigate_to_pose` | `src/minos_navigation/minos_navigation/megageniale_demo.py:17` |
 | Souscription | `String` | `/minos/state_request` | `src/minos_navigation/minos_navigation/megageniale_demo.py:21` |
+| Client service | `CancelGoal` | `f'{action}/_action/cancel_goal'` | `src/minos_navigation/minos_navigation/nav2_cancel_space.py:37` |
 
 ## Fichiers sources de référence
 
-Chemins relatifs au workspace d’origine. Les fichiers volumineux de meshes et les bibliothèques tierces incluses ne sont pas recopiés dans le wiki.
+Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
 
-| Chemin | Fonction du fichier |
+| Chemin | Fonction |
 |---|---|
-| `src/minos_navigation/config/nav2_params.yaml` | Paramètres/configuration |
-| `src/minos_navigation/launch/navigation.launch.py` | Composition de nœuds et arguments |
-| `src/minos_navigation/launch/rviz.launch.py` | Composition de nœuds et arguments |
-| `src/minos_navigation/minos_navigation/megageniale_demo.py` | Implémentation ou ressource du package |
-| `src/minos_navigation/minos_navigation/nav2_cancel_space.py` | Implémentation ou ressource du package |
-| `src/minos_navigation/package.xml` | Manifeste, nom ROS et dépendances |
-| `src/minos_navigation/setup.cfg` | Emplacement des scripts installés |
-| `src/minos_navigation/setup.py` | Installation Python, ressources et entry points |
+| `src/minos_navigation/config/nav2_params.yaml` | Configuration |
+| `src/minos_navigation/launch/navigation.launch.py` | Composition, arguments, remappings |
+| `src/minos_navigation/launch/rviz.launch.py` | Composition, arguments, remappings |
+| `src/minos_navigation/minos_navigation/__init__.py` | Implémentation ou ressource |
+| `src/minos_navigation/minos_navigation/megageniale_demo.py` | Implémentation ou ressource |
+| `src/minos_navigation/minos_navigation/nav2_cancel_space.py` | Implémentation ou ressource |
+| `src/minos_navigation/package.xml` | Manifeste et dépendances déclarées |
+| `src/minos_navigation/setup.cfg` | Configuration |
+| `src/minos_navigation/setup.py` | Installation / compilation |

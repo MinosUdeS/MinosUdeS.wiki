@@ -1,6 +1,8 @@
 # Package — sllidar_ros2
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Rôle
 
@@ -39,7 +41,7 @@ Pour une liaison série stable, préférer un chemin by-id ou des règles udev a
 
 ## Dépendances déclarées dans le manifeste
 
-Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. Les groupes à installer sont dans [Installation Minos](Installation-Minos).
+Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
 
 | Catégorie | Dépendance |
 |---|---|
@@ -50,8 +52,7 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 
 ## Exécutables installés ou déclarés
 
-- `ros2 run sllidar_ros2 sllidar_node` — cible CMake.
-- `ros2 run sllidar_ros2 sllidar_client` — cible CMake.
+Aucun entry point Python. Les exécutables C++/plugins et commandes applicables sont décrits plus haut.
 
 ## Launchs présents
 
@@ -82,39 +83,46 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 | `view_sllidar_s3_launch.py` | `ros2 launch sllidar_ros2 view_sllidar_s3_launch.py --show-args` |
 | `view_sllidar_t1_launch.py` | `ros2 launch sllidar_ros2 view_sllidar_t1_launch.py --show-args` |
 
-Les valeurs déclarées et leurs lignes source sont recensées dans [Référence des launchs](Reference-launchs). Une commande d’inspection peut échouer si une dépendance ou ressource manque déjà au chargement du launch.
+Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
+
+## Interfaces déclarées dans les modules Python locaux
+
+Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
+
+Les interfaces C++ ou celles des composants externes sont décrites dans le contrat fonctionnel ci-dessus et dans [Topics et interfaces](Topics-et-interfaces).
 
 ## Fichiers sources de référence
 
-Chemins relatifs au workspace d’origine. Les fichiers volumineux de meshes et les bibliothèques tierces incluses ne sont pas recopiés dans le wiki.
+Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
 
-| Chemin | Fonction du fichier |
+| Chemin | Fonction |
 |---|---|
-| `src/sllidar_ros2/CMakeLists.txt` | Cibles et installation CMake |
-| `src/sllidar_ros2/launch/sllidar_a1_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/sllidar_a2m12_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/sllidar_a2m7_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/sllidar_a2m8_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/sllidar_a3_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/sllidar_c1_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/sllidar_s1_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/sllidar_s1_tcp_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/sllidar_s2_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/sllidar_s2e_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/sllidar_s3_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/sllidar_t1_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_a1_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_a2m12_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_a2m7_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_a2m8_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_a3_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_c1_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_s1_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_s1_tcp_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_s2_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_s2e_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_s3_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/launch/view_sllidar_t1_launch.py` | Composition de nœuds et arguments |
-| `src/sllidar_ros2/package.xml` | Manifeste, nom ROS et dépendances |
-| `src/sllidar_ros2/src/sllidar_client.cpp` | Implémentation ou ressource du package |
-| `src/sllidar_ros2/src/sllidar_node.cpp` | Implémentation ou ressource du package |
+| `src/sllidar_ros2/CMakeLists.txt` | Installation / compilation |
+| `src/sllidar_ros2/launch/sllidar_a1_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/sllidar_a2m12_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/sllidar_a2m7_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/sllidar_a2m8_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/sllidar_a3_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/sllidar_c1_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/sllidar_s1_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/sllidar_s1_tcp_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/sllidar_s2_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/sllidar_s2e_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/sllidar_s3_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/sllidar_t1_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_a1_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_a2m12_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_a2m7_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_a2m8_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_a3_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_c1_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_s1_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_s1_tcp_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_s2_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_s2e_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_s3_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/launch/view_sllidar_t1_launch.py` | Composition, arguments, remappings |
+| `src/sllidar_ros2/package.xml` | Manifeste et dépendances déclarées |
+| `src/sllidar_ros2/rviz/sllidar_ros2.rviz` | Implémentation ou ressource |
+| `src/sllidar_ros2/src/sllidar_client.cpp` | Implémentation ou ressource |
+| `src/sllidar_ros2/src/sllidar_node.cpp` | Implémentation ou ressource |

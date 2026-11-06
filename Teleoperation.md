@@ -1,6 +1,8 @@
 # Téléopération au clavier et à la manette
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Choisir un seul chemin de commande
 
@@ -8,10 +10,10 @@
 |---|---|---|
 | Clavier Minos | `ros2 run minos_hardware key_controller` | Réel : `/cmd_vel_teleop`; si `/clock` détecté : `/cmd_vel` |
 | Clavier standard | `ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/cmd_vel_teleop` | `/cmd_vel_teleop` |
-| Manette | Launch `minos_teleop joystick.launch.py` après C01 | `/cmd_vel_joy` |
+| Manette | Launch `minos_teleop joystick.launch.py` | `/cmd_vel_joy` |
 | Mux autonome | `ros2 launch minos_bringup twist_mux.launch.py` | `/cmd_vel` |
 
-La téléopération complète `teleop.launch.py` crée elle-même un mux. Sur le réel, le bringup en crée déjà un par défaut. Il faut en conserver **une seule instance**. [C02](Etat-du-code) explique aussi l’horloge simulation forcée dans ce launch.
+La téléopération complète `teleop.launch.py` crée elle-même un mux. Les deux bringups en créent déjà un par défaut. Il faut en conserver **une seule instance**. Le launch téléop complet impose le temps simulé.
 
 ## Clavier Minos
 
@@ -19,12 +21,11 @@ Lancer le programme dans un terminal interactif ayant le focus. Les limites sont
 
 | Touche | Effet |
 |---|---|
-| W / S | Augmenter/diminuer la consigne x, bornée à ±0,6 m/s |
-| A / D | Augmenter/diminuer la rotation, bornée à ±0,8 rad/s |
+| W / S | Augmenter/diminuer la consigne x, bornée à ±0,25 m/s |
+| A / D | Augmenter/diminuer la rotation, bornée à ±0,3 rad/s |
 | Espace | Mettre les deux consignes à zéro |
 | P | Demande Manuel |
 | O | Demande Autonome |
-| I | Demande Suiveur via la chaîne clavier |
 | U | Demande Urgence |
 | Y | Demande fin d’urgence |
 | Ctrl+C | Quitter et tenter d’envoyer une commande nulle |
@@ -35,7 +36,7 @@ La détection de simulation se base sur le nombre de publishers de `/clock`, pas
 
 ## Manette
 
-Après la correction du nom de package dans `joystick.launch.py`, on peut démarrer uniquement les deux nœuds de joystick, et garder le mux du bringup :
+Le nom de package est corrigé dans cette archive. On peut démarrer uniquement les deux nœuds de joystick, et garder le mux du bringup :
 
 ```bash
 ros2 launch minos_teleop joystick.launch.py use_sim_time:=false
@@ -55,7 +56,7 @@ Le launch seul ne publie pas `/manuel_active`. Sur le réel, sélectionner Manue
 | Bouton turbo | index 5 |
 | Autorisation requise | oui |
 
-Les commandes de mode lues directement par la machine sont : A/index 0 → Autonome; B/index 1 → Manuel; X/index 2 → Suiveur; logo/index 8 → Urgence; Start/index 7 → fin d’urgence. Le code accède directement à ces indices : une manette produisant trop peu de boutons nécessite une adaptation.
+Les commandes de mode lues directement par la machine sont : A/index 0 → Autonome; B/index 1 → Manuel; logo/index 8 → Urgence; Start/index 7 → fin d’urgence. Le code accède directement à ces indices : une manette produisant trop peu de boutons nécessite une adaptation.
 
 ## Diagnostiquer une absence de mouvement
 
@@ -67,3 +68,9 @@ Les commandes de mode lues directement par la machine sont : A/index 0 → Auton
 6. Vérifier les deux connexions TCP et les retours moteurs.
 
 Ne pas publier directement sur `/cmd_vel_state_mach` pour faire disparaître un blocage de mode : cela contournerait la logique que l’on cherche à diagnostiquer.
+
+## Modes et routage actuels
+
+Suiveur et la touche I ont été retirés. Les boutons de vitesse enable/turbo 4/5 et les autres demandes de mode restent distincts. Avec `teleop=false`, le mux reste actif dans les deux bringups.
+
+Les deux fichiers mux prennent désormais `/cmd_vel_nav_safe` comme source navigation. Une manette qui publie continuellement, même une consigne nulle, peut conserver sa priorité sur Nav2 jusqu’à expiration. Examiner les sources actives avant d’attribuer une immobilité au contrôleur.

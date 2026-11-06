@@ -1,42 +1,54 @@
 # Périmètre, provenance et validation de la documentation
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Référence du code
 
 | Élément | Valeur |
 |---|---|
-| Archive source | `src(1).zip` |
-| SHA256 | `132c169919e4026ee09bdfbdf60ceff3c215725de88295eaf3022fe3e3971143` |
-| Fichiers dans l’archive | 375 |
-| Taille décompressée déclarée | 319834424 octets |
+| Archive source | `src(2).zip` |
+| SHA256 | `a54c315e12340f698f2003f277454f94ae28fce69cc4dd4e8c6241364db146ba` |
+| Fichiers dans le ZIP | 374 |
+| Taille décompressée déclarée | 295655013 octets |
 | Packages avec manifeste | 15 |
-| Branch/commit | Non disponibles dans l’archive |
-| Date de rédaction | 1er novembre 2026, heure de Montréal |
+| Fichiers Python | 112 |
+| Fichiers YAML | 15 |
+| Bases `.db` livrées | 0 |
+| Branche / commit | Non disponibles dans l’archive |
+| Analyse du code | 5 novembre 2026, heure de Montréal |
+| Révision de la structure du wiki | 6 novembre 2026, heure de Montréal |
 
-Le ZIP source n’a pas été modifié. Le livrable est un ensemble distinct de pages wiki, sans copie des meshes, bibliothèques constructeur ni fichiers de clés.
+Le ZIP source n’a pas été modifié. Ce livrable décrit la configuration logicielle de cette archive. Les meshes, SDK, bases et fichiers de clés ne sont pas recopiés dans le wiki.
 
-## Travail d’analyse
+## Comparaison et travail d’analyse
 
-Lecture des manifestes, installateurs Python/CMake, launchs, configurations actives, interfaces et implémentations des nœuds personnalisés. Distinction entre éléments déclarés, effectivement lancés et prototypes hors parcours principal. Vérification des commandes d’installation avec la documentation des projets concernés.
+Comparaison exacte des fichiers des deux ZIP : 358 inchangés, 16 modifiés, aucun ajouté, une base supprimée. Les [changements fonctionnels](Changements-version) ont été répercutés dans les procédures, les 15 fiches package, les schémas et les références.
 
-Une analyse syntaxique de **112 fichiers Python** de l’archive a relevé une erreur dans `minos_simulation_nav2/minos_simulation_nav2/controller/first_controller.py`, ligne 387. Les autres fichiers passent cette analyse syntaxique; cela ne garantit ni imports corrects, ni absence d’erreurs à l’exécution. Tous les YAML ont été parsés; les noms de paramètres erronés de l’EKF restent syntaxiquement valides.
-
-Les deux copies du Xacro principal ont le même SHA256 dans l’archive. Le protocole PLC a été relu en suivant les formats `struct`, les constantes de ports et le buffer, plutôt que les commentaires contradictoires.
+Lecture des manifestes/installateurs, launchs/configurations, interfaces et modules personnalisés. Les annexes de dépendances, entry points, interfaces Python, arguments de launch et valeurs YAML sont régénérées depuis le nouveau source. Les déclarations statiques ne prouvent pas qu’un composant est exécuté ou publie des données.
 
 ## Vérifications du livrable
 
-Vérification des liens internes, des pages de navigation, de la couverture des 15 packages, des références de fichiers sources, des clôtures de blocs de code et de la structure des tableaux. Les commandes Bash ont été soumises à une vérification de syntaxe sans exécuter les installations ou actions décrites.
+Le rapport joint `VALIDATION-DOCUMENTATION.json` recense les contrôles effectivement réalisés : liens internes, couverture des packages/launchs/YAML, références de chemins et lignes source, syntaxe des blocs Bash, couverture de la navigation et syntaxe du JavaScript du visualiseur. Les écrans de contrôle et fichiers intermédiaires ne font pas partie du wiki.
 
-## Ce qui reste à exécuter sur le projet
+Le lancement du navigateur automatisé a été bloqué par l’environnement de rédaction. Le contrôle du visualiseur repose donc sur la validation HTML/JSON/JavaScript, la correspondance des 52 pages incorporées, dont 49 logicielles et l’inspection des quatre schémas rendus. Les interactions bureau/mobile n’ont pas été réexécutées ici. La navigation a été adaptée à la structure Projet/Mécanique/Électrique/Logiciel; ses règles de classement sont vérifiées séparément, en plus de la syntaxe JavaScript.
 
-- Compilation sur une Ubuntu 24.04 équipée de ROS 2 Jazzy et des versions retenues.
-- Vérification des API `ros_gz`, launchs et plugins Nav2 de la machine.
-- Application/validation des corrections identifiées, séparément de ce livrable.
-- Essais de simulation avec capteurs, SLAM, carte sauvegardée et goal Nav2.
-- Confirmation du protocole et handshake avec le programme PLC réel.
-- Mesure des géométries et poses capteurs; vérification des signes, unités et délais.
-- Validation des arrêts et du comportement sur perte d’un composant selon la plateforme.
-- Ajout de la documentation UR/Nuketown quand les sources correspondantes seront disponibles.
+Le visualiseur est autonome : pages et schémas incorporés, recherche locale, navigation par page, copie des commandes et thèmes clair/sombre. Il s’ouvre hors ligne. Le ZIP Markdown utilise les liens et fichiers `_Sidebar.md`/`_Footer.md` de GitHub Wiki.
 
-Ces limites sont mentionnées ici pour rendre la documentation vérifiable. Les résultats de ces essais devront être ajoutés avec leur commit et versions; ils ne sont pas annoncés comme déjà réussis.
+## Essais à réaliser sur les machines Minos
+
+- Compilation sur Ubuntu 24.04/Jazzy avec les dépendances et API installées.
+- Mesure des fréquences, QoS et stamps des capteurs; calibration IMU et géométrie.
+- Essai ICP à l’arrêt, en mouvement et après perte/reprise; cohérence de l’EKF et des TF.
+- Cartographie, fermeture propre d’une base, sauvegarde puis localisation.
+- Vérification des commandes jusqu’au PLC/Gazebo, modes, arrêts et pertes de communication.
+- Confirmation du handshake et du comportement bas niveau avec le vrai programme PLC.
+- Adaptation/validation de la démo réelle et des prototypes nécessaires.
+
+Voir [Validation progressive](Validation-pas-a-pas). Aucun résultat de compilation ROS, de simulation, de réseau PLC ou d’essai physique n’est annoncé comme obtenu ici. Le programme PLC, l’intégration UR et le monde Nuketown ne sont pas fournis par cette archive.
+
+
+## Réorganisation par discipline
+
+Le nouvel accueil décrit le projet MINOS. L’ancien accueil et les pages techniques sont réunis sous Logiciel. Mécanique et Électrique sont des pages d’accueil à compléter. Les noms des pages techniques maintenues sont conservés pour préserver leurs URLs.

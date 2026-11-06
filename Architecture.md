@@ -1,65 +1,75 @@
 # Architecture logicielle et circulation des données
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Les couches du système
 
 | Couche | Packages | Responsabilité |
 |---|---|---|
-| Assemblage | `minos_bringup` | Choisir réel/simulation et composer les launchs |
-| Description et simulation | `minos_description` | Modèle Xacro, TF fixes, Gazebo, bridge |
-| Acquisition | `realsense_d415`, `tm_imu`, `sllidar_ros2` | Images, IMU et scans réels |
-| Interface bas niveau | `minos_hardware`, `minos_interfaces` | TCP PLC, états moteurs, machine d’états, odométrie |
-| Estimation | `minos_localization` | EKF, `/odometry/filtered`, TF `odom → base_footprint` |
-| Carte et localisation globale | `minos_rtabmap` | RTAB-Map, `/map`, TF `map → odom` |
-| Navigation | `minos_navigation` | Planification, contrôle, comportements, lissage, surveillance de collision |
-| Interaction | `minos_teleop`, `minos_rviz_panel` | Manette, sélection des commandes, panneau d’états |
-| Expérimentation | `minos_explorer`, `estimation_module`, `test_script` | Exploration et analyse de l’estimation |
+| Assemblage | `minos_bringup` | Composer réel/simulation, sélectionner les composants |
+| Modèle et simulation | `minos_description` | Xacro, TF fixes, Gazebo, bridge |
+| Acquisition réelle | `realsense_d415`, `tm_imu`, `sllidar_ros2` | Images, orientation/accélérations, scan |
+| Bas niveau | `minos_hardware`, `minos_interfaces` | TCP PLC, modes, états moteurs, odométrie roues |
+| Odométrie scan | `rtabmap_odom`, lancé par `minos_rtabmap` | Alignement des scans, `/icp_odom` |
+| Estimation locale | `minos_localization` | EKF, `/odometry/filtered`, `odom → base_footprint` |
+| Carte et correction globale | `minos_rtabmap` | RTAB-Map, `/map`, `map → odom` |
+| Navigation | `minos_navigation` | Planifier, suivre, lisser et filtrer les commandes Nav2 |
+| Interaction | `minos_teleop`, `minos_rviz_panel` | Manette, sélection de vitesse, interface d’état |
+| Expérimentation | `minos_explorer`, `estimation_module`, `test_script` | Exploration et analyse, hors bringup principal |
 
 ## Perception et estimation
 
 ```mermaid
 flowchart TD
-  Wheels["Roues réelles ou DiffDrive Gazebo"] --> Odom["/odom"]
-  IMU["IMU réelle ou simulée"] --> EKF["EKF minos_localization"]
+  Wheels["Roues ou DiffDrive Gazebo"] --> Odom["/odom"]
+  IMU["/imu/data"] --> EKF["EKF local"]
   Odom --> EKF
+  Scan["/scan"] --> ICP["icp_odometry /icp_odom"]
+  ICP --> EKF
   EKF --> Filtered["/odometry/filtered"]
   Filtered --> SLAM["RTAB-Map"]
-  Lidar["/scan"] --> SLAM
-  RGBD["Images RGB-D en simulation"] --> SLAM
-  SLAM --> Map["/map et map → odom"]
-  Filtered --> Nav["Nav2"]
-  Map --> Nav
-  Lidar --> Nav
+  Scan --> SLAM
+  RGBD["RGB-D réel ou simulé"] --> SLAM
+  SLAM --> Map["/map et correction map → odom"]
+  Map --> Nav["Nav2"]
+  Filtered --> Nav
 ```
 
-La caméra réelle est démarrée par défaut, mais le fichier RTAB-Map choisi par `robot.launch.py` désactive les souscriptions RGB-D. Son existence sur le robot ne suffit donc pas à conclure qu’elle contribue au SLAM réel. Elle alimente également la surveillance de la machine d’états et, avec RViz, un nuage de points séparé.
+Les deux bringups utilisent maintenant la variante caméra de RTAB-Map et activent l’ICP. L’odométrie visuelle reste désactivée : l’emploi des images dans le SLAM n’implique pas le lancement de `rgbd_odometry`.
 
-## La commande sur le robot réel
+`icp_odometry` publie ses mesures sur `/icp_odom`, avec `header.frame_id=icp_odom` et sans diffuser de TF. L’EKF fusionne ses vitesses avec celles des roues et l’IMU. RTAB-Map continue de recevoir la sortie filtrée, pas directement la pose ICP. Le frame `odom` de l’EKF sert aussi de prédiction de mouvement à l’ICP. [Détail et validation](Camera-et-ICP).
 
-La chaîne observée est : sources de vitesse → `twist_mux` → `/cmd_vel` → machine d’états → `/cmd_vel_state_mach` → `plc_com` → TCP → PLC. Les retours moteurs reviennent par une deuxième connexion TCP. Le code Python n’envoie pas directement les trames CAN aux moteurs.
+## Commande et retour moteur
 
-Le routage actuel de Nav2 est incohérent : `/cmd_vel_nav` est à la fois utilisé en amont et en aval du lissage/surveillant. [La page dédiée](Commande-et-etats) distingue ce constat de la chaîne proposée après correction.
+La chaîne Nav2 configurée est `/cmd_vel_nav` → velocity smoother → `/cmd_vel_smoothed` → collision monitor → `/cmd_vel_nav_safe` → twist_mux → `/cmd_vel`.
 
-## Les différences réel/simulation
+Sur le réel, la machine d’états autorise ou bloque cette dernière commande, puis publie `/cmd_vel_state_mach`. `plc_com` convertit les consignes et les transmet au PLC par TCP. Les retours moteur reviennent sur une deuxième connexion. Le code ROS Python n’envoie pas directement les trames CAN des moteurs.
+
+En simulation, `/cmd_vel` est ponté vers Gazebo; la machine d’états et le PLC sont absents. Le clavier Minos conserve une sortie directe `/cmd_vel` lorsqu’il détecte `/clock`, et le docking n’a pas de remapping explicite. Ces chemins doivent être pris en compte lors d’un diagnostic du mux. [Commande et états](Commande-et-etats).
+
+## Réel et simulation
 
 | Fonction | Simulation | Robot réel |
 |---|---|---|
 | Temps | `/clock`, `use_sim_time=true` | Temps système |
-| Moteurs | Plugin Gazebo DiffDrive | PLC via `plc_com` |
-| `/odom` | Bridge Gazebo | `motor_to_odom` |
-| `/joint_states` | Plugin Gazebo puis bridge | `motor_to_odom` |
-| Caméra | `/depth_camera/...` | `/camera/camera/...` |
-| IMU | `/demo/imu` GZ → `/imu/data` ROS | `/imu_data` pilote → `/imu/data` par remapping |
-| Machine d’états | Absente du bringup simulation | Lancée avec `hardware` |
-| Mux | Seulement via `teleop=true` dans le launch actuel | Mux bringup actif par défaut |
-| Nav2 par défaut | Actif | Inactif |
-| RViz principal | Actif (`main_rviz`) | Inactif (`rviz`) |
+| Actionneurs | Plugin Gazebo DiffDrive | PLC via TCP |
+| `/odom`, `/joint_states` | Gazebo puis bridge | `motor_to_odom` |
+| RGB-D | `/depth_camera/...` | `/camera/camera/...` |
+| IMU | `/demo/imu` GZ → `/imu/data` ROS | Pilote TM151 et remapping vers `/imu/data` |
+| ICP | Actif avec `rtabmap=true` | Actif avec `rtabmap=true` |
+| Machine d’états | Non lancée | Lancée avec `hardware=true` |
+| Mux | `twist_mux=true` par défaut | `twist_mux=true` par défaut |
+| Nav2 | Actif par défaut | Inactif par défaut |
+| RViz principal | `main_rviz=true` | `rviz=false` |
 
-## Ce que les launchs ne font pas
+## Mode de localisation et nœuds réellement lancés
 
-`navigation.launch.py` ne lance pas AMCL ni un map_server malgré leurs sections éventuelles dans le YAML. RTAB-Map fournit la carte et la localisation globale dans le parcours principal. Une section YAML configure un nœud uniquement si ce nœud existe et reçoit ce fichier; sa présence ne le démarre pas.
+`localization:=true` choisit le mode localisation de **RTAB-Map**. Il ne contrôle pas le lancement du package EKF `minos_localization`, toujours inclus par les bringups.
 
-`localization:=true` dans le bringup désigne le mode **localisation RTAB-Map**. Cela ne coupe ni n’active le package EKF `minos_localization`, lancé systématiquement par les deux bringups.
+Le launch Nav2 principal ne lance pas AMCL ni un map_server. Une section YAML ne démarre aucun nœud à elle seule. RTAB-Map fournit ici la carte et la correction globale.
 
-Sources principales : `src/minos_bringup/launch/robot.launch.py`, `sim.launch.py`, `src/minos_navigation/launch/navigation.launch.py`, `src/minos_hardware/launch/hardware.launch.py`.
+Couper `rtabmap` dans le parent coupe également l’ICP inclus dans son launch enfant. L’EKF reste présent et peut utiliser les autres entrées disponibles; sa déclaration `/icp_odom` ne crée pas ce producteur.
+
+Sources : `src/minos_bringup/launch/robot.launch.py`, `sim.launch.py`, `src/minos_rtabmap/launch/rtabmap_cam.launch.py`, `src/minos_localization/config/ekf.yaml`, `src/minos_navigation/config/nav2_params.yaml`.

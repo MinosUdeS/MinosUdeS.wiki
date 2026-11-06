@@ -1,6 +1,8 @@
 # Diagnostic, logs et enregistrement rosbag
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Lire le graphe avant de changer la configuration
 
@@ -34,13 +36,13 @@ Un topic listé peut n’avoir qu’un subscriber; sa présence ne prouve pas qu
 ```bash
 mkdir -p "$HOME/Minos/diagnostics"
 ros2 bag record -o "$HOME/Minos/diagnostics/essai_01" \
-  /tf /tf_static /odom /odometry/filtered /imu/data /scan \
-  /cmd_vel_nav /cmd_vel_smoothed /cmd_vel /cmd_vel_state_mach \
+  /tf /tf_static /odom /icp_odom /odometry/filtered /imu/data /scan \
+  /cmd_vel_nav /cmd_vel_smoothed /cmd_vel_nav_safe /cmd_vel /cmd_vel_state_mach \
   /robot_state /plc_state /motor_left_state /motor_right_state \
   /minos/state_info
 ```
 
-Après C03, ajouter `/cmd_vel_nav_raw`. Certains topics ne seront pas publiés dans tous les modes, ce qui est normal. Pour une anomalie de synchronisation RGB-D, enregistrer aussi les images et CameraInfo correspondant au mode; prévoir nettement plus d’espace disque.
+Le circuit de cette version utilise `/cmd_vel_nav` pour le brut et `/cmd_vel_nav_safe` pour le surveillé; `/cmd_vel_nav_raw` n’est pas utilisé. Certains topics ne seront pas publiés dans tous les modes, ce qui est normal. Pour une anomalie de synchronisation RGB-D, enregistrer aussi les images et CameraInfo correspondant au mode; prévoir nettement plus d’espace disque.
 
 ```bash
 ros2 bag info "$HOME/Minos/diagnostics/essai_01"
@@ -59,7 +61,7 @@ Effectuer le replay dans un domaine ROS d’analyse séparé du robot et des nœ
 export ROS_DOMAIN_ID=43
 ros2 daemon stop
 ros2 bag play "$HOME/Minos/diagnostics/essai_01" --clock \
-  --topics /tf /tf_static /odom /odometry/filtered /imu/data /scan
+  --topics /tf /tf_static /odom /icp_odom /odometry/filtered /imu/data /scan
 ```
 
 Le domaine 43 est un exemple. Les outils d’analyse utilisant le temps ROS devront avoir `use_sim_time=true`. Ne pas relancer l’EKF par-dessus un replay publiant déjà `/odometry/filtered`, sauf en remappant explicitement les topics de comparaison.
@@ -75,3 +77,14 @@ colcon list
 ```
 
 Sur un vrai checkout Git, joindre branche et commit. Dans une archive sans `.git`, conserver son SHA256 comme la référence donnée dans [Périmètre](Perimetre-et-validation).
+
+## Enregistrer un problème ICP ou de synchronisation
+
+Conserver `/icp_odom` avec les roues, l’IMU, le scan et la sortie EKF. Relever `publish_tf`, `guess_frame_id`, `odom_frame_id` et les paramètres des deux nœuds ICP/SLAM séparément. Leurs dictionnaires `Icp/*` ne se propagent pas l’un à l’autre.
+
+```bash
+ros2 param dump /icp_odometry > "$HOME/Minos/diagnostics/icp_essai_01.yaml"
+ros2 param dump /rtabmap > "$HOME/Minos/diagnostics/rtabmap_essai_01.yaml"
+```
+
+Le bag de diagnostic de base ne contient pas les images. Pour reproduire une synchronisation RGB-D, ajouter les trois topics du profil caméra et vérifier l’espace disponible avant l’essai.

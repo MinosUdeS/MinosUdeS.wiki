@@ -1,6 +1,8 @@
 # Package — minos_interfaces
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Rôle
 
@@ -31,7 +33,7 @@ Les définitions exactes de l’archive sont reproduites plus bas sur cette page
 
 ## Dépendances déclarées dans le manifeste
 
-Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. Les groupes à installer sont dans [Installation Minos](Installation-Minos).
+Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
 
 | Catégorie | Dépendance |
 |---|---|
@@ -45,45 +47,27 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 
 ## Exécutables installés ou déclarés
 
-Aucun exécutable autonome propre à ce package; ressources de launch/configuration, interfaces ou plugin selon son rôle décrit plus haut.
+Aucun entry point Python. Les exécutables C++/plugins et commandes applicables sont décrits plus haut.
 
-## Définitions exactes des messages
+## Launchs présents
 
-### MotorState.msg
+Aucun launch propre dans ce package.
 
-```text
-builtin_interfaces/Time stamp
-int16 can_id
-int16 pos_deg
-int16 pos_rad
-int16 cur_a
-int16 spd_erpm
-int8 temp_c
-uint8 err
-```
+Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
 
-### StateInfo.msg
+## Interfaces déclarées dans les modules Python locaux
 
-```text
-# kind constants
-uint8 KIND_EMERGENCY = 0
-uint8 KIND_REFUSED = 1
+Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
 
-builtin_interfaces/Time stamp
-uint8 kind
-string state        # state when the event happened
-string requested    # requested state (only for KIND_REFUSED)
-string reason       # human-readable cause
-```
-
+Les interfaces C++ ou celles des composants externes sont décrites dans le contrat fonctionnel ci-dessus et dans [Topics et interfaces](Topics-et-interfaces).
 
 ## Fichiers sources de référence
 
-Chemins relatifs au workspace d’origine. Les fichiers volumineux de meshes et les bibliothèques tierces incluses ne sont pas recopiés dans le wiki.
+Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
 
-| Chemin | Fonction du fichier |
+| Chemin | Fonction |
 |---|---|
-| `src/minos_interfaces/CMakeLists.txt` | Cibles et installation CMake |
-| `src/minos_interfaces/msg/MotorState.msg` | Schéma de message ROS |
-| `src/minos_interfaces/msg/StateInfo.msg` | Schéma de message ROS |
-| `src/minos_interfaces/package.xml` | Manifeste, nom ROS et dépendances |
+| `src/minos_interfaces/CMakeLists.txt` | Installation / compilation |
+| `src/minos_interfaces/msg/MotorState.msg` | Définition d’interface ROS |
+| `src/minos_interfaces/msg/StateInfo.msg` | Définition d’interface ROS |
+| `src/minos_interfaces/package.xml` | Manifeste et dépendances déclarées |

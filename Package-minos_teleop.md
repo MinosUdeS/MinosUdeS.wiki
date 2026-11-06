@@ -1,40 +1,39 @@
 # Package — minos_teleop
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Rôle
 
-Package CMake de ressources launch/config : aucun nœud maison n’est compilé. Il démarre `joy_node`, `teleop_twist_joy/teleop_node` et éventuellement `twist_mux`. Le clavier Minos appartient à `minos_hardware`, pas à ce package.
+Package CMake de ressources launch/config. Il utilise `joy_node`, `teleop_twist_joy/teleop_node` et un mux optionnel par le choix du launch. Le clavier Minos est dans `minos_hardware`.
 
 | Launch | Contenu |
 |---|---|
-| `joystick.launch.py` | Joystick et conversion Joy → Twist sur `/cmd_vel_joy` |
-| `teleop.launch.py` | Inclut joystick, crée un mux et publie une fois `/manuel_active=true` |
+| `joystick.launch.py` | Joy → Twist `/cmd_vel_joy`, argument `use_sim_time` |
+| `teleop.launch.py` | Inclut joystick, démarre un mux et publie `/manuel_active=true` une fois |
 
 ## Configuration
 
-`joystick.yaml` règle les axes 1 et 0, les échelles normales/turbo, la deadzone et les boutons d’autorisation 4/5. `twist_mux.yaml` définit quatre sources et trois verrous, identiques à la copie du bringup dans l’archive. La source de plus haute priorité autorisée l’emporte; une manette qui continue à publier peut empêcher Nav2 de commander.
+Le share recherché par `joystick.launch.py` est `minos_teleop`. Le YAML joystick garde axes 1/0, enable index 4 et turbo index 5. La copie du mux écoute désormais `/cmd_vel_nav_safe`, comme celle du bringup.
 
-## Défauts constatés
+La téléop complète n’a pas changé : elle force le temps simulé et peut doubler le mux déjà lancé par les deux bringups.
 
-`joystick.launch.py` cherche la configuration dans `get_package_share_directory('teleop')`, absent du ZIP, au lieu de `minos_teleop`. `teleop.launch.py` impose le temps simulé aux deux composants et ne déclare pas son propre argument de temps. Le bringup réel crée déjà un mux, donc `teleop=true` peut en créer deux une fois le problème de nom corrigé.
+## Utilisation avec le mux d’infrastructure
 
-## Utilisation après correction
-
-Conserver le mux d’infrastructure et lancer seulement la manette :
+Conserver `teleop=false` dans le bringup, puis lancer dans un autre terminal :
 
 ```bash
 ros2 launch minos_teleop joystick.launch.py use_sim_time:=false
-ros2 topic echo /joy
 ```
 
-Les deux commandes ci-dessus se lancent dans des terminaux séparés si le launch reste actif. Le launch joystick seul n’envoie pas le signal de sélection automatique Manuel; utiliser le panneau ou la demande de mode appropriée. En simulation, passer `use_sim_time=true`.
+Utiliser true en simulation. Le joystick seul ne publie pas `/manuel_active`; sur le réel, sélectionner Manuel au panneau ou au bouton B. Le bouton enable de vitesse et le mode Manuel sont deux autorisations différentes.
 
-Vérifier d’abord `/joy`, puis `/cmd_vel_joy`, le mux, `/cmd_vel` et la transmission par la machine d’états sur le réel. Les mappages de touches et les limitations sont détaillés dans [Téléopération](Teleoperation). Le bouton « enable » du driver de vitesse et le mode Manuel de Minos sont deux conditions distinctes.
+Vérifier `/joy`, `/cmd_vel_joy`, les verrous, `/cmd_vel`, puis `/cmd_vel_state_mach` sur le réel. Les limites clavier modifiées ne changent pas les échelles manette. [Téléopération](Teleoperation).
 
 ## Dépendances déclarées dans le manifeste
 
-Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. Les groupes à installer sont dans [Installation Minos](Installation-Minos).
+Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
 
 | Catégorie | Dépendance |
 |---|---|
@@ -47,7 +46,7 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 
 ## Exécutables installés ou déclarés
 
-Aucun exécutable autonome propre à ce package; ressources de launch/configuration, interfaces ou plugin selon son rôle décrit plus haut.
+Aucun entry point Python. Les exécutables C++/plugins et commandes applicables sont décrits plus haut.
 
 ## Launchs présents
 
@@ -56,17 +55,23 @@ Aucun exécutable autonome propre à ce package; ressources de launch/configurat
 | `joystick.launch.py` | `ros2 launch minos_teleop joystick.launch.py --show-args` |
 | `teleop.launch.py` | `ros2 launch minos_teleop teleop.launch.py --show-args` |
 
-Les valeurs déclarées et leurs lignes source sont recensées dans [Référence des launchs](Reference-launchs). Une commande d’inspection peut échouer si une dépendance ou ressource manque déjà au chargement du launch.
+Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
+
+## Interfaces déclarées dans les modules Python locaux
+
+Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
+
+Les interfaces C++ ou celles des composants externes sont décrites dans le contrat fonctionnel ci-dessus et dans [Topics et interfaces](Topics-et-interfaces).
 
 ## Fichiers sources de référence
 
-Chemins relatifs au workspace d’origine. Les fichiers volumineux de meshes et les bibliothèques tierces incluses ne sont pas recopiés dans le wiki.
+Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
 
-| Chemin | Fonction du fichier |
+| Chemin | Fonction |
 |---|---|
-| `src/minos_teleop/CMakeLists.txt` | Cibles et installation CMake |
-| `src/minos_teleop/config/joystick.yaml` | Paramètres/configuration |
-| `src/minos_teleop/config/twist_mux.yaml` | Paramètres/configuration |
-| `src/minos_teleop/launch/joystick.launch.py` | Composition de nœuds et arguments |
-| `src/minos_teleop/launch/teleop.launch.py` | Composition de nœuds et arguments |
-| `src/minos_teleop/package.xml` | Manifeste, nom ROS et dépendances |
+| `src/minos_teleop/CMakeLists.txt` | Installation / compilation |
+| `src/minos_teleop/config/joystick.yaml` | Configuration |
+| `src/minos_teleop/config/twist_mux.yaml` | Configuration |
+| `src/minos_teleop/launch/joystick.launch.py` | Composition, arguments, remappings |
+| `src/minos_teleop/launch/teleop.launch.py` | Composition, arguments, remappings |
+| `src/minos_teleop/package.xml` | Manifeste et dépendances déclarées |

@@ -1,6 +1,8 @@
 # RViz, nuages de points et panneau Minos
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Lancer RViz
 
@@ -55,3 +57,9 @@ Le panneau ne crée pas la machine d’états et ne pilote pas directement le PL
 Vérifier que `/robot_description` existe, que le Fixed Frame est connecté et que `ros2 pkg prefix --share minos_description` pointe vers la bonne installation. Le fichier installé vient du **sous-dossier Python** `minos_description/minos_description/description/...`; une autre copie existe à côté et peut être modifiée sans effet sur le modèle installé.
 
 Ne pas démarrer `joint_state_publisher` ou sa GUI en parallèle des vrais `/joint_states` du hardware ou de Gazebo pour « réparer » des roues absentes. Identifier d’abord l’absence réelle de messages ou de noms de joints.
+
+## Panneau et nouveaux topics
+
+Le panneau actuel propose Start, Autonome, Manuel et Stop, avec une action d’urgence séparée. Suiveur a été retiré. Manuel est violet et Stop orange; les zones de transition et de cause sont plus hautes pour afficher les messages longs.
+
+Pour l’estimation, comparer `/odom`, `/icp_odom` et `/odometry/filtered`; pour la commande, utiliser `/cmd_vel_nav_safe` comme sortie surveillée. Un frame ICP dans un message n’implique pas un TF ICP affichable. La carte 3D/nuage caméra et les mesures d’odométrie restent des objets différents.

@@ -1,29 +1,37 @@
 # Chaîne des vitesses et machine d’états
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
 
-## Le routage observé
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-En mode non composé, le launch Nav2 remappe les sorties du contrôleur et des comportements vers `/cmd_vel_nav`. Le velocity smoother prend aussi ce topic en entrée. Il produit normalement `/cmd_vel_smoothed`. Le collision monitor prend ce dernier et écrit **à nouveau sur `/cmd_vel_nav`**, selon le YAML.
+## Routage actuel des commandes Nav2
 
-Conséquences à vérifier sur la machine : plusieurs publishers sur `/cmd_vel_nav`, accès direct du mux à la commande brute et retour de la sortie surveillée vers l’entrée du smoother. Cette configuration ne garantit pas une chaîne de traitement unidirectionnelle.
+Le nouveau YAML sépare la sortie du collision monitor de l’entrée du smoother. Les noms actuels sont :
 
-## Chaîne proposée après correction
+| Producteur | Topic | Consommateur |
+|---|---|---|
+| Controller / behavior server | `/cmd_vel_nav` | Velocity smoother |
+| Velocity smoother | `/cmd_vel_smoothed` | Collision monitor |
+| Collision monitor | `/cmd_vel_nav_safe` | Twist mux |
+| Twist mux | `/cmd_vel` | Machine d’états réelle ou bridge Gazebo |
+| Machine d’états réelle | `/cmd_vel_state_mach` | `plc_com` |
+
+**`/cmd_vel_nav_raw` était une proposition de l’ancienne documentation; il n’est pas utilisé par cette version.** Le nom `/cmd_vel_nav` est maintenant celui de la commande brute, et `/cmd_vel_nav_safe` celui de la sortie surveillée. Les deux branches du launch Nav2 conservent ce routage par l’intermédiaire du même YAML.
 
 ```mermaid
 flowchart TD
-  Ctrl["Contrôleur et comportements Nav2"] --> Raw["/cmd_vel_nav_raw"]
-  Raw --> Smooth["Velocity smoother"]
-  Smooth --> CM["Collision monitor"]
-  CM --> Nav["/cmd_vel_nav"]
-  Nav --> Mux["twist_mux"]
-  Manual["Manette, clavier, code étudiant"] --> Mux
+  Ctrl["Contrôleur et comportements"] --> Smooth["/cmd_vel_nav vers smoother"]
+  Smooth --> CM["/cmd_vel_smoothed vers collision monitor"]
+  CM --> Mux["/cmd_vel_nav_safe vers twist_mux"]
+  Manual["Manette /cmd_vel_joy"] --> Mux
+  Keyboard["Clavier /cmd_vel_teleop"] --> Mux
+  Student["Code /cmd_vel_student"] --> Mux
   Mux --> Cmd["/cmd_vel"]
-  Cmd --> FSM["Machine d’états sur le réel"]
-  FSM --> PLC["/cmd_vel_state_mach puis PLC"]
+  Cmd --> FSM["Réel : machine puis PLC"]
+  Cmd --> Sim["Simulation : bridge Gazebo"]
 ```
 
-En simulation, `/cmd_vel` va directement au bridge Gazebo et la machine d’états n’est pas lancée. Les modifications exactes de routage sont dans [C03](Etat-du-code). Le docking constitue une autre source à intégrer : son nœud n’est pas remappé dans ce launch et peut utiliser `/cmd_vel` directement. Il n’y a pas de station configurée ni de parcours docking validé dans l’archive.
+Le monitor traite le circuit Nav2. Les entrées manuelles du mux ne traversent pas ce même filtre. Le clavier Minos en simulation choisit encore directement `/cmd_vel` selon la présence de `/clock`. Le docking est lancé sans remapping de sa commande; vérifier son endpoint avant de l’utiliser, car il peut produire sur `/cmd_vel` directement. Aucune procédure de docking n’est validée dans cette archive.
 
 ## Priorités et verrous du mux
 
@@ -32,55 +40,59 @@ En simulation, `/cmd_vel` va directement au bridge Gazebo et la machine d’éta
 | Manette | `/cmd_vel_joy` | 100 | 0,2 s |
 | Clavier | `/cmd_vel_teleop` | 90 | 0,5 s |
 | Code étudiant | `/cmd_vel_student` | 20 | 0,5 s |
-| Navigation | `/cmd_vel_nav` | 10 | 0,5 s |
+| Navigation | `/cmd_vel_nav_safe` | 10 | 0,5 s |
 
-| Verrou | Topic | Priorité | Comportement configuré |
-|---|---|---:|---|
-| Urgence | `/emergency_stop` | 200 | `timeout=0.0` |
-| Stop | `/block_stop` | 190 | `timeout=0.0` |
-| Blocage autonome | `/block_autonome` | 85 | `timeout=0.0` |
+| Verrou | Topic | Priorité | Timeout |
+|---|---|---:|---:|
+| Urgence externe | `/emergency_stop` | 200 | 0,0 |
+| Stop | `/block_stop` | 190 | 0,0 |
+| Blocage autonome | `/block_autonome` | 85 | 0,0 |
 
-Les sources dont la priorité est inférieure au verrou actif sont bloquées. Le verrou autonome laisse donc passer clavier et manette mais bloque navigation **et** code étudiant. Le mode `Suiveur` utilise le même verrou que `Manuel`; aucun contrôleur suiveur complet n’est fourni dans la chaîne principale.
+Les sources de priorité inférieure au verrou actif sont bloquées. Le verrou autonome laisse donc passer clavier/manette et bloque navigation/code étudiant. Les deux YAML mux, dans bringup et teleop, ont les mêmes valeurs.
 
-La machine d’états publie son urgence sur **`/emergency_stop_2`**, alors que le mux écoute `/emergency_stop`. Cette divergence est réelle. Elle est distincte de la souscription de la machine à l’urgence du PLC. Ne pas relier sans réflexion sa sortie à sa propre entrée, ce qui créerait une réinjection. Voir C05.
+La machine émet toujours son urgence sur `/emergency_stop_2`, absent des verrous du mux. L’entrée externe `/emergency_stop` et la sortie de la machine remplissent des rôles différents. Bloquer un mux ne garantit pas l’émission d’un nouveau zéro vers le PLC; ce comportement est détaillé dans les conditions de transmission ci-dessous.
 
-## États et transitions autorisées
+## États disponibles
+
+Le mode **Suiveur a été retiré** du code de la machine, du mapping PLC, du clavier et du panneau. Les états actuels sont Start, Manuel, Autonome, Stop et Arret_Urgence.
 
 | Demande / méthode | Origine autorisée | Destination |
 |---|---|---|
-| `Auto()` | Start, Manuel, Suiveur | Autonome |
-| `Joy()` | Start, Autonome, Suiveur | Manuel |
-| `Follower()` | Start, Autonome, Manuel | Suiveur |
-| `Fin()` | Autonome, Manuel, Suiveur, Stop | Start |
+| `Auto()` | Start, Manuel | Autonome |
+| `Joy()` | Start, Autonome | Manuel |
+| `Fin()` | Autonome, Manuel, Stop | Start |
 | `Start()` | Stop | Start |
 | `Stop()` | Tout état sauf Arret_Urgence | Stop |
 | `Urgence()` | Tout état | Arret_Urgence |
 | `Fin_Urgence()` | Arret_Urgence | Start |
 
-Une demande du même mode actif ne provoque pas nécessairement de nouvelle transition. Le panneau demandant `Start` appelle `Fin_Urgence()` si nécessaire, sinon `Fin()`. Une transition refusée publie un `StateInfo` avec sa cause.
+Une demande du mode courant ne crée pas nécessairement une nouvelle transition. Le panneau demandant Start appelle `Fin_Urgence()` pendant une urgence, sinon `Fin()`. Un refus produit un `StateInfo`.
 
-La machine émet `/robot_state` à 1 Hz et immédiatement lors d’une transition. En Start/Stop elle active `/block_stop`; en Manuel/Suiveur elle active `/block_autonome`; en Autonome elle désactive ce dernier.
+La machine émet `/robot_state` à 1 Hz et lors des transitions. Start/Stop activent `/block_stop`; Manuel active `/block_autonome`; Autonome le désactive. Seul le verrou Stop est republié dans le timer actuel, les autres dépendent de transitions. Les booléens volatiles peuvent donc être manqués par un mux redémarré.
 
-## Conditions de transmission au PLC
+## Autorisation et arrêt côté réel
 
-`twist_callback` ne relaie `/cmd_vel` que si l’état n’est ni Start, ni Stop, ni Arret_Urgence, **et si le retour `/plc_state` vaut exactement `Start`**. Quand une commande est bloquée, le callback ne publie pas immédiatement un Twist nul. Le watchdog `plc_com` met la cible à zéro après 0,5 s sans commande et applique sa rampe; ce n’est pas une garantie d’arrêt matériel instantané.
+`twist_callback()` relaie une commande uniquement hors Start/Stop/Arret_Urgence et lorsque `/plc_state` vaut exactement `Start`. Une commande refusée n’entraîne pas l’envoi immédiat d’un Twist nul dans le source actuel.
 
-Le retour PLC 3 est décodé `Idle`. Les modes actifs ROS sont pourtant envoyés au PLC avec le code 3. Il faut confronter ce handshake au programme PLC réel pour déterminer les états d’autorisation attendus. Le code PLC n’étant pas fourni, aucune séquence « réparée » n’est inventée dans ce wiki.
+`plc_com` utilise un watchdog de commande de 0,5 s puis une rampe commune aux roues, limitée par `ACC_MAX=1.5` m/s². L’absence de nouveau message et une commande nulle ne sont donc pas le même événement. La procédure d’arrêt complète doit être confrontée au programme PLC réel.
+
+Le code ROS envoie 3 pour Manuel/Autonome, tandis que le code de retour PLC 3 est nommé Idle. Cette observation ne suffit pas à modifier le handshake : les deux directions peuvent avoir des conventions distinctes. [Protocole](Protocole-PLC).
 
 ## Surveillance réellement présente
 
-Après 3 s, vérification toutes les 0,1 s. Une caméra vide/invalide ou un scan invalide déclenche une urgence. Après réception d’au moins un message valide, leur absence pendant 0,5 s provoque aussi une urgence. Un ID moteur nul reçu déclenche une urgence.
+Après une grâce initiale de 3 s, un timer vérifie la santé toutes les 0,1 s. Une image vide ou de taille nulle, un scan vide/invalide ou un ID moteur nul reçu provoquent une urgence. Après leur première réception valide, une absence caméra/LiDAR de plus de 0,5 s provoque aussi une urgence.
 
-Limites : un capteur jamais reçu n’est pas refusé par ces tests conditionnels; les retours moteur n’ont pas ici de timeout; les champs d’erreur moteur ne sont pas utilisés comme interverrouillage dans ce code. Les souscriptions caméra et scan utilisent une QoS fiable par défaut : vérifier leur compatibilité avec les pilotes avant de conclure à une panne physique.
+Les capteurs jamais reçus n’échouent pas à ces tests conditionnels; les moteurs n’ont pas de timeout ici. Aucun argument de capteur obligatoire n’est transmis du bringup à la machine. Vérifier aussi la compatibilité QoS : les abonnements image/scan demandent actuellement la fiabilité par défaut.
 
-## Observer une demande sans la confondre avec une acceptation
+## Vérifier le circuit
 
 ```bash
+ros2 topic info /cmd_vel_nav --verbose
+ros2 topic info /cmd_vel_smoothed --verbose
+ros2 topic info /cmd_vel_nav_safe --verbose
+ros2 node info /twist_mux
 ros2 topic echo /robot_state
 ros2 topic echo /minos/state_info --qos-durability transient_local
-ros2 topic info /cmd_vel_nav --verbose
-ros2 node info /twist_mux
-ros2 node info /state_machine
 ```
 
-Le nom de la machine est `/state_machine` lorsqu’il est imposé par `hardware.launch.py`, et `/robot_state_machine` lors d’un `ros2 run` direct. Toujours confirmer les noms avec `ros2 node list`.
+Attendu : `/cmd_vel_nav_safe` provient du collision monitor et alimente le mux. Examiner séparément les producteurs de `/cmd_vel`, notamment clavier/docking. Le nom `/state_machine` est imposé par `hardware.launch.py`; un lancement direct utilise `/robot_state_machine`.

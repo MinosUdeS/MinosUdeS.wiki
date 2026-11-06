@@ -1,6 +1,8 @@
 # Repères TF, odométrie et EKF
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Responsabilité de chaque transformation
 
@@ -65,11 +67,12 @@ Le vecteur de sélection suit l’ordre : `x, y, z, roll, pitch, yaw, vx, vy, vz
 | Entrée | Composantes activées |
 |---|---|
 | `odom0=/odom` | vx, vy, vyaw |
+| `odom1=/icp_odom` | vx, vy, vyaw |
 | `imu0=/imu/data` | yaw, vyaw, ax, ay |
 
-Le filtre est en 2D, à 30 Hz, `world_frame=odom`, `base_link_frame=base_footprint`. Il publie les accélérations filtrées. Les covariances des roues sont des valeurs codées, décrites comme provisoires dans le source; les covariances IMU sont remplies à 0,1 par le pilote, y compris hors diagonale. Elles demandent une calibration, pas une copie d’un autre robot.
+Le filtre est en 2D, à 30 Hz, `world_frame=odom`, `base_link_frame=base_footprint`. Il publie les accélérations filtrées. Les covariances des roues sont des valeurs codées, décrites comme provisoires dans le source; les covariances IMU ont maintenant une diagonale à 0,1 et des termes hors diagonale nuls. Elles demandent une calibration, pas une copie d’un autre robot.
 
-Deux fautes dans `minos_localization/config/ekf.yaml` empêchent l’effet attendu de paramètres : `imu0_diffeential` et `imu_remove_gravitanional_acceleration`. Les noms attendus sont `imu0_differential` et `imu0_remove_gravitational_acceleration`. L’activation voulue du retrait de gravité doit être vérifiée après correction, avec une orientation IMU fiable.
+Les noms `imu0_differential=false` et `imu0_remove_gravitational_acceleration=true` sont corrigés dans cette version. Le retrait de gravité doit être validé avec le montage et les mesures réels. Dans la branche Combo du pilote IMU, le quaternion est maintenant assigné en w/x/y/z et les accélérations sont converties de g en m/s². Les autres formats de paquets doivent être vérifiés s’ils sont utilisés.
 
 ## Vérifier et interpréter
 
@@ -85,3 +88,9 @@ ros2 topic echo /odometry/filtered --once
 Sans SLAM, l’absence de `map → odom` est normale. Si le robot tourne réellement mais que la carte semble tourner avec lui, vérifier d’abord le yaw de `/odom`, puis celui de l’IMU, l’EKF et les extrinsèques du LiDAR. Une compensation de position avec un TF statique arbitraire masque le problème au lieu de corriger l’estimation.
 
 Sources : `src/minos_localization/config/ekf.yaml`, `src/minos_hardware/minos_hardware/motor_to_odom.py`, Xacro et `sensors_sim.yaml`. [Paramètres officiels robot_localization](Sources-officielles).
+
+## Nouvelle odométrie ICP
+
+L’ICP est inclus dans le launch RTAB actif des deux bringups. Il publie `/icp_odom` avec le frame d’en-tête `icp_odom`, `publish_tf=false` et `guess_frame_id=odom`. L’EKF fusionne seulement ses vitesses; sa pose n’est pas ajoutée directement au graphe TF.
+
+Le TF EKF sert de prédiction à l’alignement ICP. RTAB-Map lit ensuite l’odométrie filtrée. `rtabmap=false` coupe cet ICP inclus, sans supprimer le nœud EKF. L’absence d’un TF `icp_odom → base_footprint` est cohérente avec cette configuration. [Détails](Camera-et-ICP).

@@ -1,6 +1,8 @@
 # Capteurs réels et simulés
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## LiDAR
 
@@ -40,7 +42,7 @@ ros2 topic echo /camera/camera/color/camera_info --once
 
 Un câble ou hub USB limité peut provoquer des frames timeout; comparer le bus détecté, le débit demandé et les logs du pilote. Ne pas changer en même temps résolution, fréquence, alimentation, TF et paramètres de SLAM : isoler le pilote d’abord.
 
-`global_settings.yaml` contient seulement `use_lifecycle_node: false`. Le launch l’ouvre via un chemin relatif à `__file__`. Avec des launchs installés en symlink, ce chemin peut pointer vers un répertoire ne contenant pas ce YAML. Le fichier installé dans le share existe, mais cette résolution reste fragile; utiliser `get_package_share_directory('realsense_d415')` pour le chemin en cas d’erreur. Voir C09.
+`global_settings.yaml` contient seulement `use_lifecycle_node: false`. Le launch l’ouvre via un chemin relatif à `__file__`. Avec des launchs installés en symlink, ce chemin peut pointer vers un répertoire ne contenant pas ce YAML. Le fichier installé dans le share existe, mais cette résolution reste fragile; utiliser `get_package_share_directory('realsense_d415')` pour le chemin en cas d’erreur.
 
 ## IMU TransducerM / TM151
 
@@ -68,3 +70,11 @@ Dans `sensors_sim.yaml`, l’IMU est retournée de π autour de x. Confirmer ce 
 | Nuage de visualisation | `/voxel_cloud` si launch RViz | `/voxel_cloud` si launch RViz |
 
 Les noms de frames internes RealSense peuvent dépendre de la version du pilote. Inspecter le `header.frame_id` des images et l’arbre TF; ne pas déduire qu’un frame générique `camera_optical_frame` équivaut à tous les frames optiques du pilote.
+
+## Corrections du pilote IMU dans cette version
+
+Dans le paquet **Combo**, les accélérations sont multipliées par 9,80665 pour passer de g à m/s² et les champs quaternion sont assignés dans l’ordre w/x/y/z. Les covariances ont une diagonale à 0,1 et des termes hors diagonale nuls.
+
+Le pilote ne publie que lorsqu’une lecture a mis à jour des données IMU et lorsque la norme quaternion est finie et à moins de 0,1 de 1. Ce contrôle ne remplace pas la calibration ni la cohérence temporelle de toutes les composantes. Si d’autres formats de paquets sont utilisés, notamment RAW, vérifier leurs conversions séparément : la multiplication par la gravité ajoutée se trouve dans la branche Combo.
+
+Comparer à l’arrêt les accélérations avec le montage retourné de l’IMU et `imu0_remove_gravitational_acceleration=true`. [Fiche tm_imu](Package-tm_imu), [TF/EKF](TF-et-odometrie).

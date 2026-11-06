@@ -1,6 +1,8 @@
 # Développement et maintenance
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Organisation du travail
 
@@ -71,4 +73,8 @@ Nettoyer `build/install/log` peut être utile lors d’un changement de structur
 
 ## Mettre le wiki à jour
 
-Lors d’une évolution, revoir au minimum la fiche du package, le guide utilisateur touché, les tableaux topics/TF et la page d’état du code. Remplacer les corrections en attente par les validations obtenues avec branche, commit et date. Conserver un lien vers la version documentée.
+Lors d’une évolution, revoir au minimum la fiche du package, le guide utilisateur touché, les tableaux topics/TF et la page d’état du code. Consigner les essais obtenus avec leur branche, commit et date. Conserver un lien vers la version documentée.
+
+## Mettre à jour la documentation après un changement
+
+Conserver l’identité du ZIP ou du commit, actualiser les contrats de topics et les tableaux de paramètres, puis vérifier les deux profils réel/simulation. Les 16 fichiers modifiés et le retrait de la base sont recensés dans [Changements de version](Changements-version). Les tests manuels à consigner sont dans [Validation progressive](Validation-pas-a-pas).

@@ -1,3 +1,3 @@
-[Accueil](Home) · [Index](Index) · [Packages](Packages) · [État du code](Etat-du-code) · [Périmètre et validation](Perimetre-et-validation)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
 
-Minos — Documentation basée sur l’archive `src(1).zip`. Vérifier la version du code et les paramètres effectifs avant un essai.
+MINOS — Wiki du projet · Structure mise à jour le 6 novembre 2026 · [Index logiciel](Index) · [Périmètre logiciel](Perimetre-et-validation)

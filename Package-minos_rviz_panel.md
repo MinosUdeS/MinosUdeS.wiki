@@ -1,38 +1,36 @@
 # Package — minos_rviz_panel
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
 
-## Rôle
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-Plugin Qt5/C++ pour RViz, classe `minos_rviz_panel::MyPanel`, nom visible **`minos_rviz_panel/Minos interface`**. Il est chargé dans RViz, pas lancé avec un `ros2 run` autonome. Le `plugins.xml` l’enregistre via pluginlib comme `rviz_common::Panel`.
+## Rôle et chargement
 
-Après compilation et sourcing, démarrer RViz puis **Panels → Add New Panel** et choisir le panneau. Sauvegarder la configuration RViz si l’équipe veut le retrouver aux prochains démarrages.
+Plugin Qt5/C++ `minos_rviz_panel::MyPanel`, visible sous **`minos_rviz_panel/Minos interface`**. Il s’ajoute dans RViz via **Panels → Add New Panel**, après compilation et sourcing. `plugins.xml` l’exporte comme `rviz_common::Panel`.
 
-## Contrat ROS
+## Contrat ROS et modes
 
 | Sens | Topic | Type | Usage |
 |---|---|---|---|
 | Sortie | `/minos/state_request` | String | Demander un mode |
-| Entrée | `/robot_state` | String | Afficher l’état accepté |
-| Entrée | `/minos/state_info` | StateInfo | Causes d’urgence et refus |
+| Entrée | `/robot_state` | String | État effectivement annoncé |
+| Entrée | `/minos/state_info` | StateInfo | Refus et causes d’urgence |
 
-Le callback ROS utilise des invocations Qt en file pour mettre à jour les widgets du thread graphique. Le panneau distingue visuellement Start, Autonome, Manuel, Suiveur, Stop et Arret_Urgence. L’état initial est inconnu tant qu’il n’a rien reçu.
+Le sélecteur contient Start, Autonome, Manuel et Stop; l’urgence est une action dédiée. Suiveur a été retiré. Manuel est maintenant violet et Stop orange. Les zones de transition et de cause ont des hauteurs minimales de 60 et 120 pixels pour accueillir les messages.
 
-## Délais et retour d’information
+Les mises à jour ROS passent par des invocations Qt en file vers le thread graphique. L’état initial reste inconnu jusqu’au premier message.
 
-Le timer GUI vérifie toutes les 200 ms. Après 3 s sans état, le badge indique « hors ligne »; après 3 s sans confirmation, la demande est indiquée comme non confirmée. Un refus reste visible environ 8 s. Les événements StateInfo sont souscrits en reliable/transient local.
+## Délais et diagnostic
 
-Les demandes sont des requêtes, pas des confirmations. La machine peut les refuser et publier une cause. En simulation, la machine d’états n’est pas démarrée par le bringup; une démo qui réagit au topic de requête peut bouger sans que le panneau confirme un état. [Démo](Exploration-et-demo).
+Vérification GUI toutes les 200 ms; hors ligne après 3 s sans état; demande non confirmée après 3 s; refus conservé environ 8 s. StateInfo utilise reliable/transient local.
 
-## Compilation et diagnostic
+Le panneau envoie une demande, que la machine peut refuser. En simulation, le bringup ne lance pas cette machine : le panneau peut donc rester hors ligne alors que la démo écoute les requêtes. [Démo](Exploration-et-demo).
 
-Le package dépend notamment de `minos_interfaces`, `rviz_common`, pluginlib et Qt Widgets. Vérifier les clés rosdep Qt du manifeste, puis construire les dépendances avec `colcon build --packages-up-to minos_rviz_panel --symlink-install`.
-
-Si le panneau est absent, vérifier le sourcing du terminal RViz et l’export pluginlib. S’il est visible mais reste en attente, examiner `/robot_state` et les domaines ROS. S’il affiche un refus, lire la cause au lieu de répéter la demande ou de commander directement les moteurs.
+Pour compiler avec ses dépendants nécessaires : `colcon build --packages-up-to minos_rviz_panel --symlink-install`. Vérifier les clés rosdep Qt. Un panneau absent implique de contrôler overlay/export pluginlib; un panneau présent sans état implique de contrôler topics, domaines et machine.
 
 ## Dépendances déclarées dans le manifeste
 
-Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. Les groupes à installer sont dans [Installation Minos](Installation-Minos).
+Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
 
 | Catégorie | Dépendance |
 |---|---|
@@ -49,16 +47,28 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 
 ## Exécutables installés ou déclarés
 
-Aucun exécutable autonome propre à ce package; ressources de launch/configuration, interfaces ou plugin selon son rôle décrit plus haut.
+Aucun entry point Python. Les exécutables C++/plugins et commandes applicables sont décrits plus haut.
+
+## Launchs présents
+
+Aucun launch propre dans ce package.
+
+Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
+
+## Interfaces déclarées dans les modules Python locaux
+
+Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
+
+Les interfaces C++ ou celles des composants externes sont décrites dans le contrat fonctionnel ci-dessus et dans [Topics et interfaces](Topics-et-interfaces).
 
 ## Fichiers sources de référence
 
-Chemins relatifs au workspace d’origine. Les fichiers volumineux de meshes et les bibliothèques tierces incluses ne sont pas recopiés dans le wiki.
+Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
 
-| Chemin | Fonction du fichier |
+| Chemin | Fonction |
 |---|---|
-| `src/minos_rviz_panel/CMakeLists.txt` | Cibles et installation CMake |
-| `src/minos_rviz_panel/include/minos_rviz_panel/minos_panel.hpp` | Déclarations C++ |
-| `src/minos_rviz_panel/package.xml` | Manifeste, nom ROS et dépendances |
-| `src/minos_rviz_panel/plugins.xml` | Export pluginlib RViz |
-| `src/minos_rviz_panel/src/minos_panel.cpp` | Implémentation ou ressource du package |
+| `src/minos_rviz_panel/CMakeLists.txt` | Installation / compilation |
+| `src/minos_rviz_panel/include/minos_rviz_panel/minos_panel.hpp` | Implémentation ou ressource |
+| `src/minos_rviz_panel/package.xml` | Manifeste et dépendances déclarées |
+| `src/minos_rviz_panel/plugins.xml` | Implémentation ou ressource |
+| `src/minos_rviz_panel/src/minos_panel.cpp` | Implémentation ou ressource |

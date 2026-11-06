@@ -1,20 +1,18 @@
 # Package — tm_imu
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
 
-## Rôle et nom du package
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-Le dossier source est **`src/imu`**, mais le manifeste et CMake définissent **`tm_imu`**. Le pilote C++ `transducer_m_imu` lit le TransducerM AHRS avec les bibliothèques EasyProfile et serialib incluses. Il n’utilise pas le même pilote que l’IMU éventuellement intégrée à une caméra RealSense.
+## Rôle, nom et lancement
+
+Le dossier `src/imu` installe le package **`tm_imu`** et l’exécutable C++ `transducer_m_imu`. Les bibliothèques EasyProfile et serialib sont incluses. Le launch nomme le nœud `/tm_imu`, remappe `/imu_data` vers `/imu/data` et `/tf` vers `/tf_unused`.
 
 ```bash
 ros2 launch tm_imu imu.launch.py
 ```
 
-La configuration du launch nomme le nœud `/tm_imu`. Un `ros2 run tm_imu transducer_m_imu` sans les paramètres du fichier utilise les valeurs constructeur, dont un autre port et un autre délai de lecture.
-
-## Paramètres du fichier livré
-
-| Paramètre | Valeur launch |
+| Paramètre chargé par le launch | Valeur |
 |---|---|
 | `imu_baudrate` | 115200 |
 | `imu_port` | `/dev/ttyACM0` |
@@ -23,19 +21,21 @@ La configuration du launch nomme le nœud `/tm_imu`. Un `ros2 run tm_imu transdu
 | `timer_period` | 5 ms |
 | `transform` | Six zéros |
 
-Le timer appelle le traitement série; les paquets disponibles fixent la fréquence de mesures réellement nouvelles. Vérifier les statistiques du pilote et `/imu/data` au lieu de déduire 200 Hz du seul `timer_period`.
+Les défauts constructeur d’un `ros2 run` sans YAML sont différents. Le timer de lecture n’est pas une preuve de 200 nouveaux échantillons/s : les paquets reçus déterminent la fréquence utile.
 
-## Topics et transformations
+## Traitement des mesures dans cette version
 
-Le pilote publie `imu_data` en `sensor_msgs/Imu`, plus `imu_data_mag` et `imu_data_rpy` en `sensor_msgs/MagneticField`. Ce dernier réemploie les champs magnétiques pour roll/pitch/yaw : c’est une convention locale du driver, pas une mesure de champ magnétique.
+Dans la branche `EP_CMD_COMBO_`, les champs capteur q1/q2/q3/q4 sont interprétés w/x/y/z et affectés aux bons champs ROS. Les accélérations, d’abord décodées en g, sont multipliées par `GRAVITY=9.80665`; les vitesses angulaires sont décodées en rad/s.
 
-`imu.launch.py` remappe `/imu_data → /imu/data` et `/tf → /tf_unused`. L’appel `sendTransform` est déjà commenté dans le C++, ce qui laisse le Xacro gérer la pose IMU. Le code construit encore un TransformStamped avec parent `world`, mais ne le diffuse pas dans cette version.
+`OnSerialRX()` retourne vrai seulement après une mise à jour de données IMU (RAW, QS1 ou Combo). Avant publication, le timer vérifie une norme quaternion finie et un écart à 1 inférieur ou égal à 0,1. Un quaternion invalide est signalé et la publication de ce cycle est abandonnée. La conversion g → m/s² ajoutée concerne Combo : vérifier les autres formats s’ils sont utilisés.
 
-## Covariances et orientation
+Les matrices de covariance ont désormais 0,1 en diagonale et zéro ailleurs. Ce sont des valeurs initiales à calibrer, pas des incertitudes mesurées automatiquement. La nouvelle configuration EKF emploie le nom correct `imu0_remove_gravitational_acceleration`.
 
-Le driver remplit les neuf éléments de chaque matrice de covariance à 0,1, y compris les termes hors diagonale. Il s’agit d’une configuration source à mesurer et revoir, pas d’un certificat d’incertitude calibrée. L’EKF utilise l’orientation yaw et des accélérations : confirmer unités, gravité, montage retourné et cohérence du frame avant d’interpréter sa sortie.
+## Topics et TF
 
-Le README constructeur mentionne des valeurs par défaut différentes de `params.yaml`; les valeurs effectivement chargées ci-dessus priment. Changer le fichier ne modifie pas un nœud déjà en cours : relancer après installation/recompilation selon la disposition des fichiers.
+Le message principal est `sensor_msgs/msg/Imu`. `imu_data_mag` et `imu_data_rpy` utilisent `sensor_msgs/msg/MagneticField`; RPY réutilise localement les champs magnétiques et les angles décodés sont en degrés. Le magnétomètre reste à confronter aux unités attendues si exploité comme mesure physique.
+
+`sendTransform` reste commenté. Le Xacro est propriétaire de la pose `imu_link`; ne pas lancer en parallèle l’ancien TF statique de `estimation_module`. Dans `sensors_sim.yaml`, l’IMU est retournée de π autour de x : confirmer le montage réel et les signes.
 
 ## Vérifier
 
@@ -45,11 +45,11 @@ ros2 topic hz /imu/data
 ros2 run tf2_ros tf2_echo base_footprint imu_link
 ```
 
-Inspecter aussi les droits série et le port stable dans `/dev/serial/by-id`. Ne pas lancer ce pilote avec un autre programme occupant le même port.
+Vérifier port stable, droits série, forme du quaternion, accélérations à l’arrêt et charge du capteur. Une orientation valide numériquement n’est pas une preuve de calibration ou de bonne convention de repère.
 
 ## Dépendances déclarées dans le manifeste
 
-Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. Les groupes à installer sont dans [Installation Minos](Installation-Minos).
+Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
 
 | Catégorie | Dépendance |
 |---|---|
@@ -67,7 +67,7 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 
 ## Exécutables installés ou déclarés
 
-- `ros2 run tm_imu transducer_m_imu` — cible CMake.
+Aucun entry point Python. Les exécutables C++/plugins et commandes applicables sont décrits plus haut.
 
 ## Launchs présents
 
@@ -75,17 +75,23 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 |---|---|
 | `imu.launch.py` | `ros2 launch tm_imu imu.launch.py --show-args` |
 
-Les valeurs déclarées et leurs lignes source sont recensées dans [Référence des launchs](Reference-launchs). Une commande d’inspection peut échouer si une dépendance ou ressource manque déjà au chargement du launch.
+Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
+
+## Interfaces déclarées dans les modules Python locaux
+
+Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
+
+Les interfaces C++ ou celles des composants externes sont décrites dans le contrat fonctionnel ci-dessus et dans [Topics et interfaces](Topics-et-interfaces).
 
 ## Fichiers sources de référence
 
-Chemins relatifs au workspace d’origine. Les fichiers volumineux de meshes et les bibliothèques tierces incluses ne sont pas recopiés dans le wiki.
+Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
 
-| Chemin | Fonction du fichier |
+| Chemin | Fonction |
 |---|---|
-| `src/imu/CMakeLists.txt` | Cibles et installation CMake |
-| `src/imu/config/params.yaml` | Paramètres/configuration |
-| `src/imu/include/tm_imu/tm_imu_node.hpp` | Déclarations C++ |
-| `src/imu/launch/imu.launch.py` | Composition de nœuds et arguments |
-| `src/imu/package.xml` | Manifeste, nom ROS et dépendances |
-| `src/imu/src/tm_imu_node.cpp` | Implémentation ou ressource du package |
+| `src/imu/CMakeLists.txt` | Installation / compilation |
+| `src/imu/config/params.yaml` | Configuration |
+| `src/imu/include/tm_imu/tm_imu_node.hpp` | Implémentation ou ressource |
+| `src/imu/launch/imu.launch.py` | Composition, arguments, remappings |
+| `src/imu/package.xml` | Manifeste et dépendances déclarées |
+| `src/imu/src/tm_imu_node.cpp` | Implémentation ou ressource |

@@ -1,6 +1,8 @@
 # Référence des topics, services et actions
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Convention de lecture
 
@@ -15,16 +17,17 @@ Les noms ci-dessous correspondent au namespace racine du parcours principal. Les
 | `/joint_states` | sensor_msgs/JointState | Gazebo bridge ou motor_to_odom | TF des roues |
 | `/motor_left_state` | minos_interfaces/MotorState | plc_com | Odométrie et machine d’états |
 | `/motor_right_state` | minos_interfaces/MotorState | plc_com | Odométrie et machine d’états |
-| `/odom` | nav_msgs/Odometry | Bridge ou motor_to_odom | EKF |
+| `/odom` | nav_msgs/Odometry | Bridge ou motor_to_odom | Entrée roues EKF |
+| `/icp_odom` | nav_msgs/Odometry | icp_odometry, si lancé | Entrée vitesses ICP `odom1` de l’EKF |
 | `/odometry/filtered` | nav_msgs/Odometry | EKF | RTAB-Map, Nav2, analyse |
 | `/accel/filtered` | geometry_msgs/AccelWithCovarianceStamped | EKF si activé | Analyse estimation |
 | `/imu/data` | sensor_msgs/Imu | Bridge ou pilote remappé | EKF, RTAB, diagnostic |
 | `/imu_data_mag` | sensor_msgs/MagneticField | tm_imu | Diagnostic magnétique |
 | `/imu_data_rpy` | sensor_msgs/MagneticField | tm_imu | RPY réutilisant ce type |
-| `/scan` | sensor_msgs/LaserScan | Bridge ou sllidar | SLAM et obstacles |
+| `/scan` | sensor_msgs/LaserScan | Bridge ou sllidar | ICP, SLAM et obstacles |
 | `/scan/points` | sensor_msgs/PointCloud2 | Bridge | Visualisation optionnelle |
-| `/camera/camera/color/image_raw` | sensor_msgs/Image | RealSense | Surveillance et visualisation réelles |
-| `/camera/camera/aligned_depth_to_color/image_raw` | sensor_msgs/Image | RealSense | Visualisation RGB-D réelle |
+| `/camera/camera/color/image_raw` | sensor_msgs/Image | RealSense | SLAM RGB-D, surveillance et visualisation réelles |
+| `/camera/camera/aligned_depth_to_color/image_raw` | sensor_msgs/Image | RealSense | SLAM et visualisation RGB-D réels |
 | `/camera/camera/color/camera_info` | sensor_msgs/CameraInfo | RealSense | Calibration image |
 | `/depth_camera/image_raw` | sensor_msgs/Image | Bridge | SLAM simulation |
 | `/depth_camera/depth_image` | sensor_msgs/Image | Bridge | SLAM simulation |
@@ -42,8 +45,8 @@ Les noms ci-dessous correspondent au namespace racine du parcours principal. Les
 | `/cmd_vel_joy` | geometry_msgs/Twist | Source manette vers mux |
 | `/cmd_vel_teleop` | geometry_msgs/Twist | Source clavier vers mux |
 | `/cmd_vel_student` | geometry_msgs/Twist | Source optionnelle de code étudiant |
-| `/cmd_vel_nav` | geometry_msgs/Twist | Collision de producteurs dans la version actuelle; sortie surveillée proposée après C03 |
-| `/cmd_vel_nav_raw` | geometry_msgs/Twist | **Proposé**, absent du routage source initial |
+| `/cmd_vel_nav` | geometry_msgs/Twist | Commande brute contrôleur/comportements vers smoother |
+| `/cmd_vel_nav_safe` | geometry_msgs/Twist | Sortie collision monitor vers mux |
 | `/cmd_vel_smoothed` | geometry_msgs/Twist | Smoother vers collision monitor |
 | `/cmd_vel` | geometry_msgs/Twist | Mux vers machine réelle ou bridge Gazebo |
 | `/cmd_vel_state_mach` | geometry_msgs/Twist | Machine vers plc_com |
@@ -77,3 +80,7 @@ Les noms `ACTION/_action/cancel_goal` suivent chaque action et un éventuel name
 Les messages d’état événementiels peuvent être latched : un subscriber transient local récupère alors le dernier événement. Les images/scans peuvent utiliser best effort. `ros2 topic info NOM --verbose` montre les endpoints et leur compatibilité. Un simple `topic hz` peut lui-même être influencé par la QoS et la charge de la machine.
 
 Les noms de frames se lisent dans les headers; ils sont sans `/` initial. Les noms de topics de ce tableau incluent le `/` pour expliciter le namespace racine. Plusieurs sources utilisent des noms absolus : ajouter un namespace au launch ne suffit pas à isoler toutes les interfaces du projet.
+
+## ICP et frames
+
+`/icp_odom` est un topic de mesure; son frame d’en-tête est `icp_odom`, mais son producteur a `publish_tf=false`. L’EKF utilise les vitesses, puis publie `odom → base_footprint`. Le SLAM reçoit `/odometry/filtered`. Ne pas confondre les noms de topics avec les IDs des frames. [Caméra et ICP](Camera-et-ICP).

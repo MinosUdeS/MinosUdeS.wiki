@@ -1,12 +1,14 @@
 # Robot réel — démarrage et validation
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Conditions de départ
 
 Avoir terminé [l’installation](Installation-Minos) et [la préparation réseau/matériel](Reseau-et-materiel). Pour les premières vérifications, maintenir les roues hors contact avec le sol ou utiliser la méthode de mise en service prévue pour la plateforme; identifier l’arrêt matériel. Cela permet de vérifier les signes des moteurs sans déplacer la plateforme.
 
-Lire les défauts C01–C08 de [l’état du code](Etat-du-code). En particulier, les verrous ROS d’urgence et la surveillance des retours moteurs ont des limites observables dans cette version. La documentation ne remplace pas la validation du programme PLC, absent de l’archive.
+Vérifier les verrous ROS, les retours moteurs et le comportement de la machine d’états avant les déplacements. Le programme PLC n’est pas inclus dans l’archive; sa validation fait partie de la mise en service de la plateforme.
 
 ## 1. Démarrer les capteurs et l’estimation
 
@@ -18,7 +20,7 @@ ros2 launch minos_bringup robot.launch.py \
   navigation:=false rtabmap:=false teleop:=false rviz:=false
 ```
 
-Cette commande conserve les pilotes, le hardware, le modèle, l’EKF et le mux. Elle désactive explicitement le SLAM : contrairement à un ancien README, **`rtabmap` vaut `true` par défaut dans le launch actuel**.
+Cette commande conserve les pilotes, le hardware, le modèle, l’EKF et le mux. Elle désactive explicitement le SLAM et l’ICP inclus dans son launch : contrairement à un ancien README, **`rtabmap` vaut `true` par défaut dans le launch actuel**.
 
 Pour inspecter uniquement les pilotes sans ouvrir les sockets PLC, ajouter `hardware:=false`. L’EKF démarre tout de même, mais ne fournira pas nécessairement d’odométrie utile sans `/odom`. Ne pas interpréter ce mode comme un bringup complet de déplacement.
 
@@ -86,6 +88,14 @@ Sans RTAB-Map, choisir `odom` comme Fixed Frame. Avec le SLAM, choisir `map`. Le
 
 ## 6. Passer au SLAM puis à Nav2
 
-Arrêter le premier bringup proprement, puis relancer avec `rtabmap:=true` et `navigation:=false` pour construire la carte. Après validation des TF, de la carte, de la chaîne de vitesse corrigée et des arrêts, ajouter `navigation:=true`. Ne pas démarrer une deuxième instance entière de `robot.launch.py` par-dessus la première.
+Arrêter le premier bringup proprement, puis relancer avec `rtabmap:=true` et `navigation:=false` pour construire la carte. Avec le nouveau profil, vérifier également `/icp_odom` et sa fusion EKF. Après validation des TF, de la carte, du circuit de vitesse et des arrêts, ajouter `navigation:=true`. Ne pas démarrer une deuxième instance entière de `robot.launch.py` par-dessus la première.
 
 Consulter [SLAM](SLAM-et-cartes), [Localisation](Localisation) et [Navigation](Navigation) pour les commandes complètes.
+
+## Profil caméra, ICP et vitesses de cette version
+
+`robot.launch.py` inclut maintenant `rtabmap_cam.launch.py` : images RealSense + scan, `visual_odometry=false`, `icp_odometry=true`. Le SLAM lit `/odometry/filtered`, tandis que l’ICP publie `/icp_odom` pour l’EKF sans TF propre.
+
+`camera=false` coupe seulement le pilote; cela ne sélectionne pas la variante SLAM sans caméra. Suivre [le profil LiDAR seul](Camera-et-ICP) si c’est le mode souhaité. Les autres règles de surveillance matérielle restent à valider.
+
+Le clavier est maintenant limité à ±0,25 m/s et ±0,3 rad/s; il conserve la dernière consigne. Les modes actuels sont Start, Manuel, Autonome, Stop, Arret_Urgence. Suiveur a été retiré. Aucune base réelle n’est fournie par le ZIP.

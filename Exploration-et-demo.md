@@ -1,6 +1,8 @@
 # Exploration autonome et démonstration aller-retour
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## État des outils d’exploration
 
@@ -55,3 +57,7 @@ Si Nav2 n’est pas disponible au premier essai, `send_next_goal` retourne sans 
 ## Synchronisation avec le bras UR
 
 Le source comporte un TODO pour attendre un signal de fin du bras avant de repartir. Aucun protocole de coordination ni package UR n’est livré dans l’archive. La démo actuelle n’attend donc pas un bras et ne doit pas être documentée comme une cellule AMR–UR opérationnelle.
+
+## Périmètre de la nouvelle archive
+
+Les trois explorateurs et `megageniale_demo.py` sont inchangés entre les ZIP. Le nouveau mode de fusion ICP ne répare pas leurs sources de pose ni leur gestion des actions. Suiveur a été retiré du contrôle principal; cela n’intègre pas un explorateur au mode Autonome.

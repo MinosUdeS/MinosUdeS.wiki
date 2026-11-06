@@ -1,6 +1,8 @@
 # Package — minos_description
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## Rôle
 
@@ -41,7 +43,7 @@ Le launch historique `slam.launch.py` attend dans `config` les trois YAML `ekf.y
 
 ## Dépendances déclarées dans le manifeste
 
-Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. Les groupes à installer sont dans [Installation Minos](Installation-Minos).
+Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
 
 | Catégorie | Dépendance |
 |---|---|
@@ -56,7 +58,7 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 
 | Commande | Module ciblé | Présence du module source |
 |---|---|---|
-| `ros2 run minos_description key_controller` | `minos_description.controller.key_controller:main` | **Absent à ce chemin** |
+| `ros2 run minos_description key_controller` | `minos_description.controller.key_controller:main` | **Module absent à ce chemin installé** |
 
 ## Launchs présents
 
@@ -67,11 +69,11 @@ Cette liste décrit `package.xml`; elle peut être incomplète pour le runtime. 
 | `robot_display.launch.py` | `ros2 launch minos_description robot_display.launch.py --show-args` |
 | `slam.launch.py` | `ros2 launch minos_description slam.launch.py --show-args` |
 
-Les valeurs déclarées et leurs lignes source sont recensées dans [Référence des launchs](Reference-launchs). Une commande d’inspection peut échouer si une dépendance ou ressource manque déjà au chargement du launch.
+Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
 
-## Interfaces créées par les modules Python locaux
+## Interfaces déclarées dans les modules Python locaux
 
-Lecture statique des appels actifs; les launchs peuvent renommer les nœuds et remapper les topics. Les dépendances externes lancées ne sont pas développées dans cette table.
+Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
 
 | Sens | Type dans le code | Nom dans le code | Source |
 |---|---|---|---|
@@ -79,19 +81,28 @@ Lecture statique des appels actifs; les launchs peuvent renommer les nœuds et r
 
 ## Fichiers sources de référence
 
-Chemins relatifs au workspace d’origine. Les fichiers volumineux de meshes et les bibliothèques tierces incluses ne sont pas recopiés dans le wiki.
+Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
 
-| Chemin | Fonction du fichier |
+| Chemin | Fonction |
 |---|---|
-| `src/minos_description/config/bridge_config.yaml` | Paramètres/configuration |
-| `src/minos_description/config/sensors_sim.yaml` | Paramètres/configuration |
-| `src/minos_description/controller/key_controller.py` | Implémentation ou ressource du package |
-| `src/minos_description/description/minos_urdf/robot.urdf.xacro` | Modèle paramétrique du robot |
-| `src/minos_description/launch/description.launch.py` | Composition de nœuds et arguments |
-| `src/minos_description/launch/display.launch.py` | Composition de nœuds et arguments |
-| `src/minos_description/launch/robot_display.launch.py` | Composition de nœuds et arguments |
-| `src/minos_description/launch/slam.launch.py` | Composition de nœuds et arguments |
-| `src/minos_description/minos_description/description/minos_urdf/robot.urdf.xacro` | Modèle paramétrique du robot |
-| `src/minos_description/package.xml` | Manifeste, nom ROS et dépendances |
-| `src/minos_description/setup.cfg` | Emplacement des scripts installés |
-| `src/minos_description/setup.py` | Installation Python, ressources et entry points |
+| `src/minos_description/__init__.py` | Implémentation ou ressource |
+| `src/minos_description/config/bridge_config.yaml` | Configuration |
+| `src/minos_description/config/sensors_sim.yaml` | Configuration |
+| `src/minos_description/controller/__init__.py` | Implémentation ou ressource |
+| `src/minos_description/controller/key_controller.py` | Implémentation ou ressource |
+| `src/minos_description/description/minos_urdf/robot.urdf.xacro` | Modèle et plugins |
+| `src/minos_description/launch/description.launch.py` | Composition, arguments, remappings |
+| `src/minos_description/launch/display.launch.py` | Composition, arguments, remappings |
+| `src/minos_description/launch/robot_display.launch.py` | Composition, arguments, remappings |
+| `src/minos_description/launch/slam.launch.py` | Composition, arguments, remappings |
+| `src/minos_description/minos_description/__init__.py` | Implémentation ou ressource |
+| `src/minos_description/minos_description/description/minos_urdf/robot.urdf.xacro` | Modèle et plugins |
+| `src/minos_description/package.xml` | Manifeste et dépendances déclarées |
+| `src/minos_description/rviz/config.rviz` | Implémentation ou ressource |
+| `src/minos_description/setup.cfg` | Configuration |
+| `src/minos_description/setup.py` | Installation / compilation |
+| `src/minos_description/world/box_large.sdf` | Monde Gazebo |
+| `src/minos_description/world/box_medium.sdf` | Monde Gazebo |
+| `src/minos_description/world/my_world.sdf` | Monde Gazebo |
+| `src/minos_description/world/office.sdf` | Monde Gazebo |
+| `src/minos_description/world/world.sdf` | Monde Gazebo |

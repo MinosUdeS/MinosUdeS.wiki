@@ -1,6 +1,8 @@
 # Installer les dépendances et compiler Minos
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## 1. Créer le workspace
 
@@ -9,7 +11,7 @@ L’archive fournie contient déjà un dossier `src` au premier niveau. Extraire
 ```bash
 mkdir -p "$HOME/Minos"
 # Adapter uniquement ce chemin à l’emplacement du ZIP téléchargé.
-unzip "$HOME/Downloads/src(1).zip" -d "$HOME/Minos"
+unzip "$HOME/Downloads/src(2).zip" -d "$HOME/Minos"
 cd "$HOME/Minos"
 test -f src/minos_bringup/package.xml
 ```
@@ -96,7 +98,7 @@ ros2 interface show minos_interfaces/msg/MotorState
 ros2 launch minos_bringup sim.launch.py --show-args
 ```
 
-Les exécutables déclarés ne garantissent pas que leur import réussit. Exemple : l’entry point clavier de `minos_description` référence un module absent. Utiliser `ros2 run minos_hardware key_controller` dans les guides. Voir [État du code](Etat-du-code).
+Les exécutables déclarés ne garantissent pas que leur import réussit. Exemple : l’entry point clavier de `minos_description` référence un module absent. Utiliser `ros2 run minos_hardware key_controller` dans les guides.
 
 ## 6. Vérifier les API de simulation installées
 
@@ -119,3 +121,9 @@ source install/setup.bash
 ```
 
 Pour les dépendants d’une interface modifiée, utiliser `--packages-up-to` pour la cible ou recompiler le workspace. Arrêter les nœuds concernés puis les relancer : un processus déjà lancé ne recharge pas automatiquement tous ses paramètres.
+
+## Cartes et différences de cette livraison
+
+La nouvelle archive ne fournit aucune base RTAB-Map `.db`. Le dossier de cartes est créé par les bringups. En mode cartographie, choisir un nom de base de session; en mode localisation, fournir un fichier non vide sauvegardé auparavant. Le retrait de `minos_sim_office.db` n’est pas une erreur de compilation.
+
+Les manifestes restent ceux de la première archive. Le nouveau circuit ICP utilise `rtabmap_odom`, apporté par le groupe `rtabmap-ros` ci-dessus. Vérifier `ros2 pkg executables rtabmap_odom` et l’existence de `icp_odometry`. [Changements de version](Changements-version).

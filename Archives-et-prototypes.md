@@ -1,6 +1,8 @@
 # Archives, prototypes et éléments hors packages
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 ## `minos_simulation_nav2`
 
@@ -22,7 +24,7 @@ Ces deux dossiers sont de vrais packages, détaillés dans leurs fiches. Le prem
 
 ## Autres fichiers
 
-`src/commande_ros2` contient des commandes historiques pointant parfois vers `minos_application`, TurtleBot ou des chemins d’anciens utilisateurs. Ces packages/chemins ne définissent pas la version courante. `src/AMR/Test.py` est un script isolé hors package ROS, sans intégration dans les bringups analysés.
+`src/commande_ros2` contient des commandes historiques pointant parfois vers `minos_application`, TurtleBot ou des chemins d’anciens utilisateurs. Ces packages/chemins ne définissent pas la version courante. `src/AMR/Test.py` est vide dans cette archive et n’a aucune intégration dans les bringups.
 
 Le dossier `doc` contient des notes de conversion CAO et un inventaire d’environnement Python. La documentation livrée ici ne reproduit pas les fichiers de clés ni leurs contenus; ils ne sont pas nécessaires aux procédures ROS du wiki.
 

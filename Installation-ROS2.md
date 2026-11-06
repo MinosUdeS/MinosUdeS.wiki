@@ -1,6 +1,8 @@
 # Installer ROS 2 Jazzy depuis zéro
 
-[Accueil](Home) · [Packages](Packages) · [Dépannage](Depannage) · [Index](Index)
+[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+
+[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
 Cette procédure prépare Ubuntu 24.04. Si Jazzy est déjà installé et que le test talker/listener fonctionne, passer à [Installer Minos](Installation-Minos). Les commandes d’installation s’exécutent sur la machine Ubuntu cible, avec un accès administrateur et Internet.
 
@@ -85,3 +87,9 @@ fi
 Pour compiler depuis un environnement propre, ouvrir un terminal qui ne charge que `/opt/ros/jazzy` : [Compilation](Installation-Minos). Ne pas sourcer plusieurs distributions ROS dans un même shell.
 
 Source : [installation Ubuntu par le projet ROS](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html). La sélection des dépendances spécifiques à Minos est expliquée à la page suivante.
+
+## Version de cette procédure
+
+Procédure revue pour cette édition du 5 novembre 2026. La cible du projet reste Ubuntu 24.04/Jazzy; ne pas remplacer la distribution par la plus récente sans adapter les dépendances. En cas de conflit de dépendances de `ros-dev-tools`, vérifier les suites Ubuntu activées (`noble`, `noble-updates`, `noble-backports`) selon la documentation ROS avant de modifier les sources apt.
+
+Le texte source officiel peut être consulté dans [le dépôt de documentation ROS, branche Jazzy](https://github.com/ros2/ros2_documentation/blob/jazzy/source/Installation/Ubuntu-Install-Debs.rst), notamment si le site HTML applique une protection d’accès.
