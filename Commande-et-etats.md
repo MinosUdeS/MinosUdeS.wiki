@@ -4,34 +4,41 @@
 
 [Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-## Routage actuel des commandes Nav2
+## Routage actuel des commandes de vitesse
 
-Le nouveau YAML sépare la sortie du collision monitor de l’entrée du smoother. Les noms actuels sont :
-
-| Producteur | Topic | Consommateur |
-|---|---|---|
-| Controller / behavior server | `/cmd_vel_nav` | Velocity smoother |
-| Velocity smoother | `/cmd_vel_smoothed` | Collision monitor |
-| Collision monitor | `/cmd_vel_nav_safe` | Twist mux |
-| Twist mux | `/cmd_vel` | Machine d’états réelle ou bridge Gazebo |
-| Machine d’états réelle | `/cmd_vel_state_mach` | `plc_com` |
-
-**`/cmd_vel_nav_raw` était une proposition de l’ancienne documentation; il n’est pas utilisé par cette version.** Le nom `/cmd_vel_nav` est maintenant celui de la commande brute, et `/cmd_vel_nav_safe` celui de la sortie surveillée. Les deux branches du launch Nav2 conservent ce routage par l’intermédiaire du même YAML.
+Le diagramme ci-dessous décrit l'acheminement de la commande de vitesse des différentes sources jusqu'au PLC ou à la simulation Gazebo.
 
 ```mermaid
 flowchart TD
-  Ctrl["Contrôleur et comportements"] --> Smooth["/cmd_vel_nav vers smoother"]
-  Smooth --> CM["/cmd_vel_smoothed vers collision monitor"]
-  CM --> Mux["/cmd_vel_nav_safe vers twist_mux"]
-  Manual["Manette /cmd_vel_joy"] --> Mux
-  Keyboard["Clavier /cmd_vel_teleop"] --> Mux
-  Student["Code /cmd_vel_student"] --> Mux
-  Mux --> Cmd["/cmd_vel"]
-  Cmd --> FSM["Réel : machine puis PLC"]
-  Cmd --> Sim["Simulation : bridge Gazebo"]
-```
+  nav2(["Nav2 <br>(Collision&nbspmonitor)"])
+  nav_cmd["<span style='white-space: nowrap'>/cmd_vel_nav_safe</span>"]
+  mux(["twist_mux"])
+  joy(["Manette"])
+  joy_cmd["<span style='white-space: nowrap'>/cmd_vel_joy</span>"]
+  key(["Clavier"])
+  key_cmd["<span style='white-space: nowrap'>/cmd_vel_teleop</span>"]
+  student(["Code étudiant"])
+  stu_cmd["<span style='white-space: nowrap'>/cmd_vel_student</span>"]
+  Cmd["<span style='white-space: nowrap'>/cmd_vel</span>"]
+  plc(["PLC"])
+  gz(["Gazebo"])
+  sm(["Machine à états"])
+  sm_cmd["<span style='white-space: nowrap'>/cmd_vel_state_mach</span>"]
 
-Le monitor traite le circuit Nav2. Les entrées manuelles du mux ne traversent pas ce même filtre. Le clavier Minos en simulation choisit encore directement `/cmd_vel` selon la présence de `/clock`. Le docking est lancé sans remapping de sa commande; vérifier son endpoint avant de l’utiliser, car il peut produire sur `/cmd_vel` directement. Aucune procédure de docking n’est validée dans cette archive.
+  nav2 --> nav_cmd;
+  nav_cmd --> mux;
+  joy --> joy_cmd;
+  joy_cmd --> mux;
+  key --> key_cmd;
+  key_cmd --> mux
+  student --> stu_cmd;
+  stu_cmd --> mux;
+  mux --> Cmd;
+  Cmd --> sm;
+  Cmd --> gz;
+  sm --> sm_cmd;
+  sm_cmd --> plc;
+```
 
 ## Priorités et verrous du mux
 
@@ -48,13 +55,8 @@ Le monitor traite le circuit Nav2. Les entrées manuelles du mux ne traversent p
 | Stop | `/block_stop` | 190 | 0,0 |
 | Blocage autonome | `/block_autonome` | 85 | 0,0 |
 
-Les sources de priorité inférieure au verrou actif sont bloquées. Le verrou autonome laisse donc passer clavier/manette et bloque navigation/code étudiant. Les deux YAML mux, dans bringup et teleop, ont les mêmes valeurs.
-
-La machine émet toujours son urgence sur `/emergency_stop_2`, absent des verrous du mux. L’entrée externe `/emergency_stop` et la sortie de la machine remplissent des rôles différents. Bloquer un mux ne garantit pas l’émission d’un nouveau zéro vers le PLC; ce comportement est détaillé dans les conditions de transmission ci-dessous.
 
 ## États disponibles
-
-Le mode **Suiveur a été retiré** du code de la machine, du mapping PLC, du clavier et du panneau. Les états actuels sont Start, Manuel, Autonome, Stop et Arret_Urgence.
 
 | Demande / méthode | Origine autorisée | Destination |
 |---|---|---|
@@ -75,8 +77,6 @@ La machine émet `/robot_state` à 1 Hz et lors des transitions. Start/Stop acti
 `twist_callback()` relaie une commande uniquement hors Start/Stop/Arret_Urgence et lorsque `/plc_state` vaut exactement `Start`. Une commande refusée n’entraîne pas l’envoi immédiat d’un Twist nul dans le source actuel.
 
 `plc_com` utilise un watchdog de commande de 0,5 s puis une rampe commune aux roues, limitée par `ACC_MAX=1.5` m/s². L’absence de nouveau message et une commande nulle ne sont donc pas le même événement. La procédure d’arrêt complète doit être confrontée au programme PLC réel.
-
-Le code ROS envoie 3 pour Manuel/Autonome, tandis que le code de retour PLC 3 est nommé Idle. Cette observation ne suffit pas à modifier le handshake : les deux directions peuvent avoir des conventions distinctes. [Protocole](Protocole-PLC).
 
 ## Surveillance réellement présente
 
