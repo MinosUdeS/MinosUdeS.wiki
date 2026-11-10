@@ -6,29 +6,33 @@
 
 ## Rôle et points d’entrée
 
-Assemble les autres packages. **`robot.launch.py` est le vrai robot; `sim.launch.py` est Gazebo.** Les deux utilisent maintenant le même launch SLAM caméra et le même EKF roues/ICP/IMU, avec des topics capteurs et une horloge différents.
+Le package `minos_bringup` contient les launch files haut niveau du projet. Ne contient pas la totalité des launch files du projet, certain des autres launch files sont contenu dans les autres packages du projet. 
 
 | Launch | Fonction |
 |---|---|
-| `robot.launch.py` | Modèle, pilotes, PLC/modes/roues, EKF, SLAM caméra/ICP, Nav2, mux, RViz |
-| `sim.launch.py` | Gazebo/modèle/bridge, EKF, SLAM caméra/ICP, Nav2, mux, RViz |
-| `twist_mux.launch.py` | Mux avec YAML sélectionnable, sortie `/cmd_vel` |
+| `robot.launch.py` | Lance les nœuds nécessaires au fonctionnement du vrai robot |
+| `sim.launch.py` | Lance les nœuds nécessaires pour faire fonctionner le pipeline en simulation Gazebo |
+| `twist_mux.launch.py` | Lance `twist_mux` avec le fichier de configuration YAML (`src/Minos_bringup/config/twist_mux.yaml`)|
 | `rviz.launch.py` | RViz et reconstruction RGB-D `/voxel_cloud` |
 | `tf_tree.launch.py` | Inspection du modèle/TF, articulation de démonstration optionnelle |
 
-## Défauts importants
-
-| Argument | Simulation | Réel |
-|---|---|---|
-| `navigation` | true | false |
-| `rtabmap` | true | true |
-| `teleop` | false | false |
-| `twist_mux` | true | true |
-| Interface principale | `main_rviz=true` | `rviz=false` |
-| `localization` | false : cartographie | false : cartographie |
-| `database_path` | `minos_sim_<world>.db` | `minos_real.db` |
-
-Le réel expose aussi `camera`, `lidar`, `imu`, `hardware`, tous true. L’EKF est inclus sans interrupteur dédié. `localization` est le mode RTAB-Map, pas le lancement de l’EKF.
+## Options de lancement
+Les fichiers `robot.launch.py` et `sim.launch.py` peuvent être lancés avec des paramètres différents. Les paramètres sont les suivant :
+| Argument | Description | Valeur défaut - réel | Valeur défaut simulation |
+|---|---|---|---|
+| `navigation` | Lance le module de navigation autonome Nav2 | false | true |
+| `rtabmap` | Lance le module de SLAM RTAB-Map | true | true |
+| `teleop` | Lance le noeud de contrôle par manette de jeu | false | false |
+| `twist_mux` | Lance le multiplexeur pour la sélection de la source de commande de vitesse | true | true |
+| `rviz \| main_rviz`| Lance l'interface rviz avec la configuration du projet | false | true |
+| `localization` | Utilise la carte préenregistrer pour se localiser | false | false |
+| `database_path` | Chemin du fichier vers la base de données | `minos_real.db` | `minos_sim_<world>.db` |
+| `lidar` | Condition de lancement pour le package du lidar | true | s/o |
+| `camera` | Condition de lancement pour le package de la caméra | true | s/o |
+| `imu` | Condition de lancement pour le package de l'imu | true | s/o |
+| `hardware` | Condition de lancement pour le package de la machine à état et l'odométrie des encodeurs | true | s/o | 
+| `initial_pose` | Indique la pose initiale dans le repère monde pour RTAB-Map en mode localisation | '' | '' | 
+| `world` | Indique la carte à utiliser pour la simulation gazebo | s/o | 'office' |
 
 ## Caméra et odométrie
 
