@@ -4,10 +4,6 @@
 
 [Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-Déclarations extraites des fichiers de `src(2).zip`, sans exécuter ROS. Les défauts d’un enfant peuvent être remplacés par le parent. Les descriptions sont celles du code; un argument déclaré mais non transmis à un nœud peut rester sans effet.
-
-Les expressions dépendant du contexte sont montrées telles qu’écrites. Les launchs historiques non packagés sont recensés dans [Archives](Archives-et-prototypes). Les deux variantes RTAB et les launchs constructeur sont inclus ci-dessous.
-
 ## estimation_module
 
 ### ekf.launch.py
