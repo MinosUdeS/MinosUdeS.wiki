@@ -6,7 +6,7 @@
 
 ## Rôle
 
-Fournit le modèle mécanique Xacro/URDF, les meshes, les mondes SDF, les ponts Gazebo–ROS et les launchs de description. Il ne représente pas un driver de commande du robot physique. Son packaging effectif est `ament_python`, même si le manifeste mentionne aussi `ament_cmake` comme outil de build.
+Fournit le modèle mécanique Xacro/URDF, les meshes, les mondes SDF, les ponts Gazebo–ROS et les launchs de description.
 
 ## Launchs
 
@@ -35,12 +35,6 @@ Le robot a deux joints de roues continus et quatre roulettes fixes dans le Xacro
 
 Le spawn sélectionne le monde par nom et insère `minos` à (1,−0,5,0,65). Le serveur et le bridge sont composés dans un container Gazebo distinct. La GUI `gz sim -g` est démarrée sans interrupteur dans le launch principal. [Modèle et mondes](Mondes-et-modele).
 
-## Défauts à connaître
-
-L’entry point `key_controller` pointe vers `minos_description.controller.key_controller`, mais ce sous-module n’existe pas dans le package installé : le fichier `controller/key_controller.py` est dans un dossier frère exclu par la sélection de packages. Le clavier du guide est celui de `minos_hardware`.
-
-Le launch historique `slam.launch.py` attend dans `config` les trois YAML `ekf.yaml`, `slam_toolbox_params.yaml`, `nav2_params.yaml`, absents ici. Ne pas le lancer en remplacement du bringup RTAB sans reconstruire explicitement ce parcours.
-
 ## Dépendances déclarées dans le manifeste
 
 Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
@@ -54,11 +48,6 @@ Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour
 | `exec_depend` | `ros_gz_bridge` |
 | `exec_depend` | `robot_localization` |
 
-## Exécutables installés ou déclarés
-
-| Commande | Module ciblé | Présence du module source |
-|---|---|---|
-| `ros2 run minos_description key_controller` | `minos_description.controller.key_controller:main` | **Module absent à ce chemin installé** |
 
 ## Launchs présents
 
@@ -78,31 +67,3 @@ Lecture statique des appels non commentés; les launchs peuvent renommer et rema
 | Sens | Type dans le code | Nom dans le code | Source |
 |---|---|---|---|
 | Publication | `TwistStamped` | `/cmd_vel_teleop` | `src/minos_description/controller/key_controller.py:21` |
-
-## Fichiers sources de référence
-
-Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
-
-| Chemin | Fonction |
-|---|---|
-| `src/minos_description/__init__.py` | Implémentation ou ressource |
-| `src/minos_description/config/bridge_config.yaml` | Configuration |
-| `src/minos_description/config/sensors_sim.yaml` | Configuration |
-| `src/minos_description/controller/__init__.py` | Implémentation ou ressource |
-| `src/minos_description/controller/key_controller.py` | Implémentation ou ressource |
-| `src/minos_description/description/minos_urdf/robot.urdf.xacro` | Modèle et plugins |
-| `src/minos_description/launch/description.launch.py` | Composition, arguments, remappings |
-| `src/minos_description/launch/display.launch.py` | Composition, arguments, remappings |
-| `src/minos_description/launch/robot_display.launch.py` | Composition, arguments, remappings |
-| `src/minos_description/launch/slam.launch.py` | Composition, arguments, remappings |
-| `src/minos_description/minos_description/__init__.py` | Implémentation ou ressource |
-| `src/minos_description/minos_description/description/minos_urdf/robot.urdf.xacro` | Modèle et plugins |
-| `src/minos_description/package.xml` | Manifeste et dépendances déclarées |
-| `src/minos_description/rviz/config.rviz` | Implémentation ou ressource |
-| `src/minos_description/setup.cfg` | Configuration |
-| `src/minos_description/setup.py` | Installation / compilation |
-| `src/minos_description/world/box_large.sdf` | Monde Gazebo |
-| `src/minos_description/world/box_medium.sdf` | Monde Gazebo |
-| `src/minos_description/world/my_world.sdf` | Monde Gazebo |
-| `src/minos_description/world/office.sdf` | Monde Gazebo |
-| `src/minos_description/world/world.sdf` | Monde Gazebo |
