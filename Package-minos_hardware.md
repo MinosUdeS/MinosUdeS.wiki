@@ -16,12 +16,12 @@ Cette commande ouvre réellement les sockets TCP. Dans le parcours complet, ne p
 
 ## Nœuds
 
-| Exécutable | Entrées | Sorties / effet |
-|---|---|---|
-| `plc_com` | `/cmd_vel_state_mach`, `/robot_state`, TCP 2005 | TCP 2000, états moteurs, `/plc_state` |
-| `state_machine` | Commande mux, modes, retours PLC/moteurs, image, scan | Commande autorisée, état ROS, verrous, causes/refus |
-| `motor_to_odom` | Deux `MotorState` | `/odom`, `/joint_states` à 100 Hz nominal |
-| `key_controller` | Clavier, `/robot_state`, présence `/clock` | Twist et demandes de modes; limites 0,25 m/s et 0,3 rad/s |
+| Exécutable | Description | Entrées | Sorties / effet |
+|---|---|---|---|
+| `plc_com` | Gère la communication avec le PLC | `/cmd_vel_state_mach`, `/robot_state`, TCP 2005 | TCP 2000, états moteurs, `/plc_state` |
+| `state_machine` | Gère l'état du stack ROS en fonction de l'état du PLC | Commande mux, modes, retours PLC/moteurs, image, scan | Commande autorisée, état ROS, verrous, causes/refus |
+| `motor_to_odom` | Génère le message d'odométrie des roues selon l'info provenant du PLC | Deux `MotorState` | `/odom`, `/joint_states` à 100 Hz nominal |
+| `key_controller` | Permet de contrôler le robot avec un clavier d'ordinateur | Clavier, `/robot_state`, présence `/clock` | Twist et demandes de modes; limites 0,25 m/s et 0,3 rad/s |
 
 Les noms ROS sont imposés par le launch; en lancement direct ils peuvent prendre le nom constructeur du nœud. Vérifier `ros2 node list` avant `ros2 param` ou `ros2 node info`.
 
@@ -80,54 +80,36 @@ Lecture statique des appels non commentés; les launchs peuvent renommer et rema
 
 | Sens | Type dans le code | Nom dans le code | Source |
 |---|---|---|---|
-| Publication | `Twist` | `/cmd_vel_teleop` | `src/minos_hardware/minos_hardware/key_controller.py:62` |
-| Publication | `Twist` | `/cmd_vel` | `src/minos_hardware/minos_hardware/key_controller.py:63` |
-| Publication | `String` | `/key_state` | `src/minos_hardware/minos_hardware/key_controller.py:64` |
-| Publication | `Bool` | `/manuel_active` | `src/minos_hardware/minos_hardware/key_controller.py:70` |
-| Souscription | `String` | `robot_state` | `src/minos_hardware/minos_hardware/key_controller.py:74` |
-| Souscription | `MotorState` | `/motor_left_state` | `src/minos_hardware/minos_hardware/motor_to_odom.py:66` |
-| Souscription | `MotorState` | `/motor_right_state` | `src/minos_hardware/minos_hardware/motor_to_odom.py:70` |
-| Publication | `Odometry` | `/odom` | `src/minos_hardware/minos_hardware/motor_to_odom.py:74` |
-| Publication | `JointState` | `/joint_states` | `src/minos_hardware/minos_hardware/motor_to_odom.py:76` |
-| Publication | `Bool` | `emergency_stop` | `src/minos_hardware/minos_hardware/plc_com.py:76` |
-| Publication | `MotorState` | `motor_left_state` | `src/minos_hardware/minos_hardware/plc_com.py:77` |
-| Publication | `MotorState` | `motor_right_state` | `src/minos_hardware/minos_hardware/plc_com.py:78` |
-| Publication | `String` | `plc_state` | `src/minos_hardware/minos_hardware/plc_com.py:85` |
-| Souscription | `String` | `robot_state` | `src/minos_hardware/minos_hardware/plc_com.py:104` |
-| Souscription | `Twist` | `/cmd_vel_state_mach` | `src/minos_hardware/minos_hardware/plc_com.py:106` |
-| Publication | `String` | `robot_state` | `src/minos_hardware/minos_hardware/stateMach.py:25` |
-| Publication | `Twist` | `cmd_vel_state_mach` | `src/minos_hardware/minos_hardware/stateMach.py:26` |
-| Publication | `Bool` | `/emergency_stop_2` | `src/minos_hardware/minos_hardware/stateMach.py:27` |
-| Publication | `Bool` | `/block_stop` | `src/minos_hardware/minos_hardware/stateMach.py:28` |
-| Publication | `Bool` | `/block_autonome` | `src/minos_hardware/minos_hardware/stateMach.py:29` |
-| Publication | `StateInfo` | `/minos/state_info` | `src/minos_hardware/minos_hardware/stateMach.py:34` |
-| Souscription | `Bool` | `emergency_stop` | `src/minos_hardware/minos_hardware/stateMach.py:68` |
-| Souscription | `String` | `plc_state` | `src/minos_hardware/minos_hardware/stateMach.py:80` |
-| Souscription | `MotorState` | `motor_left_state` | `src/minos_hardware/minos_hardware/stateMach.py:86` |
-| Souscription | `MotorState` | `motor_right_state` | `src/minos_hardware/minos_hardware/stateMach.py:92` |
-| Souscription | `Image` | `/camera/camera/color/image_raw` | `src/minos_hardware/minos_hardware/stateMach.py:98` |
-| Souscription | `LaserScan` | `/scan` | `src/minos_hardware/minos_hardware/stateMach.py:104` |
-| Souscription | `Twist` | `/cmd_vel` | `src/minos_hardware/minos_hardware/stateMach.py:111` |
-| Souscription | `Joy` | `/joy` | `src/minos_hardware/minos_hardware/stateMach.py:117` |
-| Souscription | `String` | `/key_state` | `src/minos_hardware/minos_hardware/stateMach.py:123` |
-| Souscription | `String` | `/minos/state_request` | `src/minos_hardware/minos_hardware/stateMach.py:130` |
-| Souscription | `Bool` | `/manuel_active` | `src/minos_hardware/minos_hardware/stateMach.py:139` |
+| Publication | `Twist` | `/cmd_vel_teleop` | `src/minos_hardware/minos_hardware/key_controller.py` |
+| Publication | `Twist` | `/cmd_vel` | `src/minos_hardware/minos_hardware/key_controller.py` |
+| Publication | `String` | `/key_state` | `src/minos_hardware/minos_hardware/key_controller.py` |
+| Publication | `Bool` | `/manuel_active` | `src/minos_hardware/minos_hardware/key_controller.py` |
+| Souscription | `String` | `robot_state` | `src/minos_hardware/minos_hardware/key_controller.py` |
+| Souscription | `MotorState` | `/motor_left_state` | `src/minos_hardware/minos_hardware/motor_to_odom.py` |
+| Souscription | `MotorState` | `/motor_right_state` | `src/minos_hardware/minos_hardware/motor_to_odom.py` |
+| Publication | `Odometry` | `/odom` | `src/minos_hardware/minos_hardware/motor_to_odom.py` |
+| Publication | `JointState` | `/joint_states` | `src/minos_hardware/minos_hardware/motor_to_odom.py` |
+| Publication | `Bool` | `emergency_stop` | `src/minos_hardware/minos_hardware/plc_com.py` |
+| Publication | `MotorState` | `motor_left_state` | `src/minos_hardware/minos_hardware/plc_com.py` |
+| Publication | `MotorState` | `motor_right_state` | `src/minos_hardware/minos_hardware/plc_com.py` |
+| Publication | `String` | `plc_state` | `src/minos_hardware/minos_hardware/plc_com.py` |
+| Souscription | `String` | `robot_state` | `src/minos_hardware/minos_hardware/plc_com.py` |
+| Souscription | `Twist` | `/cmd_vel_state_mach` | `src/minos_hardware/minos_hardware/plc_com.py` |
+| Publication | `String` | `robot_state` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Publication | `Twist` | `cmd_vel_state_mach` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Publication | `Bool` | `/emergency_stop_2` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Publication | `Bool` | `/block_stop` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Publication | `Bool` | `/block_autonome` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Publication | `StateInfo` | `/minos/state_info` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Souscription | `Bool` | `emergency_stop` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Souscription | `String` | `plc_state` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Souscription | `MotorState` | `motor_left_state` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Souscription | `MotorState` | `motor_right_state` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Souscription | `Image` | `/camera/camera/color/image_raw` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Souscription | `LaserScan` | `/scan` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Souscription | `Twist` | `/cmd_vel` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Souscription | `Joy` | `/joy` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Souscription | `String` | `/key_state` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Souscription | `String` | `/minos/state_request` | `src/minos_hardware/minos_hardware/stateMach.py` |
+| Souscription | `Bool` | `/manuel_active` | `src/minos_hardware/minos_hardware/stateMach.py` |
 
-## Fichiers sources de référence
-
-Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
-
-| Chemin | Fonction |
-|---|---|
-| `src/minos_hardware/launch/hardware.launch.py` | Composition, arguments, remappings |
-| `src/minos_hardware/minos_hardware/__init__.py` | Implémentation ou ressource |
-| `src/minos_hardware/minos_hardware/config/__init__.py` | Implémentation ou ressource |
-| `src/minos_hardware/minos_hardware/config/constants.py` | Implémentation ou ressource |
-| `src/minos_hardware/minos_hardware/fake_plc.py` | Implémentation ou ressource |
-| `src/minos_hardware/minos_hardware/key_controller.py` | Implémentation ou ressource |
-| `src/minos_hardware/minos_hardware/motor_to_odom.py` | Implémentation ou ressource |
-| `src/minos_hardware/minos_hardware/plc_com.py` | Implémentation ou ressource |
-| `src/minos_hardware/minos_hardware/stateMach.py` | Implémentation ou ressource |
-| `src/minos_hardware/package.xml` | Manifeste et dépendances déclarées |
-| `src/minos_hardware/setup.cfg` | Configuration |
-| `src/minos_hardware/setup.py` | Installation / compilation |
