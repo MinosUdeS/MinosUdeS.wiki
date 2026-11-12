@@ -19,9 +19,9 @@ Pour la simulation, prévoir un environnement graphique fonctionnel et une accé
 | [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/index.html) | Intergiciel critique au fonctionnement de la partie logicielle |
 | [Nav2](https://docs.nav2.org/jazzy/) | Gère la navigation autonome |
 | [RTAB-Map](https://introlab.github.io/rtabmap/)| Gère la cartographie et la localisation (SLAM) |
-| [Robot localization](https://docs.ros.org/en/noetic/api/robot_localization/html/index.html) | EKF qui filtre l'odométrie |
+|[Robot localization](https://docs.ros.org/en/noetic/api/robot_localization/html/index.html) | EKF qui filtre l'odométrie |
 | [Joy](https://index.ros.org/p/joy/) | Permet de lire les entrées d'une manette de jeu |
-| [twist_mux](https://wiki.ros.org/twist_mux) | Permet de gérer plusieurs sources de commandes moteur |
+|[twist_mux](https://wiki.ros.org/twist_mux) | Permet de gérer plusieurs sources de commandes moteur |
 | [Gazebo](https://gazebosim.org/docs/harmonic/getstarted/) | Simulation du robot |
 
 ## Vérifier la machine
