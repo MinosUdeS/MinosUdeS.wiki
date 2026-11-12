@@ -43,8 +43,6 @@ apt-cache policy ros-jazzy-nav2-route ros-jazzy-opennav-docking
 sudo apt install ros-jazzy-nav2-route ros-jazzy-opennav-docking
 ```
 
-Des versions récentes de Jazzy publient `nav2_route`; il serait incorrect de le déclarer systématiquement réservé à une autre distribution. En revanche, un ancien dépôt ou une machine non mise à jour peut ne pas le fournir. Consigner les versions réellement installées plutôt que de mélanger les branches de Nav2. Voir [sources officielles](Sources-officielles).
-
 Le pilote `sllidar_ros2` et `tm_imu` sont déjà fournis en source; leur SDK C/C++ est inclus. `plc_com.py` utilise la bibliothèque standard Python (`socket`, `struct`), pas un pilote CAN Python pour le transport ROS–PLC.
 
 ## 3. Résoudre les manifestes
