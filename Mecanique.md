@@ -9,8 +9,7 @@
 
 Ce wiki couvre uniquement la **partie mécanique** de MINOS : commande des pièces, impression 3D, outils et assemblage.
 
-<!-- ![Vue d'ensemble de MINOS](images/minos-vue-densemble.jpg) -->
-*À compléter : photo ou rendu CAD du projet terminé.*
+![Vue d'ensemble de MINOS](images/minos-vue-densemble.png)
 
 ### Fiche rapide
 
