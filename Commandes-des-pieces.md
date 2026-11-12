@@ -75,8 +75,6 @@ Fournisseur : LaserAMP, TransMetal, etc.
 | Locknut M5×0,80, inox                  | 4   | À compléter                                                                                                                                                                                                                                                                                                                                                                                                             |
 | Washer M5, inox                        | 4   | À compléter                                                                                                                                                                                                                                                                                                                                                                                                             |
 
-CHC : tête cylindrique à six pans creux (*socket head cap screw*), acier.
-
 ### Moteurs
 
 | Désignation | Qté | Fournisseur | Notes |
