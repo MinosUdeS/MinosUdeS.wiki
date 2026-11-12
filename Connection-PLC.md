@@ -13,7 +13,7 @@ Cette procédure explique comment se connecter au PLC Siemens du robot à l'aide
 
 L'ordinateur peut être connecté au réseau local du robot en utilisant l'un des deux ports Ethernet externes.
 
-Architecture-PLC
+!Architecture-PLC
 
 ## Connexion physique
 
