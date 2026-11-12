@@ -18,34 +18,35 @@
 | Interaction | `minos_teleop`, `minos_rviz_panel` | Manette, sélection de vitesse, interface d’état |
 | Expérimentation | `minos_explorer`, `estimation_module`, `test_script` | Exploration et analyse, hors bringup principal |
 
-## Perception et estimation
+## Architecture ROS
 
 ```mermaid
 flowchart TD
-  Wheels["Roues ou DiffDrive Gazebo"] --> Odom["/odom"]
-  IMU["/imu/data"] --> EKF["EKF local"]
+  Wheels(["Roues ou DiffDrive Gazebo"]) --> Odom["/odom"]
+  IMU["/imu/data"] --> EKF(["EKF local"])
   Odom --> EKF
-  Scan["/scan"] --> ICP["icp_odometry /icp_odom"]
+  Scan["/scan"] --> ICP(["icp_odometry /icp_odom"])
   ICP --> EKF
   EKF --> Filtered["/odometry/filtered"]
-  Filtered --> SLAM["RTAB-Map"]
+  Filtered --> SLAM(["RTAB-Map"])
   Scan --> SLAM
-  RGBD["RGB-D réel ou simulé"] --> SLAM
+  RGBD(["RGB-D réel ou simulé"]) --> SLAM
   SLAM --> Map["/map et correction map → odom"]
-  Map --> Nav["Nav2"]
+  Map --> Nav(["Nav2"])
   Filtered --> Nav
   Nav --> Nav_cmd["/cmd_vel_nav_safe"]
-  Nav_cmd --> mux["twist_mux"]
+  Nav_cmd --> mux(["twist_mux"])
   mux --> cmd_vel["/cmd_vel"]
-  cmd_vel --> sm["robot_state_machine"]
+  cmd_vel --> sm(["robot_state_machine"])
   sm --> sm_cmd["/cmd_vel_state_mach"]
-  sm_cmd --> plc["plc_com"]
-  key["keyboard_controller"] --> key_cmd["/cmd_vel_teleop"]
+  sm_cmd --> plc(["plc_com"])
+  key(["keyboard_controller"]) --> key_cmd["/cmd_vel_teleop"]
   key_cmd --> mux
-  joy["joy"] --> joy_cmd["/cmd_vel_joy"]
+  joy(["joy"]) --> joy_cmd["/cmd_vel_joy"]
   joy_cmd --> mux
-  stu["Code étudiant"] --> stu_cmd["/cmd_vel_student"]
+  stu(["Code étudiant"]) --> stu_cmd["/cmd_vel_student"]
   stu_cmd --> mux
+  mux --> gz(["Simulation Gazebo"])
 ```
 
 Les deux bringups utilisent maintenant la variante caméra de RTAB-Map et activent l’ICP. L’odométrie visuelle reste désactivée : l’emploi des images dans le SLAM n’implique pas le lancement de `rgbd_odometry`.
