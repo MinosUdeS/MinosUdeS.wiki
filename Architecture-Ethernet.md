@@ -1,4 +1,4 @@
-# Voici l'architecture actuelle du robot
+# Architecture actuelle du robot
 
 Il est possible de se connecter au réseau local à partir des deux ports externes offerts.
 
