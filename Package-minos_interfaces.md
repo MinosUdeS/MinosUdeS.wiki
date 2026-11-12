@@ -15,14 +15,19 @@ ros2 interface show minos_interfaces/msg/StateInfo
 
 ## `MotorState`
 
-Décrit un retour d’un moteur avec timestamp ROS, ID CAN, positions, courant, ERPM, température et erreur. Les positions et vitesses sont des entiers 16 bits dans le schéma transmis. Le nom d’un champ ne prouve pas sa résolution physique : le courant ne reçoit pas de facteur dans le Python, et la vitesse reçue est multipliée par 10. [Contrat PLC](Protocole-PLC).
-
-`pos_rad` est un `int16`; `plc_com` y stocke les radians après conversion et troncature. Une modification vers un flottant est une évolution d’interface à répercuter dans tous les consommateurs, pas un changement purement cosmétique.
+Interface pour décrire l'état d'un moteur.
 
 | Nom | Type | Description |
 |---|---|---|
-| `can_id` | `int16` |  |
-| `can_id` | `int16` |  | 
+| `can_id` | `int16` | Identifiant du moteur |
+| `pos_deg` | `int16` | Position de l'encodeur en degré | 
+| `pos_rad` | `int16` | Position de l'encodeur en radian |
+| `cur_a` | `int16` | Courant en ampère |
+| `spd_erpm` | `int16` | Vitesse de l'encodeur en _erpm_ |
+| `temp_c` | `int8` | Température en C° |
+| `err` | `uint8` | Code d'erreur de l'encodeur |
+
+`pos_rad` est un `int16`; `plc_com` y stocke les radians après conversion et troncature ([Contrat PLC](Protocole-PLC)). Une modification vers un flottant est une évolution d’interface à répercuter dans tous les consommateurs, pas un changement purement cosmétique.
 
 ## `StateInfo`
 Message contenant l'information de l'état de la machine à état lors d'un changement d'état.
