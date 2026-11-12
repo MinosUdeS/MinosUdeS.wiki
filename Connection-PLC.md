@@ -103,17 +103,7 @@ Pour transférer le projet vers le PLC :
 | Mauvais PLC détecté | Vérifier l'adresse IP configurée dans le projet |
 | Impossible de télécharger le programme | Comparer la configuration matérielle du projet avec celle du PLC |
 
-## Informations réseau
-
-| Paramètre | Valeur |
-|------------|---------|
-| Adresse IP du PLC | À compléter |
-| Masque de sous-réseau | À compléter |
-| Nom PROFINET | À compléter |
-| Ports Ethernet accessibles | Port externe 1 et Port externe 2 |
-
 ## Notes
 
 - Les deux ports Ethernet externes donnent accès au réseau interne du robot.
 - Aucune configuration supplémentaire n'est normalement requise pour accéder au PLC à partir de ces ports.
-- Il estn **Accessible Devices** afin de valider la visibilité du PLC avant toute opération de diagnostic ou de téléchargement.
