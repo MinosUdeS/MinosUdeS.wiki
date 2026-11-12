@@ -20,6 +20,8 @@ L'ordinateur peut être connecté au réseau local du robot en utilisant l'un de
 1. Brancher un câble Ethernet entre l'ordinateur et l'un des ports Ethernet externes du robot.
 2. Vérifier que la connexion réseau est active sur l'ordinateur.
 3. S'assurer que l'ordinateur se trouve sur le même sous-réseau que le PLC.
+<img width="781" height="320" alt="image" src="https://github.com/user-attachments/assets/cd359ba7-531f-4f96-a36d-019ad20a2e18" />
+
 
 ## Ouvrir le projet TIA Portal
 
