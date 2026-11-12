@@ -13,19 +13,18 @@ Ce wiki couvre uniquement la **partie mécanique** de MINOS : commande des pièc
 
 ### Fiche rapide
 
-| | |
-|---|---|
-| Niveau requis | À compléter (débutant, intermédiaire, avancé) |
-| Temps estimé | À compléter (impression + assemblage) |
-| Budget approximatif | À compléter |
-| Nombre de personnes | À compléter |
-| Espace de travail | À compléter (table, ventilation, alimentation, etc.) |
-| Version du matériel documentée | À compléter (ex. v0.1) |
-| Dernière mise à jour du wiki | À compléter (date) |
+|                              |                  |
+| ---------------------------- | ---------------- |
+| Niveau requis                | Intermédiaire    |
+| Temps estimé                 | 8 heures         |
+| Budget approximatif          | ~1200$           |
+| Nombre de personnes          | 1 personnes      |
+| Espace de travail            | 1-2 tables       |
+|                              |                  |
+| Dernière mise à jour du wiki | 20 décembre 2026 |
 
 ### Fichiers du projet
-
-- Modèle CAD complet : [Onshape](À-compléter-lien-Onshape) (**À compléter** : lien du document Onshape)
+- Modèle CAD complet : [Onshape](https://cad.onshape.com/documents/836b4c28bc18dd775985ba8b/w/8bdd358cc1f13a804aff2d31/e/8a71f0934db46f25d5f01eb5?configuration=default&renderMode=0&uiState=6af5f38608122c68eca6be1d) (**À compléter** : lien du document Onshape)
 
 ---
 
