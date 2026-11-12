@@ -14,7 +14,7 @@ Le projet suit une démarche complète : construire le robot, acquérir les info
 |---|---|
 | **Mécanique** | [Ouvrir la section](Mecanique) — à compléter |
 | **Électrique** | [Ouvrir la section](Electrique) — à compléter |
-| **Logiciel** | [Ouvrir la documentation](Logiciel) — installation, simulation, robot réel, cartographie, navigation et maintenance |
+| **Logiciel** | [Ouvrir la section](Logiciel) — installation, simulation, robot réel, cartographie, navigation et maintenance |
 
 ## Du modèle virtuel au robot réel
 
