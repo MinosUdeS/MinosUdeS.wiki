@@ -10,14 +10,12 @@
 - [Électrique](Electrique)
   - **Démarrer**
   - **Comprendre**
-  - **Utiliser**
-  - **Diagnostiquer et maintenir**
-  - **Plans électriques**
     - [Plans PDF](Plans-PDF)
     - [Fichiers Autocad](Fichiers-Autocad)
-  - **Composantes Électriques**
     - [Batterie](Batterie)
     - [Liste des composantes](Liste-composantes)
+  - **Utiliser**
+  - **Diagnostiquer et maintenir**
 - [Logiciel](Logiciel)
   - **Démarrer**
     - [Prérequis et conventions](Prerequis)
