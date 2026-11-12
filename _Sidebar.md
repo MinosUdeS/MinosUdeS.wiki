@@ -2,6 +2,11 @@
 
 - [Présentation de MINOS](Home)
 - [Mécanique](Mecanique)
+  - [Risques et dangers](Risques-et-dangers)
+  - [Commandes des pièces](Commandes-des-pieces)
+  - [Impression des pièces](Impression-des-pieces)
+  - [Outils nécessaires](Outils-necessaires)
+  - [Assemblage](Assemblage)
 - [Électrique](Electrique)
 - [Logiciel](Logiciel)
   - **Démarrer**
