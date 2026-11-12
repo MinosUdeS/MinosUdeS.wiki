@@ -16,6 +16,7 @@
     - [Préparer le réseau et le matériel réel](Reseau-et-materiel)
     - [Simulation Gazebo — procédure pas à pas](Simulation)
     - [Robot réel — démarrage et validation](Robot-reel)
+    - [Connection au PLC](Connection-PLC)
   - **Comprendre**
     - [Architecture logicielle et circulation des données](Architecture)
     - [Repères TF, odométrie et EKF](TF-et-odometrie)
