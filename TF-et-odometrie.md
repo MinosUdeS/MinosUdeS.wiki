@@ -31,7 +31,7 @@ flowchart TD
 
 Chaque enfant TF doit avoir un seul parent cohérent, et chaque arête une autorité unique. `motor_to_odom` ne diffuse volontairement pas `odom → base_footprint`; le bridge actuel ne ponte pas non plus les TF Gazebo. Ne pas réactiver ces diffusions si l’EKF garde cette responsabilité.
 
-Le pilote IMU a son `sendTransform` commenté et le launch remappe aussi `/tf` vers `/tf_unused`. L’ancien `estimation_module/tf_publisher.launch.py` ajoute une autre pose IMU (`z=0.62`) : il ne doit pas être lancé avec le Xacro actuel qui définit déjà ce lien.
+Le pilote IMU a son `sendTransform` commenté et le launch remappe aussi `/tf` vers `/tf_unused`.
 
 ## Géométrie réellement configurée
 
@@ -70,9 +70,7 @@ Le vecteur de sélection suit l’ordre : `x, y, z, roll, pitch, yaw, vx, vy, vz
 | `odom1=/icp_odom` | vx, vy, vyaw |
 | `imu0=/imu/data` | yaw, vyaw, ax, ay |
 
-Le filtre est en 2D, à 30 Hz, `world_frame=odom`, `base_link_frame=base_footprint`. Il publie les accélérations filtrées. Les covariances des roues sont des valeurs codées, décrites comme provisoires dans le source; les covariances IMU ont maintenant une diagonale à 0,1 et des termes hors diagonale nuls. Elles demandent une calibration, pas une copie d’un autre robot.
-
-Les noms `imu0_differential=false` et `imu0_remove_gravitational_acceleration=true` sont corrigés dans cette version. Le retrait de gravité doit être validé avec le montage et les mesures réels. Dans la branche Combo du pilote IMU, le quaternion est maintenant assigné en w/x/y/z et les accélérations sont converties de g en m/s². Les autres formats de paquets doivent être vérifiés s’ils sont utilisés.
+Le filtre est en 2D, à 30 Hz, `world_frame=odom`, `base_link_frame=base_footprint`. Il publie les accélérations filtrées. Les covariances des roues sont des valeurs codées, décrites comme provisoires dans le source; les covariances IMU ont maintenant une diagonale à 0,1 et des termes hors diagonale nuls.
 
 ## Vérifier et interpréter
 
