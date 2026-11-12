@@ -6,7 +6,11 @@
 
 ## Rôle
 
-Configure `robot_localization/ekf_node` sous le nom `ekf_filter_node`. Les deux bringups le lancent systématiquement avec l’horloge adaptée. Il ne faut pas créer une deuxième autorité `odom → base_footprint`.
+Configurer et lancer l'EKF de [robot_localization](https://docs.ros.org/en/melodic/api/robot_localization/html/index.html) sous le nom `ekf_filter_node`. Le package contient le fichier de configuration de l'EKF `src/minos_localization/config/ekf.yaml` ainsi que le fichier de lancement de l'EKF `src/minos_localization/launch/localization.launch.py`. 
+
+
+L'EKF peut être lancé avec la commande ci-dessous. Cependant, le fichier `src/minos_bringup/launch/robot.launch.py` ou le fichier `src/minos_bringup/launch/sim.launch.py` lance déjà l'EKF. Donc, ne pas utiliser la commande ci-dessous si un des deux fichiers de lancement est déjà en fonction. 
+De plus, la commande bash est pour le vrai robot. En simulation, remplacer l'argument de `use_sim_time` de `false` à `true`.
 
 ```bash
 ros2 launch minos_localization localization.launch.py use_sim_time:=false
@@ -21,8 +25,6 @@ ros2 launch minos_localization localization.launch.py use_sim_time:=false
 | IMU | `imu0=/imu/data` | yaw, vyaw, ax, ay |
 
 Le filtre demande 30 Hz, fonctionne en 2D et publie `/odometry/filtered`, l’accélération filtrée et `odom → base_footprint`. `world_frame=odom`; RTAB-Map garde la correction globale `map → odom`. Les poses roues/ICP ne sont pas fusionnées dans cette configuration.
-
-Le nouveau fichier corrige `imu0_differential=false` et `imu0_remove_gravitational_acceleration=true`. Confirmer que le pilote ne retire pas déjà la gravité et que l’orientation/montage permettent cette opération.
 
 ## Dépendance au profil lancé
 
@@ -40,47 +42,3 @@ ros2 topic hz /icp_odom
 ros2 topic hz /odometry/filtered
 ros2 run tf2_ros tf2_echo odom base_footprint
 ```
-
-L’ancien `estimation_module` garde un autre filtre en `base_link` et `/imu_data`; il ne remplace pas ce fichier principal. La géométrie, les unités et les covariances restent à valider sur le robot.
-
-## Dépendances déclarées dans le manifeste
-
-Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
-
-| Catégorie | Dépendance |
-|---|---|
-| `buildtool_depend` | `ament_python` |
-| `exec_depend` | `robot_localization` |
-| `exec_depend` | `launch` |
-| `exec_depend` | `launch_ros` |
-
-## Exécutables installés ou déclarés
-
-Aucun entry point Python. Les exécutables C++/plugins et commandes applicables sont décrits plus haut.
-
-## Launchs présents
-
-| Fichier | Commande d’inspection |
-|---|---|
-| `localization.launch.py` | `ros2 launch minos_localization localization.launch.py --show-args` |
-
-Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
-
-## Interfaces déclarées dans les modules Python locaux
-
-Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
-
-Les interfaces C++ ou celles des composants externes sont décrites dans le contrat fonctionnel ci-dessus et dans [Topics et interfaces](Topics-et-interfaces).
-
-## Fichiers sources de référence
-
-Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
-
-| Chemin | Fonction |
-|---|---|
-| `src/minos_localization/config/ekf.yaml` | Configuration |
-| `src/minos_localization/launch/localization.launch.py` | Composition, arguments, remappings |
-| `src/minos_localization/minos_localization/__init__.py` | Implémentation ou ressource |
-| `src/minos_localization/package.xml` | Manifeste et dépendances déclarées |
-| `src/minos_localization/setup.cfg` | Configuration |
-| `src/minos_localization/setup.py` | Installation / compilation |
