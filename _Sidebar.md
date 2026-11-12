@@ -8,6 +8,10 @@
   - [Outils nécessaires](Outils-necessaires)
   - [Assemblage](Assemblage)
 - [Électrique](Electrique)
+  - **Démarrer**
+  - **Comprendre**
+  - **Utiliser**
+  - **Diagnostiquer et maintenir**
   - **Plans électriques**
     - [Plans PDF](Plans-PDF)
     - [Fichiers Autocad](Fichiers-Autocad)
