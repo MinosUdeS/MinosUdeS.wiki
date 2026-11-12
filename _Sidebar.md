@@ -5,7 +5,6 @@
 - [Électrique](Electrique)
 - [Logiciel](Logiciel)
   - **Démarrer**
-    - [Changements entre les deux archives Minos](Changements-version)
     - [Prérequis et conventions](Prerequis)
     - [Installer ROS 2 Jazzy depuis zéro](Installation-ROS2)
     - [Installer les dépendances et compiler Minos](Installation-Minos)
