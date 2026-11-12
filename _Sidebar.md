@@ -11,9 +11,8 @@
   - **Plans électriques**
     - [Plans PDF](Plans-PDF)
     - [Fichiers Autocad](Fichiers-Autocad)
-  - **Composantes**
+  - **Composantes Électriques**
     -[Batterie](Batterie)
-
     -[Liste des composantes](Liste-composantes)
 - [Logiciel](Logiciel)
   - **Démarrer**
