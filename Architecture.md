@@ -12,9 +12,8 @@
 | Modèle et simulation | `minos_description` | Xacro, TF fixes, Gazebo, bridge |
 | Acquisition réelle | `realsense_d415`, `tm_imu`, `sllidar_ros2` | Images, orientation/accélérations, scan |
 | Bas niveau | `minos_hardware`, `minos_interfaces` | TCP PLC, modes, états moteurs, odométrie roues |
-| Odométrie scan | `rtabmap_odom`, lancé par `minos_rtabmap` | Alignement des scans, `/icp_odom` |
-| Estimation locale | `minos_localization` | EKF, `/odometry/filtered`, `odom → base_footprint` |
-| Carte et correction globale | `minos_rtabmap` | RTAB-Map, `/map`, `map → odom` |
+| Carte et correction globale | `minos_rtabmap` | Cartographie et localisation (SLAM), `/map`, `map → odom`, générer l'odometrie visuelle (`/icp_odom`) |
+| Estimation locale | `minos_localization` | EKF, `odom → base_footprint` |
 | Navigation | `minos_navigation` | Planifier, suivre, lisser et filtrer les commandes Nav2 |
 | Interaction | `minos_teleop`, `minos_rviz_panel` | Manette, sélection de vitesse, interface d’état |
 | Expérimentation | `minos_explorer`, `estimation_module`, `test_script` | Exploration et analyse, hors bringup principal |
@@ -35,6 +34,18 @@ flowchart TD
   SLAM --> Map["/map et correction map → odom"]
   Map --> Nav["Nav2"]
   Filtered --> Nav
+  Nav --> Nav_cmd["/cmd_vel_nav_safe"]
+  Nav_cmd --> mux["twist_mux"]
+  mux --> cmd_vel["/cmd_vel"]
+  cmd_vel --> sm["robot_state_machine"]
+  sm --> sm_cmd["/cmd_vel_state_mach"]
+  sm_cmd --> plc["plc_com"]
+  key["keyboard_controller"] --> key_cmd["/cmd_vel_teleop"]
+  key_cmd --> mux
+  joy["joy"] --> joy_cmd["/cmd_vel_joy"]
+  joy_cmd --> mux
+  stu["Code étudiant"] --> stu_cmd["/cmd_vel_student"]
+  stu_cmd --> mux
 ```
 
 Les deux bringups utilisent maintenant la variante caméra de RTAB-Map et activent l’ICP. L’odométrie visuelle reste désactivée : l’emploi des images dans le SLAM n’implique pas le lancement de `rgbd_odometry`.
