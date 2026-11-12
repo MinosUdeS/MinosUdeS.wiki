@@ -2,24 +2,11 @@
 
 [Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
 
-**Une plateforme de robotique mobile pour apprendre en construisant.**
+**Une plateforme de robotique mobile pour apprendre.**
 
-MINOS est un projet étudiant en génie robotique à l’Université de Sherbrooke. Il vise à concevoir, intégrer et faire fonctionner un robot mobile autonome, en réunissant la conception mécanique, l’intégration électrique et le développement logiciel sur une même plateforme.
+MINOS est un projet majeur de conception en génie robotique et informatique à l’Université de Sherbrooke. Il vise à concevoir, intégrer et faire fonctionner un robot mobile autonome, en réunissant la conception mécanique, l’intégration électrique et le développement logiciel sur une même plateforme.
 
 Le projet suit une démarche complète : construire le robot, acquérir les informations de son environnement, estimer sa position et commander ses déplacements. La simulation et les essais sur le robot physique permettent d’expérimenter les choix de conception et d’observer leur effet sur le système entier.
-
-## Ce que permet MINOS
-
-| Fonction | Objectif |
-|---|---|
-| Percevoir | Observer l’environnement et les mouvements du robot à partir des capteurs |
-| Cartographier | Construire une représentation de l’espace parcouru |
-| Se localiser | Estimer la position et l’orientation du robot |
-| Naviguer | Planifier un déplacement vers une destination et suivre le chemin calculé |
-| Interagir | Utiliser des commandes manuelles et des modes de fonctionnement autonomes |
-| Expérimenter | Comparer les comportements en simulation et sur la plateforme réelle |
-
-Ces fonctions reposent sur l’intégration des différentes disciplines. Une mesure, un montage ou un réglage logiciel influence le comportement global : MINOS sert ainsi de support à l’apprentissage de la conception et de la mise au point d’un système robotique.
 
 ## Explorer le projet
 
