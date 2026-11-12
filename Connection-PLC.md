@@ -34,7 +34,7 @@ L'ordinateur peut être connecté au réseau local du robot en utilisant l'un de
 1. Dans TIA Portal, sélectionner :
 
    ```
-   Online > Accessible devices
+   Online > Go online
    ```
 
 2. Dans la section **PG/PC Interface**, sélectionner la carte réseau Ethernet utilisée pour la connexion au robot.
