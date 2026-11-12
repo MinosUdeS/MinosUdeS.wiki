@@ -9,6 +9,7 @@
   - [Assemblage](Assemblage)
 - [Électrique](Electrique)
   - **Démarrer**
+    - [Démarrer le robot](Demarrer-robot)
   - **Comprendre**
     - [Plans PDF](Plans-PDF)
     - [Fichiers Autocad](Fichiers-Autocad)
