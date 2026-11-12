@@ -18,6 +18,7 @@
     - [Référence des topics, services et actions](Topics-et-interfaces)
     - [Chaîne des vitesses et machine d’états](Commande-et-etats)
     - [Protocole TCP entre ROS et le PLC](Protocole-PLC)
+    - [Architecture TCP/IP Ethernet](Architecture-Ethernet)
   - **Utiliser**
     - [Téléopération au clavier et à la manette](Teleoperation)
     - [SLAM RTAB-Map, sauvegarde et nouvelles cartes](SLAM-et-cartes)
