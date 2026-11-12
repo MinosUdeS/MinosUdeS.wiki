@@ -16,8 +16,6 @@ cd "$HOME/Minos"
 test -f src/minos_bringup/package.xml
 ```
 
-Si le projet provient d’un clone Git, utiliser le checkout souhaité et relever `git branch --show-current` et `git rev-parse HEAD`. L’archive ne permet pas de déterminer l’URL du dépôt, la branche ou le commit : ces valeurs ne sont donc pas inventées ici.
-
 ## 2. Installer les dépendances utilisées par les launchs
 
 Les manifestes ne déclarent pas toutes les dépendances effectives. Installer explicitement les groupes ci-dessous en complément de rosdep.
