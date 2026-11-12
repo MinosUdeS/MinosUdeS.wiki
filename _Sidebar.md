@@ -12,8 +12,8 @@
     - [Plans PDF](Plans-PDF)
     - [Fichiers Autocad](Fichiers-Autocad)
   - **Composantes Électriques**
-    -[Batterie](Batterie)
-    -[Liste des composantes](Liste-composantes)
+    - [Batterie](Batterie)
+    - [Liste des composantes](Liste-composantes)
 - [Logiciel](Logiciel)
   - **Démarrer**
     - [Prérequis et conventions](Prerequis)
