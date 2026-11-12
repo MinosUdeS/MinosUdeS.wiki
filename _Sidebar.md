@@ -8,6 +8,12 @@
   - [Outils nécessaires](Outils-necessaires)
   - [Assemblage](Assemblage)
 - [Électrique](Electrique)
+  - **Plans électriques**
+    - [Plans PDF](Plans-PDF)
+    - [Fichiers Autocad](Fichiers-Autocad)
+  - **Composantes**
+    -[Batterie](Batterie)
+    -[Liste des composantes](Liste-composantes)
 - [Logiciel](Logiciel)
   - **Démarrer**
     - [Prérequis et conventions](Prerequis)
