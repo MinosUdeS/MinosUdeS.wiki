@@ -14,7 +14,7 @@
 - [Électrique](Electrique)
     - **Fonctionnement global**
     - **Guide d'opération**
-        - [Démarrer le robot](Démarrer-robot)
+        - [Démarrer le robot](Demarrer-robot)
     - **Déverminage**
     - **Fabrication & intégration**
         - [Plans PDF](Plans-PDF)
