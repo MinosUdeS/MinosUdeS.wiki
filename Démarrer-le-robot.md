@@ -1,6 +1,6 @@
-# Démarrer le robot
+# Étape initiale
 
-Avant de mettre le robot en marche, s'assurer que les batteries sont correctement branchées et que tous les disjoncteurs (breakers) sont activés.
+Avant de mettre le robot en marche, s'assurer que les batteries sont chargées et qu'aucun fil est lousse.
 
 ## Vérifications préalables
 
