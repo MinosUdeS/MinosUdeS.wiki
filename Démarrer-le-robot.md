@@ -11,4 +11,4 @@ Avant de mettre le robot en marche, s'assurer que les batteries sont chargées e
 
 > **Important :** Le robot ne pourra pas fonctionner correctement si l'un des disjoncteurs est laissé à la position OFF.
 
-Une fois ces vérifications effectuées, le robot est prêt à être mis sous tension et utilisé.
+Une fois ces vérifications effectuées, le robot est sous tension et est prêt à être utilisé.
