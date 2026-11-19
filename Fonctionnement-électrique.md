@@ -2,8 +2,7 @@
 
 ## Vue d'ensemble
 
-L'architecture électrique du système repose sur un robot autonome mobile (AMR) servant de plateforme principale. Celui-ci fournit l'alimentation nécessaire aux différents modules électroniques et assure les communications entre les composantes du projet. Les principaux éléments reliés au robot sont un ordinateur industriel (IPC), un automate programmable industriel (PLC), un moteur de commande, un capteur lidar ainsi qu'une interface utilisateur accessible par le Web.
-
+L'architecture électrique du système repose sur un robot autonome mobile (AMR) servant de plateforme principale. Celui-ci fournit l'alimentation nécessaire aux différents modules électroniques et assure les communications entre les composantes du projet. Les principaux éléments reliés au robot sont un ordinateur industriel (IPC), un automate programmable industriel (PLC), deux moteurs, un capteur lidar, une caméra RGBD, un scanneur de sécurité ainsi qu'un IMU.
 ## Distribution de l'énergie
 
 L'énergie électrique est fournie par la batterie du robot. Cette énergie est distribuée aux différents équipements embarqués grâce à un système de conversion et de protection électrique permettant d'obtenir les niveaux de tension requis par chacun des composants. Des dispositifs de sécurité, tels que des fusibles et des interrupteurs de protection, assurent la fiabilité du système.
