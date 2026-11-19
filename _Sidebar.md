@@ -13,6 +13,7 @@
         - [Assemblage](Assemblage)
 - [Électrique](Electrique)
     - **Fonctionnement global**
+        - [Fonctionnement électrique](Fonctionnement-électrique)
     - **Guide d'opération**
         - [Démarrer le robot](Démarrer-le-robot)
     - **Déverminage**
