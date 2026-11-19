@@ -18,7 +18,7 @@
         - [Démarrer le robot](Démarrer-le-robot)
     - **Déverminage**
     - **Fabrication & intégration**
-        - [Plans PDF](Plans-PDF)
+        - [Plans électriques PDF](Plans-PDF)
         - [Fichiers Autocad](Fichiers-Autocad)
         - [Batterie](Batterie)
         - [Liste des composantes](Liste-composantes)
