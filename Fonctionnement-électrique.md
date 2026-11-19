@@ -21,7 +21,7 @@ Les trois capteurs sont branchés sur les ports USB du IPC, sauf le port d'alime
 
 ## Commande du moteur
 
-Le moteur est piloté à partir de consignes générées par l'ordinateur industriel. La communication entre le contrôleur et le moteur permet de réguler la vitesse selon les besoins de l'application. Les informations de retour du moteur sont également utilisées pour assurer un contrôle précis du système. L'IPC communique les valeurs au PLC qui, à son tour , communique les données aux moteurs. Le chemin inverse s'effectue pour les données reçues des moteurs, tels que la température par exemple.
+Le moteur est piloté à partir de consignes générées par l'ordinateur industriel, qui sont transmises au PLC qui les transmet par la suite aux moteurs. Les deux moteurs sont alimentés directement à partir du 48 Vdc de la batterie et la communication s'effectue en CAN bus.
 
 ## Communication ROS2
 
