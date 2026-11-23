@@ -17,6 +17,7 @@
     - **Guide d'opération**
         - [Démarrer le robot](Démarrer-le-robot)
     - **Déverminage**
+        -[Points clés](Points-clés)
     - **Fabrication & intégration**
         - [Plans électriques PDF](Plans-PDF)
         - [Fichiers Autocad](Fichiers-Autocad)
