@@ -1,8 +1,13 @@
 ## Sélection de la batterie
 
-L'équipe a procédé à l'analyse de plusieurs options afin de sélectionner une batterie répondant aux exigences du projet. Les critères d'évaluation comprenaient notamment la capacité énergétique, la tension nominale, les dimensions, la masse, l'autonomie requise ainsi que les contraintes d'intégration au système.
+Afin de respecter les exigences du projet, l'équipe devait sélectionner une solution d'alimentation fournissant une tension nominale de **48 VDC** tout en permettant au robot mobile autonome d'atteindre une **autonomie minimale de 3 heures** lors de son utilisation normale.
 
-La batterie présentée à la Figure 1 a été retenue puisqu'elle offre le meilleur compromis entre les performances recherchées et les contraintes techniques établies dans le cahier des charges. Cette sélection permet de satisfaire les besoins énergétiques du prototype tout en respectant les limites d'encombrement et de poids imposées par la conception.
+Plusieurs options ont été analysées en considérant notamment la capacité énergétique, la tension nominale, les dimensions, la masse, l'autonomie estimée ainsi que les contraintes d'intégration au châssis du robot.
+
+La solution retenue consiste à utiliser **deux batteries Greenworks raccordées en série**, permettant d'obtenir la tension d'alimentation requise de 48 VDC pour les moteurs et les différents systèmes embarqués. Cette configuration offre un bon compromis entre l'autonomie, la simplicité d'intégration, le coût et la disponibilité des composantes.
+
+La batterie présentée à la Figure 1 a été retenue puisqu'elle répond aux besoins énergétiques du prototype tout en respectant les contraintes d'encombrement et de poids établies dans le cahier des charges. Les calculs préliminaires démontrent que cette solution permet d'atteindre l'objectif d'une autonomie d'au moins 3 heures dans les conditions d'utilisation prévues.
+
 
 <div align="center">
 
