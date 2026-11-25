@@ -6,7 +6,7 @@
 
 ## LiDAR
 
-Le robot réel lance `sllidar_a2m12_launch.py` : série `/dev/ttyUSB0`, 256000 bauds, frame `lidar_link`, compensation angulaire activée, inversion désactivée. Il publie `/scan`. Les services `start_motor` et `stop_motor` sont des `std_srvs/srv/Empty`.
+Le robot réel lance `sllidar_a2m12_launch.py` : série `/dev/ttyUSB0`, 256000 bauds, frame `lidar_link`, compensation angulaire activée, inversion désactivée. Il publie `/scan`. Les services `start_motor` et `stop_motor` sont des `std_srvs/srv/Empty` permettant de contrôler le moteur du lidar.
 
 ```bash
 ros2 launch sllidar_ros2 sllidar_a2m12_launch.py \
@@ -54,9 +54,7 @@ ros2 topic hz /imu/data
 ros2 run test_script quaternion_2_eueler
 ```
 
-Le dernier outil publie des angles **en degrés** dans `/euler_angle`, de type `geometry_msgs/Point`; ce n’est pas une pose standard. Le pilote publie aussi `/imu_data_mag` et `/imu_data_rpy`. La publication TF est désactivée pour laisser le modèle définir la pose du capteur.
-
-Dans `sensors_sim.yaml`, l’IMU est retournée de π autour de x. Confirmer ce montage sur la plateforme et vérifier que l’orientation, les accélérations et le retrait de gravité produisent des résultats cohérents après transformation vers la base.
+Le pilote publie aussi `/imu_data_mag` et `/imu_data_rpy`. La publication TF est désactivée pour laisser le modèle définir la pose du capteur. Dans `sensors_sim.yaml`, l’IMU est retournée de π autour de x.
 
 ## Carte de correspondance
 
@@ -77,4 +75,3 @@ Dans le paquet **Combo**, les accélérations sont multipliées par 9,80665 pour
 
 Le pilote ne publie que lorsqu’une lecture a mis à jour des données IMU et lorsque la norme quaternion est finie et à moins de 0,1 de 1. Ce contrôle ne remplace pas la calibration ni la cohérence temporelle de toutes les composantes. Si d’autres formats de paquets sont utilisés, notamment RAW, vérifier leurs conversions séparément : la multiplication par la gravité ajoutée se trouve dans la branche Combo.
 
-Comparer à l’arrêt les accélérations avec le montage retourné de l’IMU et `imu0_remove_gravitational_acceleration=true`. [Fiche tm_imu](Package-tm_imu), [TF/EKF](TF-et-odometrie).
