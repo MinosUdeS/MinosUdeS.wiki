@@ -39,7 +39,7 @@ flowchart TD
   Map --> Nav(["<a href='https://github.com/Boie0601/MinosUdeS/wiki/Package-minos_navigation'>Nav2</a>"])
   Filtered --> Nav
   Nav --> Nav_cmd["/cmd_vel_nav_safe"]
-  Nav_cmd --> mux(["<a href='https://github.com/Boie0601/MinosUdeS/wiki/Package-minos_teleop'>twist_mux</a>"])
+  Nav_cmd --> mux(["<a href='https://github.com/Boie0601/MinosUdeS/wiki/Commande-et-etats'>twist_mux</a>"])
   mux --> cmd_vel["/cmd_vel"]
   cmd_vel --> sm(["<a href='https://github.com/Boie0601/MinosUdeS/wiki/Package-minos_hardware'>robot_state_machine</a>"])
   sm --> sm_cmd["/cmd_vel_state_mach"]
