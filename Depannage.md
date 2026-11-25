@@ -19,7 +19,7 @@
 
 ## Gazebo
 
-**Le monde s’ouvre, mais le robot n’apparaît pas.** Examiner le spawn, le nom interne `<world>`, `/robot_description` et les erreurs de résolution des meshes. `world:=world` est incohérent avec le nom interne `my_world` du fichier fourni. Ne pas passer un chemin `.sdf` au paramètre qui ajoute lui-même l’extension.
+**Le monde s’ouvre, mais le robot n’apparaît pas.** Examiner le spawn, le nom interne `<world>`, `/robot_description` et les erreurs de résolution des meshes. Ne pas passer un chemin `.sdf` au paramètre qui ajoute lui-même l’extension.
 
 **Le robot est immobile en navigation.** Vérifier les goals et lifecycle, puis `/cmd_vel_nav`, `/cmd_vel_smoothed`, `/cmd_vel_nav_safe`, `/cmd_vel`. Le mux est maintenant inclus avec `twist_mux=true`; vérifier qu’il n’a pas été désactivé, doublé par la téléop ou concurrencé par le clavier direct.
 
@@ -47,7 +47,7 @@
 
 **Liens TF intermittents ou roues absentes.** Vérifier `/joint_states` et les noms `roue_1_joint` / `roue_2_joint`. Éviter un joint_state_publisher de démonstration lancé en parallèle du vrai hardware. Certains launchs historiques publient aussi des TF statiques qui contredisent le Xacro.
 
-**EKF trop lent ou instable.** Examiner fréquence réelle des entrées, stamps, charge CPU et paramètres effectifs. Les noms EKF sont corrigés dans ce ZIP. Comparer maintenant roues, `/icp_odom`, IMU et sortie filtrée; vérifier les unités, la gravité et les covariances avant d’augmenter les files ou les timeouts.
+**EKF trop lent ou instable.** Examiner fréquence réelle des entrées, stamps, charge CPU et paramètres effectifs. Comparer maintenant roues, `/icp_odom`, IMU et sortie filtrée; vérifier les unités, la gravité et les covariances avant d’augmenter les files ou les timeouts.
 
 ## RTAB-Map
 
@@ -83,4 +83,3 @@
 
 **Localisation sans carte.** Aucune `.db` n’est livrée. Vérifier que le chemin vise une base sauvegardée non vide, pas seulement un fichier nouvellement créé.
 
-**Bouton Suiveur absent.** Le mode a été retiré de cette version. Utiliser les modes disponibles; les anciens contrôleurs de murs restent des prototypes hors bringup.
