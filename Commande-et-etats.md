@@ -6,7 +6,7 @@
 
 ## Routage actuel des commandes de vitesse
 
-Le diagramme ci-dessous décrit l'acheminement de la commande de vitesse des différentes sources jusqu'au PLC ou à la simulation Gazebo.
+Le diagramme ci-dessous décrit l'acheminement de la commande de vitesse des différentes sources jusqu'au PLC ou à la simulation Gazebo. 
 
 ```mermaid
 flowchart TD
@@ -42,6 +42,8 @@ flowchart TD
 
 ## Priorités et verrous du mux
 
+Le `twist_mux` permet d'attribuer un ordre de priorité aux différentes sources de vitesse. Une priorité élevé a été attribué à la manette et au clavier afin de permettre à l'utilisateur de prendre le contrôle du robot dans toute circonstances. Le topic du code étudiant permettrait à un étudiant d'écrire du code pour fournir sa propre source de vitesse. Pour l'instant, aucun nœud publie sur ce topic. Donc, le topic n'a pas d'influence sur le fonctionnement du robot.
+
 | Source | Topic | Priorité | Expiration |
 |---|---|---:|---:|
 | Manette | `/cmd_vel_joy` | 100 | 0,2 s |
@@ -49,6 +51,7 @@ flowchart TD
 | Code étudiant | `/cmd_vel_student` | 20 | 0,5 s |
 | Navigation | `/cmd_vel_nav_safe` | 10 | 0,5 s |
 
+Les verrous empêchent les entrées du `twist_mux`, ayant une plus petit priorité, d'être utilisé par le `twist_mux`.
 | Verrou | Topic | Priorité | Timeout |
 |---|---|---:|---:|
 | Urgence externe | `/emergency_stop` | 200 | 0,0 |
