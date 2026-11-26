@@ -6,13 +6,10 @@
 
 ## 1. Créer le workspace
 
-L’archive fournie contient déjà un dossier `src` au premier niveau. Extraire ce dossier dans `~/Minos` pour obtenir `~/Minos/src/minos_bringup/package.xml`, et non `~/Minos/src/src/...`.
 
 ```bash
-mkdir -p "$HOME/Minos"
-# Adapter uniquement ce chemin à l’emplacement du ZIP téléchargé.
-unzip "$HOME/Downloads/src(2).zip" -d "$HOME/Minos"
-cd "$HOME/Minos"
+git clone https://github.com/Boie0601/MinosUdeS.git
+cd "$HOME/MinosUdeS"
 test -f src/minos_bringup/package.xml
 ```
 
@@ -48,7 +45,7 @@ Le pilote `sllidar_ros2` et `tm_imu` sont déjà fournis en source; leur SDK C/C
 ## 3. Résoudre les manifestes
 
 ```bash
-cd "$HOME/Minos"
+cd "$HOME/MinosUdeS"
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths src --ignore-src --rosdistro jazzy -y
 ```
@@ -62,14 +59,14 @@ rosdep install --from-paths src --ignore-src --rosdistro jazzy \
 
 À terme, corriger les manifestes et vérifier les clés avec `rosdep resolve`. Ne pas contourner au hasard d’autres dépendances manquantes. Le package `test_script` déclare aussi `python3-statsmodels`, mais son import actif de statistiques vient de SciPy : l’installation explicite de `python3-scipy` reste nécessaire.
 
-**Ne pas utiliser `pip install -r src/doc/requirements.txt` pour installer ROS.** Ce fichier ressemble à un inventaire d’un ancien environnement, comprenant des modules ROS, Webots et des outils de CAO. Il ne constitue pas un fichier de dépendances Python autonome pour cette architecture.
+
 
 ## 4. Compiler
 
 Dans un shell de compilation propre, charger seulement Jazzy avant le build :
 
 ```bash
-cd "$HOME/Minos"
+cd "$HOME/MinosUdeS"
 source /opt/ros/jazzy/setup.bash
 colcon list
 colcon build --symlink-install
@@ -111,15 +108,13 @@ Si une API manque, mettre à jour les packages Jazzy compatibles, puis vérifier
 ## 7. Recompiler après une modification
 
 ```bash
-cd "$HOME/Minos"
+cd "$HOME/MinosUdeS"
 colcon build --symlink-install --packages-select minos_navigation
 source install/setup.bash
 ```
 
 Pour les dépendants d’une interface modifiée, utiliser `--packages-up-to` pour la cible ou recompiler le workspace. Arrêter les nœuds concernés puis les relancer : un processus déjà lancé ne recharge pas automatiquement tous ses paramètres.
 
-## Cartes et différences de cette livraison
+## Cartes
 
 La nouvelle archive ne fournit aucune base RTAB-Map `.db`. Le dossier de cartes est créé par les bringups. En mode cartographie, choisir un nom de base de session; en mode localisation, fournir un fichier non vide sauvegardé auparavant. Le retrait de `minos_sim_office.db` n’est pas une erreur de compilation.
-
-Les manifestes restent ceux de la première archive. Le nouveau circuit ICP utilise `rtabmap_odom`, apporté par le groupe `rtabmap-ros` ci-dessus. Vérifier `ros2 pkg executables rtabmap_odom` et l’existence de `icp_odometry`. [Changements de version](Changements-version).
