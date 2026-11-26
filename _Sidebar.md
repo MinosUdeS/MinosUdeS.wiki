@@ -24,31 +24,27 @@
         - [Batterie](Batterie)
         - [Liste des composantes](Liste-composantes)
 - [Logiciel](Logiciel)
-    - **Fonctionnement global**
-        - *Faire fonctionner avec ces sous-titres*    
-    - **Guide d'opération**
-        - *Faire fonctionner avec ces sous-titres*  
-    - **Déverminage**
-        - *Faire fonctionner avec ces sous-titres*  
-    - **Fabrication & intégration**
-        - *Faire fonctionner avec ces sous-titres*  
-    - **Démarrer** *À CHANGER*
-        - [Prérequis et conventions](Prerequis)
+    - **Installation**
+        - [Prérequis](Prerequis)
         - [Installer ROS 2 Jazzy depuis zéro](Installation-ROS2)
         - [Installer les dépendances et compiler Minos](Installation-Minos)
+
+   - **Premier démarrage**
         - [Préparer le réseau et le matériel réel](Reseau-et-materiel)
-        - [Simulation Gazebo — procédure pas à pas](Simulation)
-        - [Robot réel — démarrage et validation](Robot-reel)
         - [Connexion au PLC](Connection-PLC)
-    - **Comprendre** *À CHANGER*
+        - [Robot réel — démarrage et validation](Robot-reel)
+        - [Simulation Gazebo — procédure pas à pas](Simulation)
+        
+    - **Architecture**
         - [Architecture logicielle et circulation des données](Architecture)
-        - [Repères TF, odométrie et EKF](TF-et-odometrie)
-        - [Caméra, odométrie ICP et fusion EKF](Camera-et-ICP)
         - [Référence des topics, services et actions](Topics-et-interfaces)
+        - [Repères TF, odométrie et EKF](TF-et-odometrie)
+        - [Architecture TCP/IP Ethernet](Architecture-Ethernet)
+
+    - **Fonctionnalités**
+        - [Caméra, odométrie ICP et fusion EKF](Camera-et-ICP)
         - [Chaîne des vitesses et machine d’états](Commande-et-etats)
         - [Protocole TCP entre ROS et le PLC](Protocole-PLC)
-        - [Architecture TCP/IP Ethernet](Architecture-Ethernet)
-    - **Utiliser** *À CHANGER*
         - [Téléopération au clavier et à la manette](Teleoperation)
         - [SLAM RTAB-Map, sauvegarde et nouvelles cartes](SLAM-et-cartes)
         - [Se localiser dans une carte enregistrée](Localisation)
@@ -57,21 +53,10 @@
         - [RViz, nuages de points et panneau Minos](Visualisation)
         - [Modèle du robot, poses des capteurs et mondes Gazebo](Mondes-et-modele)
         - [Exploration autonome et démonstration aller-retour](Exploration-et-demo)
-    - **Diagnostiquer et maintenir** *À CHANGER*
-        - [Validation progressive de Minos](Validation-pas-a-pas)
-        - [Diagnostic, logs et enregistrement rosbag](Diagnostic-et-enregistrement)
-        - [Dépannage par symptôme](Depannage)
-        - [Développement et maintenance](Developpement)
-        - [Archives, prototypes et éléments hors packages](Archives-et-prototypes)
-    - **Référence** *À CHANGER*
-        - [Index des packages](Packages)
-        - [Référence complète des launchs et arguments](Reference-launchs)
-        - [Référence des paramètres et bridges](Reference-parametres)
-        - [Sources officielles et documentation amont](Sources-officielles)
-        - [Périmètre, provenance et validation de la documentation] (Perimetre-et-validation)
-        - [Installer ces pages dans le wiki GitHub](Publication-du-wiki)
-        - [Index de la documentation logicielle](Index)
-    - **Packages** *À CHANGER*
+    - **Démos**
+        - À faire
+       
+    - **Packages**
         - [estimation_module](Package-estimation_module)
         - [tm_imu](Package-tm_imu)
         - [minos_bringup](Package-minos_bringup)
@@ -87,3 +72,18 @@
         - [realsense_d415](Package-realsense_d415)
         - [sllidar_ros2](Package-sllidar_ros2)
         - [test_script](Package-test_script)
+
+    - **Référence**
+        - [Index des packages](Packages)
+        - [Référence complète des launchs et arguments](Reference-launchs)
+        - [Référence des paramètres et bridges](Reference-parametres)
+        - [Sources officielles et documentation amont](Sources-officielles)
+        - [Périmètre, provenance et validation de la documentation] (Perimetre-et-validation)
+        - [Installer ces pages dans le wiki GitHub](Publication-du-wiki)
+        - [Index de la documentation logicielle](Index)
+
+    - **Diagnostiquer et maintenir**
+        - [Validation progressive de Minos](Validation-pas-a-pas)
+        - [Diagnostic, logs et enregistrement rosbag](Diagnostic-et-enregistrement)
+        - [Dépannage par symptôme](Depannage)
+        - [Développement et maintenance](Developpement)
