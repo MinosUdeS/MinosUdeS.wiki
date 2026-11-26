@@ -25,7 +25,7 @@
         - [Liste des composantes](Liste-composantes)
 - [Logiciel](Logiciel)
     - **Installation**
-        - [Prérequis](Prerequis)
+        - [Prérequis](Prérequis)
         - [Installer ROS 2 Jazzy depuis zéro](Installation-ROS2)
         - [Installer les dépendances et compiler Minos](Installation-Minos)
    - **Premier démarrage**
