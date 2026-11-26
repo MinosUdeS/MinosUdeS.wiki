@@ -14,6 +14,8 @@ Pour la simulation, prévoir un environnement graphique fonctionnel et une accé
 [Références officielles](Sources-officielles) contient les informations utiles en lien avec les différents packages externes utilisés dans le projet.
 ## Dépendances
 
+Le projet est basé sur ROS2. Il est fortement recommendé d'avoir une bonne connaissance des bases de ROS2 avant de travailler sur ce projet. Les principes de bases ne sont pas expliqués dans cette documentation. Il en va de même pour les packages ROS externes utilisés dans ce projet.
+
 | Nom | Description |
 |---|---|
 |[ROS 2 Jazzy](https://docs.ros.org/en/jazzy/index.html) | Intergiciel critique au fonctionnement de la partie logicielle |
