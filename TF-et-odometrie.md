@@ -29,9 +29,6 @@ flowchart TD
   Chassis --> Right["roue"]
 ```
 
-Chaque enfant TF doit avoir un seul parent cohérent, et chaque arête une autorité unique. `motor_to_odom` ne diffuse volontairement pas `odom → base_footprint`; le bridge actuel ne ponte pas non plus les TF Gazebo. Ne pas réactiver ces diffusions si l’EKF garde cette responsabilité.
-
-Le pilote IMU a son `sendTransform` commenté et le launch remappe aussi `/tf` vers `/tf_unused`.
 
 ## Géométrie réellement configurée
 
@@ -66,7 +63,7 @@ Le vecteur de sélection suit l’ordre : `x, y, z, roll, pitch, yaw, vx, vy, vz
 
 | Entrée | Composantes activées |
 |---|---|
-| `odom0=/odom` | vx, vy, vyaw |
+| `odom0=/odom` | vx, vy |
 | `odom1=/icp_odom` | vx, vy, vyaw |
 | `imu0=/imu/data` | yaw, vyaw, ax, ay |
 
