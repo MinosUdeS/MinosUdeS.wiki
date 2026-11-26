@@ -57,7 +57,17 @@ $$
 
 `motor_to_odom` intègre d’abord le yaw, puis x et y avec ce yaw, à un timer de 100 Hz. Il publie `/odom` et `/joint_states`, joints gauche `roue_2_joint`, droit `roue_1_joint`. La pose initiale est zéro au démarrage du nœud. Le contrôle de fraîcheur des retours est présent comme fonction mais son utilisation est commentée : une ancienne vitesse peut donc continuer à être intégrée.
 
+## Ce que fusionne l’EKF actuel
 
+Le vecteur de sélection suit l’ordre : `x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az`.
+
+| Entrée | Composantes activées |
+|---|---|
+| `odom0=/odom` | vx, vy |
+| `odom1=/icp_odom` | vx, vy, vyaw |
+| `imu0=/imu/data` | yaw, vyaw, ax, ay |
+
+Le filtre est en 2D, à 30 Hz, `world_frame=odom`, `base_link_frame=base_footprint`. Il publie les accélérations filtrées. Les covariances des roues sont des valeurs codées, décrites comme provisoires dans le source; les covariances IMU ont maintenant une diagonale à 0,1 et des termes hors diagonale nuls.
 
 ## Vérifier et interpréter
 
