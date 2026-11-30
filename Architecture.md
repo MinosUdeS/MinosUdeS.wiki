@@ -7,7 +7,7 @@
 ## Les couches du système
 
 | Couche | Packages | Responsabilité |
-|---|---|---|
+| --- | --- | --- |
 | Assemblage | `minos_bringup` | Composer réel/simulation, sélectionner les composants |
 | Modèle et simulation | `minos_description` | Xacro, TF fixes, Gazebo, bridge |
 | Acquisition réelle | `realsense_d415`, `tm_imu`, `sllidar_ros2` | Images, orientation/accélérations, scan |
@@ -52,18 +52,19 @@ flowchart TD
   stu_cmd --> mux
   cmd_vel --> gz(["<a href='https://github.com/Boie0601/MinosUdeS/wiki/Package-minos_description'>Simulation Gazebo"])
 ```
+
 L'architecture ROS ci-dessus permet de générer une commande de vitesse destinée aux moteurs ou à la simulation Gazebo. Plusieurs sources de commandes sont disponibles : téléopération, code étudiant et la navigation autonome. La navigation autonome se fait par le package `Nav2`. Afin de permettre la navigation autonome, `Nav2` a besoin de l'odométrie locale et globale, fournies par des EKF, et d'une costmap, fournie par RTAB-Map. Les EKF et RTAB-Map fonctionnent à partir des données des capteurs (Imu, encodeurs, caméra et lidar).
 
 De plus, une machine à états permet de gérer le comportement du robot selon l'état du PLC.
 
 [L'interface personnalisée Rviz](https://github.com/Boie0601/MinosUdeS/wiki/Package-minos_rviz_panel) permet de visualiser les informations importantes au robot dans Rviz ainsi de basculer entre les états du robot.
 
-
 ## Réel et simulation
+
 Il existe quelques différences mineures entre l'architecture du robot réelle et celle en simulation. Principalement, la source des données n'est pas la même. Avec le vrai robot, les données proviennent des capteurs alors qu'en simulation, les données proviennent de Gazebo.
 
 | Fonction | Simulation | Robot réel |
-|---|---|---|
+| --- | --- | --- |
 | Temps | `/clock`, `use_sim_time=true` | Temps système |
 | Actionneurs | Plugin Gazebo DiffDrive | PLC via TCP |
 | `/odom`, `/joint_states` | Gazebo puis bridge | `motor_to_odom` |
