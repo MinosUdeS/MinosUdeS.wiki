@@ -16,7 +16,6 @@ ROS 2 utilise DDS entre les ordinateurs. Le PLC utilise ici **deux connexions TC
 | Rôle PLC | Client des deux sockets |
 | Transport jusqu’aux drives | Relayé par le PLC; son programme n’est pas dans l’archive |
 
-Certains commentaires/logs inversent 2000 et 2005. Les constantes et les appels `bind`/`sendall`/`recv` font foi. **192.168.0.2 doit appartenir à une interface locale de l’IPC**; ce n’est pas l’IP distante à laquelle Python essaie de se connecter.
 
 ## Vérifier l’IPC
 
