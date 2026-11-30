@@ -4,8 +4,6 @@
 - [Mécanique](Mecanique)
     - **Fonctionnement global**
         - [Risques et dangers](Risques-et-dangers)
-    - **Guide d'opération**
-    - **Déverminage**
     - **Fabrication & intégration**
         - [Commandes des pièces](Commandes-des-pieces)
         - [Impression des pièces](Impression-des-pieces)

@@ -24,7 +24,7 @@ Quantités tirées du BOM Onshape (MINOS - AMR), pour un robot complet.
 | Espaceur suspension                | 2   |
 | Interface droite                   | 1   |
 | Interface gauche                   | 1   |
-| Poignée                            | 2   |
+| Poignée                            | 4   |
 | Roue pneu                          | 2   |
 | Support à batterie Greenworks 24 V | 1   |
 
@@ -39,7 +39,7 @@ Fournisseur : LaserAMP, TransMetal, etc.
 | Joint int. de la roue        | 2   |
 | Panneau arrière du boîtier   | 1   |
 | Panneau électrique           | 1   |
-| Pare-choc avant              | 2   |
+| Pare-choc avant              | 1   |
 | Pare-choc côté               | 2   |
 | Plaque pour roulements       | 2   |
 | Structure de la susp. droite | 1   |
@@ -51,7 +51,7 @@ Fournisseur : LaserAMP, TransMetal, etc.
 
 | Désignation                | Qté | Fournisseurs                                                                                                                                                                                                                                                                                                 | Notes                                                                                                       |
 | -------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Arbre 12 mm × 150 mm       | 2   | [Misumi](https://us.misumi-ec.com/vona2/detail/110302634310/?ProductCode=PSSFJ12-100)                                                                                                                                                                                                                        | Le lien Misumi est pour la longueur 100 mm de l'ancien BOM : choisir 150 mm, ou acheter plus long et couper |
+| Arbre 12 mm × 150 mm       | 2   | [Misumi](https://us.misumi-ec.com/vona2/detail/110302634310/?ProductCode=PSSFJ12-100)                                                                                                                                                                                                                        | Possible d'acheter plus long et de couper à 150 mm |
 | Support d'arbre SK12       | 4   | [Misumi](https://us.misumi-ec.com/vona2/detail/221000087853/?ProductCode=SK12) · [Amazon](https://www.amazon.ca/dp/B0F7RB9GQX)                                                                                                                                                                               |                                                                                                             |
 | Palier KP001 (12 mm)       | 4   | [Misumi](https://us.misumi-ec.com/vona2/detail/221000611867/?ProductCode=KP001) · [Amazon](https://www.amazon.ca/dp/B0BW6PDK46)                                                                                                                                                                              |                                                                                                             |
 | Joint torique AS-235       | 10  | [Misumi](https://us.misumi-ec.com/vona2/detail/221303645512/?ProductCode=ZUSAH70235) · [Amazon](https://www.amazon.ca/dp/B0FNMM38WG) · [McMaster](https://www.mcmaster.com/9452k164/)                                                                                                                        | Impérial                                                                                                    |

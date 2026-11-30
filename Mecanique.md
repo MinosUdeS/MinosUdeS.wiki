@@ -15,7 +15,7 @@ Ce wiki couvre uniquement la **partie mécanique** de MINOS : commande des pièc
 | Dernière mise à jour du wiki | 20 décembre 2026 |
 
 ### Fichiers du projet
-- Modèle CAD complet : [Onshape](https://cad.onshape.com/documents/836b4c28bc18dd775985ba8b/w/8bdd358cc1f13a804aff2d31/e/8a71f0934db46f25d5f01eb5?configuration=default&renderMode=0&uiState=6af5f38608122c68eca6be1d) (**À compléter** : lien du document Onshape)
+- Modèle CAD complet : [Onshape](https://cad.onshape.com/documents/836b4c28bc18dd775985ba8b/w/8bdd358cc1f13a804aff2d31/e/8a71f0934db46f25d5f01eb5?configuration=default&renderMode=0&uiState=6af5f38608122c68eca6be1d)
 
 ---
 
