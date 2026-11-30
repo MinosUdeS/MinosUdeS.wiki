@@ -23,7 +23,6 @@ Avant de mettre le robot en marche, s'assurer que les batteries sont chargées e
 
 <br>
 
-> **Important :** Le robot ne pourra pas fonctionner correctement si l'un des disjoncteurs est laissé à la position OFF.
 
 > **Vérification visuelle :**
 > - Toutes les lumières du panneau de contrôle doivent être allumées après la mise sous tension.
