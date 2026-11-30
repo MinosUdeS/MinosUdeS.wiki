@@ -24,9 +24,12 @@ Quantités tirées du BOM Onshape (MINOS - AMR), pour un robot complet.
 | Espaceur suspension                | 2   |
 | Interface droite                   | 1   |
 | Interface gauche                   | 1   |
+| Interface RPLIDAR A2M12            | 1   |
+| Interface Intel D415               | 1   |
 | Poignée                            | 4   |
 | Roue pneu                          | 2   |
 | Support à batterie Greenworks 24 V | 1   |
+| Fixateur de fil                    | Selon le besoin |
 
 ### Découpe laser et pliage
 Fournisseur : LaserAMP, TransMetal, etc.
