@@ -6,6 +6,12 @@ Avant de mettre le robot en marche, s'assurer que les batteries sont chargées e
 
 <br>
 
+> [!WARNING]
+> **ATTENTION :**
+> Avant d'activer le moindre disjoncteur, s'assurer que **les deux batteries sont correctement installées dans leur porte-batteries et branchées**.
+>
+> Ne jamais mettre le robot sous tension avec une seule batterie installée ou avec un emplacement de batterie vide. Cela pourrait entraîner un fonctionnement imprévisible du système, des défauts d'alimentation ou endommager certains équipements.
+
 ## Vérifications préalables
 
 <br>
