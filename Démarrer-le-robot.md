@@ -6,7 +6,7 @@ Avant de mettre le robot en marche, s'assurer que les batteries sont chargées e
 
 <br>
 
-> [!CAUTION]
+> [!IMPORTANT]
 > **ATTENTION :**
 > Avant d'activer le moindre disjoncteur, s'assurer que **les deux batteries sont correctement installées dans leur porte-batteries et branchées**.
 >
