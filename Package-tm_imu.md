@@ -61,6 +61,22 @@ Aucun entry point Python. Les exécutables C++/plugins et commandes applicables 
 
 Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
 
+## Dépendances déclarées dans le manifeste
+Cette liste reflète le `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
+
+| Catégorie | Dépendance |
+|---|---|
+| `buildtool_depend` | `ament_cmake` |
+| `test_depend` | `ament_lint_auto` |
+| `test_depend` | `ament_lint_common` |
+| `depend` | `rclcpp` |
+| `depend` | `std_msgs` |
+| `depend` | `sensor_msgs` |
+| `depend` | `geometry_msgs` |
+| `depend` | `tf2` |
+| `depend` | `tf2_ros` |
+| `buildtool_depend` | `rosidl_default_generators` |
+| `exec_depend` | `rosidl_default_runtime` |
 ## Interfaces déclarées dans les modules Python locaux
 
 Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
