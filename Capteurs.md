@@ -68,10 +68,3 @@ Le pilote publie aussi `/imu_data_mag` et `/imu_data_rpy`. La publication TF est
 | Nuage de visualisation | `/voxel_cloud` si launch RViz | `/voxel_cloud` si launch RViz |
 
 Les noms de frames internes RealSense peuvent dépendre de la version du pilote. Inspecter le `header.frame_id` des images et l’arbre TF; ne pas déduire qu’un frame générique `camera_optical_frame` équivaut à tous les frames optiques du pilote.
-
-## Corrections du pilote IMU dans cette version
-
-Dans le paquet **Combo**, les accélérations sont multipliées par 9,80665 pour passer de g à m/s² et les champs quaternion sont assignés dans l’ordre w/x/y/z. Les covariances ont une diagonale à 0,1 et des termes hors diagonale nuls.
-
-Le pilote ne publie que lorsqu’une lecture a mis à jour des données IMU et lorsque la norme quaternion est finie et à moins de 0,1 de 1. Ce contrôle ne remplace pas la calibration ni la cohérence temporelle de toutes les composantes. Si d’autres formats de paquets sont utilisés, notamment RAW, vérifier leurs conversions séparément : la multiplication par la gravité ajoutée se trouve dans la branche Combo.
-
