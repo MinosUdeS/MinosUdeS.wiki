@@ -8,17 +8,14 @@ Ce wiki rassemble la présentation du projet MINOS ainsi que la documentation te
 
 Pour faciliter la compréhension, on sépare chaque section en sous section identique selon l'objectif visé par le lecteur.
 
-### Structure typique du Wiki
+### Structure du Wiki À AMÉLIORER
 
-- **Mécanique, électrique et informatique**
-    - **Fonctionnement global** : Description global du fonctionnement de cette partie du projet.
-    - **Guide d'opération** : Guide qui explique comment utiliser chaque partie du projet dans différent cas d'utilisation prédéfini.
-    - **Déverminage** : Guide de déverminage qui aide l'utilisateur à trouver les problèmes de la plateforme.
-    - **Fabrication et intégration** : Guide destiné au corps professeural pour construire une plateforme.
+- **Mécanique**
+- **Électrique**
+- **Logiciel**
 
+## Simulation À CHANGER
 
-## Simulation
-
-En plus d'inclure tout pour bâtir un AMR fonctionnel, ce répertoir inclu une simulation qui permet de préparer les essais, de visualiser les données et d’observer le fonctionnement de la navigation dans un environnement au choix. Ensuite, le robot physique permet ensuite de confronter ces comportements aux capteurs, aux actionneurs et aux conditions réelles d’utilisation.
+En plus d'inclure tout pour bâtir un AMR fonctionnel, ce répertoire inclus une simulation qui permet de préparer les essais, de visualiser les données et d’observer le fonctionnement de la navigation dans un environnement au choix. Ensuite, le robot physique permet ensuite de confronter ces comportements aux capteurs, aux actionneurs et aux conditions réelles d’utilisation.
 
 
