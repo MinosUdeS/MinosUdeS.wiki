@@ -4,12 +4,6 @@
 
 Cette section couvre uniquement de l'aspect électrique du projet Minos, soit un survol du processus de la conception jusqu'à un guide d'assemblage qui permet de fabriquer un exemplaire de la plateforme. 
 
-
-<p style="text-align: center">
-<img src="https://github.com/Boie0601/MinosUdeS/blob/main/media/Backplane.png" width="600" height="600">
-</p>
-
-
 ## Logiciel Utilisé
 - [AutoCad Electrical](https://www.autodesk.com/ca-en/solutions/electrical-design)
 - [TIA Portal](https://www.industry-mobile-support.siemens-info.com/en/article/detail/109989774)
