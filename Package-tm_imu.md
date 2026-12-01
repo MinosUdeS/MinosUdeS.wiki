@@ -8,6 +8,8 @@
 
 Le dossier `src/imu` installe le package **`tm_imu`** et l’exécutable C++ `transducer_m_imu` permettant d'interfacer l'imu avec ROS. Le package est celui du fabricant avec quelques modifications. Les bibliothèques EasyProfile et serialib sont incluses. Le launch nomme le nœud `/tm_imu`, remappe `/imu_data` vers `/imu/data` et `/tf` vers `/tf_unused`.
 
+Le package original (section C/C++ Communication Example and Library Code) et le logiciel de configuration(section GUI Configuration Software IMU Assistant & User Guide) sont disponibles sur le [site web oficiel](https://www.syd-dynamics.com/download-center/).
+
 ```bash
 ros2 launch tm_imu imu.launch.py
 ```
@@ -28,6 +30,7 @@ Ces paramètres sont modifiables dans le fichier `src/imu/config/params.yaml`.
 Dans la branche `EP_CMD_COMBO_`, les champs capteur q1/q2/q3/q4 sont interprétés w/x/y/z et affectés aux bons champs ROS. Les accélérations, d’abord décodées en g, sont multipliées par `GRAVITY=9.80665`; les vitesses angulaires sont décodées en rad/s.
 
 `OnSerialRX()` retourne vrai seulement après une mise à jour de données IMU (RAW, QS1 ou Combo). Avant publication, le timer vérifie une norme quaternion finie et un écart à 1 inférieur ou égal à 0,1. Un quaternion invalide est signalé et la publication de ce cycle est abandonnée. La conversion g → m/s² ajoutée concerne Combo : vérifier les autres formats s’ils sont utilisés.
+
 
 
 
