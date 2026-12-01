@@ -8,6 +8,7 @@ Cette section couvre uniquement de l'aspect mécanique du projet Minos, soit un 
 - [Cura](https://ultimaker.com/fr/software/ultimaker-cura/)
 
 ## Requis de fabrication
+
 |                              |                  |
 | ---------------------------- | ---------------- |
 | Niveau requis                | Intermédiaire    |
@@ -15,8 +16,7 @@ Cette section couvre uniquement de l'aspect mécanique du projet Minos, soit un 
 | Budget approximatif          | ~1200$           |
 | Nombre de personnes          | 1 personnes      |
 | Espace de travail            | 1-2 tables       |
-|                              |                  |
-| Dernière mise à jour du wiki | 20 décembre 2026 |
+
 
 ## Séquence suggérée
 - [Lire la section sur les risques et dangers](https://github.com/Boie0601/MinosUdeS/wiki/Risques-et-dangers)
