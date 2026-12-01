@@ -48,3 +48,15 @@ Message contenant l'information de l'état de la machine à état lors d'un chan
 | `KIND_REFUSED` | 1 | Refus de changement d'état |
 | `KIND_PENDING` | 2 | Requête d'état enregistrer, en attente du PLC |
 | `KIND_CANCELLED` | 3 | Requête en attente annulé |
+
+## Dépendances déclarées dans le manifeste
+
+| Catégorie | Dépendance |
+|---|---|
+| `buildtool_depend` | `ament_cmake` |
+| `build_depend` | `rosidl_default_generators` |
+| `build_depend` | `builtin_interfaces` |
+| `build_depend` | `std_msgs` |
+| `exec_depend` | `rosidl_default_runtime` |
+| `exec_depend` | `builtin_interfaces` |
+| `exec_depend` | `std_msgs` |
