@@ -28,6 +28,7 @@ L'ordinateur peut être connecté au réseau local du robot en utilisant l'un de
 1. Ouvrir **TIA Portal V20**.
 2. Charger le projet du robot.
 3. Attendre le chargement complet du projet.
+- [PLC TIA Portal V20 Programme](PLC-programme) 
 
 ## Sélectionner l'interface réseau
 
