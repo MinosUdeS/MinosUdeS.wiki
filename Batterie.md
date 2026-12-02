@@ -17,3 +17,25 @@ La batterie présentée à la Figure 1 a été retenue puisqu'elle répond aux b
 **Figure 1.** Batterie retenue par l'équipe pour le prototype selon les spécifications établies.
 
 </div>
+
+## Sélection de la batterie
+
+### Comparaison des solutions
+
+| Solution | Énergie nominale | Coût total | Évaluation |
+|---|---:|---:|---|
+| Greenworks 24 V / 6 Ah | 259,2 Wh | 279,98 $ | Prix le plus bas; capacité inférieure à la cible préliminaire |
+| Greenworks 24 V / 8 Ah | 345,6 Wh | 339,98 $ | Capacité supérieure |
+| Flex 24 V / 6 Ah | 259,2 Wh | 499,98 $ | Option axée sur la fiabilité; capacité inférieure à la cible préliminaire |
+| Flex 24 V / 8 Ah | 345,6 Wh | 539,98 $ | Option axée sur la fiabilité et offrant une capacité supérieure |
+
+### Solution retenue : Greenworks 24 V
+
+| Critère | Évaluation |
+|---|---|
+| Plage de tension et capacité | ✅ Conforme |
+| Pérennité | ✅ Conforme |
+| Facilité d’utilisation | ✅ Conforme |
+| Certification | ✅ Conforme |
+| Robustesse | ✅ Conforme |
+| Solution canadienne | ❌ Non |
