@@ -15,7 +15,7 @@
     - **Guide d'opération**
         - [Démarrer le robot](Démarrer-le-robot)
     - **Déverminage**
-        - [Guide de déverminage](Guide de déverminage)
+        - [Guide de déverminage](Guide-de-déverminage)
     - **Fabrication & intégration**
         - [Plans électriques PDF](Plans-PDF)
         - [Fichiers Autocad](Fichiers-Autocad)
