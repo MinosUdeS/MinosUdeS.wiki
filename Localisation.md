@@ -6,66 +6,52 @@
 
 ## Deux estimations complémentaires
 
-L’EKF `minos_localization` estime le mouvement dans `odom` et continue de fonctionner en mode cartographie comme en mode localisation. RTAB-Map situe cette estimation dans `map` à l’aide de la base enregistrée. `localization:=true` du bringup règle le second rôle.
+L’EKF (`minos_localization`) estime le mouvement dans `odom`, en cartographie comme en localisation. RTAB-Map situe ce repère dans `map` à partir de la base enregistrée.
 
-Dans les launchs locaux, ce mode donne `Mem/IncrementalMemory='false'` et `Mem/InitWMWithAllNodes='true'`. L’objectif est de réutiliser la carte au lieu d’en ajouter continuellement de nouveaux nœuds.
+`localization:=true` règle RTAB-Map en `Mem/IncrementalMemory=false` et `Mem/InitWMWithAllNodes=true` : la carte est chargée et n’est pas modifiée. La base doit déjà contenir une carte ([SLAM](SLAM-et-cartes)).
 
-## Simulation
-
-```bash
-test -s "$HOME/Minos/src/minos_navigation/maps/bureau_essai_01.db"
-ros2 launch minos_bringup sim.launch.py \
-  world:=office navigation:=false localization:=true \
-  database_path:="$HOME/Minos/src/minos_navigation/maps/bureau_essai_01.db"
-```
-
-Employer le monde et les extrinsèques qui ont servi à la cartographie. Une carte de simulation ne représente pas automatiquement le lieu réel.
-
-## Robot réel
+## Lancer
 
 ```bash
-test -s "$HOME/Minos/src/minos_navigation/maps/labo_reel_01.db"
-ros2 launch minos_bringup robot.launch.py \
-  navigation:=false rtabmap:=true rviz:=true localization:=true \
-  database_path:="$HOME/Minos/src/minos_navigation/maps/labo_reel_01.db"
+# Simulation (base minos_sim_<world>.db)
+ros2 launch minos_bringup sim.launch.py localization:=true
+
+# Robot réel (base minos_real.db)
+ros2 launch minos_bringup robot.launch.py localization:=true rviz:=true
+
+# Autre base
+ros2 launch minos_bringup robot.launch.py localization:=true \
+  database_path:="$HOME/Minos/src/minos_navigation/maps/labo_01.db"
 ```
 
-Attendre la localisation et vérifier le scan sur la carte avant d’activer la navigation. Une carte visible ne suffit pas : elle peut être chargée alors que la pose actuelle est erronée.
+Attendre que le robot soit localisé (scan superposé aux murs) avant d’activer la navigation.
+
+## Localisation par AprilTags seulement
+
+```bash
+ros2 launch minos_bringup robot.launch.py localization:=true localization_tags_only:=true navigation:=true
+```
+
+Relocalisation uniquement par les tags : pas de comparaison d’images ni de proximité lidar; l’orientation du tag corrige aussi le cap. La carte doit contenir des tags. Le script `src/minos_bringup/launch_robot_nav.sh` lance ce mode puis Nav2 dans deux terminaux.
 
 ## Fournir une pose initiale
 
-Le bringup accepte une chaîne `x y z roll pitch yaw`. Exemple si la pose de départ **mesurée dans cette carte** est (1 m, −0,5 m, yaw 0) :
+Format `"x y z roll pitch yaw"` dans le repère `map` (mètres, radians). Vide par défaut : RTAB-Map attend de reconnaître un lieu.
 
 ```bash
-ros2 launch minos_bringup sim.launch.py \
-  world:=office navigation:=false localization:=true \
-  database_path:="$HOME/Minos/src/minos_navigation/maps/bureau_essai_01.db" \
-  initial_pose:='1.0 -0.5 0.0 0.0 0.0 0.0'
+ros2 launch minos_bringup sim.launch.py localization:=true initial_pose:='1.0 -0.5 0.0 0.0 0.0 0.0'
 ```
-
-La pose est exprimée dans `map`, pas nécessairement dans les coordonnées brutes du monde Gazebo. La valeur ci-dessus est un exemple, même si le spawn Gazebo a aussi x=1 et y=−0,5. Le frame map dépend de la session de cartographie. Les angles sont en radians.
 
 ## Vérifications
 
 ```bash
+ros2 param get /rtabmap Mem/IncrementalMemory    # false
 ros2 param get /rtabmap database_path
-ros2 param get /rtabmap Mem/IncrementalMemory
 ros2 run tf2_ros tf2_echo map base_footprint
-ros2 topic hz /map
 ```
 
-Dans RViz, mettre `Fixed Frame=map`. Vérifier que les murs du scan se superposent à la carte et restent fixes quand le robot bouge. Les corrections `map → odom` sont normales lorsqu’elles corrigent une dérive; des sauts répétés importants appellent un diagnostic.
+Dans RViz (`Fixed Frame = map`), les murs du scan doivent rester superposés à la carte quand le robot bouge. Des petites corrections de `map → odom` sont normales; des sauts répétés ne le sont pas.
 
-## AMCL et map_server
+## AMCL
 
-Le YAML Nav2 contient une section `amcl`, mais le launch principal ne lance pas AMCL. Les anciens launchs AMCL du dossier `minos_simulation_nav2` ne sont pas installables en l’état. Si l’équipe veut un parcours AMCL, il faut assembler un map_server, AMCL, leurs lifecycle managers et le fichier YAML de carte, puis **désactiver le publisher `map → odom` de RTAB-Map**. Ce parcours est une évolution distincte, pas une option déjà opérationnelle du bringup fourni.
-
-## Préparer la base dans cette livraison
-
-`src(2).zip` ne contient aucune base `.db`. Avant les commandes de cette page, vérifier le fichier choisi, par exemple :
-
-```bash
-test -s "$HOME/Minos/src/minos_navigation/maps/bureau_essai_01.db"
-```
-
-Cette vérification doit réussir; sinon créer une carte ou restaurer sa sauvegarde. Un fichier créé vide par SQLite n’est pas une carte exploitable. Le profil de caméra et les topics doivent correspondre au parcours retenu; les deux bringups utilisent maintenant RGB-D et ICP par défaut. [Modes caméra](Camera-et-ICP).
+Le fichier `nav2_params.yaml` contient une section `amcl`, mais AMCL n’est pas lancé : la localisation se fait uniquement avec RTAB-Map.

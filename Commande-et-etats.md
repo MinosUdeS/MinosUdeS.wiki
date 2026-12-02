@@ -4,9 +4,7 @@
 
 [Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-## Routage actuel des commandes de vitesse
-
-Le diagramme ci-dessous décrit l'acheminement de la commande de vitesse des différentes sources jusqu'au PLC ou à la simulation Gazebo. 
+## Routage des commandes de vitesse
 
 ```mermaid
 flowchart TD
@@ -34,15 +32,15 @@ flowchart TD
   student --> stu_cmd;
   stu_cmd --> mux;
   mux --> Cmd;
-  Cmd --> sm;
-  Cmd --> gz;
+  Cmd -- robot réel --> sm;
+  Cmd -- simulation --> gz;
   sm --> sm_cmd;
   sm_cmd --> plc;
 ```
 
 ## Priorités et verrous du mux
 
-Le `twist_mux` permet d'attribuer un ordre de priorité aux différentes sources de vitesse. Une priorité élevé a été attribué à la manette et au clavier afin de permettre à l'utilisateur de prendre le contrôle du robot dans toute circonstances. Le topic du code étudiant permettrait à un étudiant d'écrire du code pour fournir sa propre source de vitesse. Pour l'instant, aucun nœud publie sur ce topic. Donc, le topic n'a pas d'influence sur le fonctionnement du robot.
+Configuration : `minos_bringup/config/twist_mux.yaml` (lancé par les deux bringups avec `twist_mux:=true`). La manette et le clavier ont la priorité pour reprendre la main en tout temps. Aucun nœud ne publie encore sur `/cmd_vel_student`.
 
 | Source | Topic | Priorité | Expiration |
 |---|---|---:|---:|
@@ -51,51 +49,63 @@ Le `twist_mux` permet d'attribuer un ordre de priorité aux différentes sources
 | Code étudiant | `/cmd_vel_student` | 20 | 0,5 s |
 | Navigation | `/cmd_vel_nav_safe` | 10 | 0,5 s |
 
-Les verrous empêchent les entrées du `twist_mux`, ayant une plus petit priorité, d'être utilisé par le `twist_mux`.
-| Verrou | Topic | Priorité | Timeout |
-|---|---|---:|---:|
-| Urgence externe | `/emergency_stop` | 200 | 0,0 |
-| Stop | `/block_stop` | 190 | 0,0 |
-| Blocage autonome | `/block_autonome` | 85 | 0,0 |
+Un verrou actif (`true`) bloque toutes les sources de priorité inférieure à la sienne.
 
+| Verrou | Topic | Priorité | Actif en |
+|---|---|---:|---|
+| Urgence | `/emergency_stop_lock` | 200 | Arret_Urgence (réel) |
+| Stop | `/block_stop` | 190 | Start, Stop (et Arret_Urgence en simulation) |
+| Blocage autonome | `/block_autonome` | 85 | Manuel : bloque le code étudiant et Nav2 |
 
-## États disponibles
+## États et transitions
 
-| Demande / méthode | Origine autorisée | Destination |
+| États | Signification |
+|---|---|
+| `Start` | État neutre au démarrage, moteurs bloqués |
+| `Manuel` | Seules la manette et le clavier passent |
+| `Autonome` | Toutes les sources passent (Nav2, code étudiant…) |
+| `Stop` | Moteurs bloqués, suit le Stop du PLC |
+| `Arret_Urgence` | Tout est bloqué; sortie seulement par Fin d’urgence |
+
+| Demande | Origine autorisée | Destination |
 |---|---|---|
-| `Auto()` | Start, Manuel | Autonome |
-| `Joy()` | Start, Autonome | Manuel |
-| `Fin()` | Autonome, Manuel, Stop | Start |
-| `Start()` | Stop | Start |
-| `Stop()` | Tout état sauf Arret_Urgence | Stop |
-| `Urgence()` | Tout état | Arret_Urgence |
-| `Fin_Urgence()` | Arret_Urgence | Start |
+| Autonome / Manuel | Start, Manuel, Autonome | Autonome / Manuel (voir condition PLC ci-dessous) |
+| Start (Fin) | Autonome, Manuel, Stop | Start |
+| Stop | Tout état sauf Arret_Urgence | Stop |
+| Urgence | Tout état | Arret_Urgence |
+| Fin d’urgence | Arret_Urgence | Start |
 
-Une demande du mode courant ne crée pas nécessairement une nouvelle transition. Le panneau demandant Start appelle `Fin_Urgence()` pendant une urgence, sinon `Fin()`. Un refus produit un `StateInfo`.
+Sources des demandes : panneau RViz (`/minos/state_request`), clavier (`/key_state`), manette (`/joy`), `/manuel_active` (Start → Manuel). Un refus est publié sur `/minos/state_info`.
 
-La machine émet `/robot_state` à 1 Hz et lors des transitions. Start/Stop activent `/block_stop`; Manuel active `/block_autonome`; Autonome le désactive. Seul le verrou Stop est republié dans le timer actuel, les autres dépendent de transitions. Les booléens volatiles peuvent donc être manqués par un mux redémarré.
+**Condition PLC (réel)** : Autonome/Manuel est accepté tout de suite si `/plc_state` vaut `Start`; mis en attente (10 s max, annulable) si le PLC est dans un autre état (ex. `Idle`); refusé si le PLC est inconnu, en `Stop` ou en `Arret_Urgence`. Le robot suit aussi le PLC : PLC en urgence → `Arret_Urgence`, PLC en Stop → `Stop`, PLC qui quitte Stop → `Start`.
 
-## Autorisation et arrêt côté réel
+## Autorisation et arrêt (réel)
 
-`twist_callback()` relaie une commande uniquement hors Start/Stop/Arret_Urgence et lorsque `/plc_state` vaut exactement `Start`. Une commande refusée n’entraîne pas l’envoi immédiat d’un Twist nul dans le source actuel.
+La machine ne relaie `/cmd_vel` vers `/cmd_vel_state_mach` qu’en Manuel/Autonome et si le PLC est en `Start`. Sinon la commande est ignorée; `plc_com` ramène alors la consigne à zéro après 0,5 s sans commande, avec une rampe de 1,5 m/s².
 
-`plc_com` utilise un watchdog de commande de 0,5 s puis une rampe commune aux roues, limitée par `ACC_MAX=1.5` m/s². L’absence de nouveau message et une commande nulle ne sont donc pas le même événement. La procédure d’arrêt complète doit être confrontée au programme PLC réel.
+## Surveillance (réel)
 
-## Surveillance réellement présente
+Timer à 10 Hz, actif 3 s après le démarrage. Déclenchent un arrêt d'urgence :
 
-Après une grâce initiale de 3 s, un timer vérifie la santé toutes les 0,1 s. Une image vide ou de taille nulle, un scan vide/invalide ou un ID moteur nul reçu provoquent une urgence. Après leur première réception valide, une absence caméra/LiDAR de plus de 0,5 s provoque aussi une urgence.
+- moteur gauche ou droit avec `can_id = 0` (le PLC ne voit plus le moteur);
+- image caméra vide ou de taille nulle, ou plus d’image depuis 15 s;
+- scan lidar vide ou invalide, ou plus de scan depuis 5 s.
 
-Les capteurs jamais reçus n’échouent pas à ces tests conditionnels; les moteurs n’ont pas de timeout ici. Aucun argument de capteur obligatoire n’est transmis du bringup à la machine. Vérifier aussi la compatibilité QoS : les abonnements image/scan demandent actuellement la fiabilité par défaut.
+Un capteur n’est surveillé qu’après son premier message.
+
+## Limite de vitesse
+
+Le clavier (+/−) et le panneau RViz demandent une limite sur `/minos/linear_speed_limit/request`. La machine d’états la vérifie (0,05 à 0,5 m/s; pas d’augmentation pendant une urgence) et la publie sur `/approved`; `plc_com` l’applique (linéaire et angulaire réduits du même facteur), la confirme sur `/minos/linear_speed_limit` et l’envoie à Nav2 sur `/speed_limit`. Au démarrage, la limite vaut 0,5 m/s.
+
+## Simulation
+
+`sim_state_machine` (lancée par `sim.launch.py`) applique les mêmes états, sans PLC, sans manette/clavier et sans surveillance des capteurs. Elle ne lit que `/minos/state_request` et impose l’état par les verrous `/block_stop` et `/block_autonome`.
 
 ## Vérifier le circuit
 
 ```bash
-ros2 topic info /cmd_vel_nav --verbose
-ros2 topic info /cmd_vel_smoothed --verbose
-ros2 topic info /cmd_vel_nav_safe --verbose
-ros2 node info /twist_mux
 ros2 topic echo /robot_state
 ros2 topic echo /minos/state_info --qos-durability transient_local
+ros2 topic info /cmd_vel_nav_safe --verbose
+ros2 node info /twist_mux
 ```
-
-Attendu : `/cmd_vel_nav_safe` provient du collision monitor et alimente le mux. Examiner séparément les producteurs de `/cmd_vel`, notamment clavier/docking. Le nom `/state_machine` est imposé par `hardware.launch.py`; un lancement direct utilise `/robot_state_machine`.

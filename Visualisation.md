@@ -6,60 +6,45 @@
 
 ## Lancer RViz
 
-En réel :
+RViz est lancé par les bringups (`main_rviz:=true` en simulation, défaut; `rviz:=true` en réel). Seul :
 
 ```bash
-ros2 launch minos_bringup rviz.launch.py use_sim_time:=false
-```
+# Robot réel (ou poste distant)
+ros2 launch minos_bringup rviz.launch.py
 
-Pour voir les images simulées avec un launch séparé :
-
-```bash
+# Simulation
 ros2 launch minos_bringup rviz.launch.py use_sim_time:=true \
   rgb_topic:=/depth_camera/image_raw \
   depth_topic:=/depth_camera/depth_image \
   camera_info_topic:=/depth_camera/camera_info
 ```
 
-Le bringup simulation fait déjà ces remappings quand `main_rviz=true`. Le bringup réel les fait quand `rviz=true`. Éviter les doubles instances inutiles.
+Configuration : `minos_bringup/rviz/minos.rviz` (panneaux Navigation 2 et Minos inclus). **Fermer RViz arrête tout le launch qui l’a lancé**, donc tout le robot si RViz vient de `robot.launch.py`.
 
-## Choisir les displays
+## Displays utiles
 
-| Display | Réglage utile |
+| Display | Réglage |
 |---|---|
-| Fixed Frame | `odom` pour hardware/EKF seul, `map` avec RTAB-Map |
-| RobotModel | Topic `/robot_description` et meshes accessibles |
-| TF | Examiner notamment `map`, `odom`, base et capteurs |
-| LaserScan | `/scan`; adapter QoS au publisher |
-| Map | `/map`; durabilité adaptée si la carte est latched |
-| PointCloud2 | `/voxel_cloud` pour le nuage reconstruit depuis les images |
-| Costmap | Topics des costmaps globale/locale Nav2 |
-| Path | Chemins publiés par Nav2, à sélectionner depuis le graphe réel |
+| Fixed Frame | `map` avec RTAB-Map, sinon `odom` |
+| RobotModel | `/robot_description` |
+| LaserScan | `/scan` |
+| Map | `/map` et costmaps Nav2 |
+| PointCloud2 | `/voxel_cloud` (nuage coloré des images courantes) |
+| Path | Chemins Nav2 |
 
-`point_cloud_xyzrgb` est lancé par le RViz du bringup avec `decimation=4`, `voxel_size=0.0` et une synchronisation approximative bornée à 1 ms. `/voxel_cloud` est un nuage issu des images courantes, pas nécessairement la carte 3D accumulée de RTAB-Map. Un RobotModel visible ne prouve pas que tous les capteurs ou la localisation sont valides.
+`/voxel_cloud` est produit par le nœud `voxel_cloud` (`rtabmap_util/point_cloud_xyzrgb`, décimation 4) du launch RViz (`voxel_cloud:=false` pour le couper). Ce n’est pas la carte 3D accumulée.
 
-## Panneau personnalisé
+## Panneau Minos
 
-Dans RViz : **Panels → Add New Panel → `minos_rviz_panel/Minos interface`**. Si le panneau n’apparaît pas, vérifier la compilation du plugin et le sourcing de l’overlay dans le terminal ayant démarré RViz.
+Déjà présent dans `minos.rviz`. Sinon : **Panels → Add New Panel → `minos_rviz_panel/Minos interface`**.
 
-Le panneau :
+- Affiche l’état (`/robot_state`) et les événements (`/minos/state_info` : urgence, refus, demande en attente).
+- Boutons Start, Autonome, Manuel, Stop et ARRÊT D’URGENCE → `/minos/state_request`.
+- Champ de limite de vitesse + « Appliquer » → `/minos/linear_speed_limit/request`; affiche la limite confirmée.
+- État considéré périmé après 3 s sans message; un refus reste affiché 8 s.
 
-- lit `/robot_state` pour afficher l’état réellement annoncé;
-- publie des demandes String sur `/minos/state_request`;
-- lit `/minos/state_info` avec QoS reliable/transient local pour les refus et causes d’urgence;
-- signale un état périmé après 3 s et une requête sans confirmation après 3 s;
-- laisse un refus visible environ 8 s.
+Le panneau fonctionne en réel (`state_machine`) comme en simulation (`sim_state_machine`).
 
-Le panneau ne crée pas la machine d’états et ne pilote pas directement le PLC. En simulation, les boutons peuvent déclencher la démo qui écoute les requêtes, alors que le panneau ne reçoit pas de confirmation d’état, car la machine n’est pas dans le bringup simulation. C’est une limite de cette intégration.
+## Modèle absent
 
-## Modèle absent ou meshes manquants
-
-Vérifier que `/robot_description` existe, que le Fixed Frame est connecté et que `ros2 pkg prefix --share minos_description` pointe vers la bonne installation. Le fichier installé vient du **sous-dossier Python** `minos_description/minos_description/description/...`; une autre copie existe à côté et peut être modifiée sans effet sur le modèle installé.
-
-Ne pas démarrer `joint_state_publisher` ou sa GUI en parallèle des vrais `/joint_states` du hardware ou de Gazebo pour « réparer » des roues absentes. Identifier d’abord l’absence réelle de messages ou de noms de joints.
-
-## Panneau et nouveaux topics
-
-Le panneau actuel propose Start, Autonome, Manuel et Stop, avec une action d’urgence séparée. Suiveur a été retiré. Manuel est violet et Stop orange; les zones de transition et de cause sont plus hautes pour afficher les messages longs.
-
-Pour l’estimation, comparer `/odom`, `/icp_odom` et `/odometry/filtered`; pour la commande, utiliser `/cmd_vel_nav_safe` comme sortie surveillée. Un frame ICP dans un message n’implique pas un TF ICP affichable. La carte 3D/nuage caméra et les mesures d’odométrie restent des objets différents.
+Vérifier `/robot_description`, le Fixed Frame et que le terminal a sourcé `~/Minos/install/setup.bash` (meshes et plugin du panneau). Ne pas lancer `joint_state_publisher` en parallèle des vrais `/joint_states`.

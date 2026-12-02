@@ -6,7 +6,7 @@
 
 ## Rôle
 
-Définit les deux interfaces ROS personnalisées du projet.
+Définit les deux messages personnalisés du projet.
 
 ```bash
 ros2 interface show minos_interfaces/msg/MotorState
@@ -15,48 +15,38 @@ ros2 interface show minos_interfaces/msg/StateInfo
 
 ## `MotorState`
 
-Interface pour décrire l'état d'un moteur.
+État d'un moteur, publié par `plc_com` sur `/motor_left_state` et `/motor_right_state`.
 
 | Nom | Type | Description |
 |---|---|---|
-| `can_id` | `int16` | Identifiant du moteur |
-| `pos_deg` | `int16` | Position de l'encodeur en degré | 
-| `pos_rad` | `int16` | Position de l'encodeur en radian |
-| `cur_a` | `int16` | Courant en ampère |
-| `spd_erpm` | `int16` | Vitesse de l'encodeur en _erpm_ |
-| `temp_c` | `int8` | Température en C° |
-| `err` | `uint8` | Code d'erreur de l'encodeur |
-
-`pos_rad` est un `int16`; `plc_com` y stocke les radians après conversion et troncature ([Contrat PLC](Protocole-PLC)). Une modification vers un flottant est une évolution d’interface à répercuter dans tous les consommateurs, pas un changement purement cosmétique.
+| `stamp` | `builtin_interfaces/Time` | Heure de réception côté ROS |
+| `can_id` | `int16` | Identifiant du moteur (0 = moteur perdu) |
+| `pos_deg` | `int16` | Position en degrés |
+| `pos_rad` | `int16` | Position en radians (tronquée en entier) |
+| `cur_a` | `int16` | Courant |
+| `spd_erpm` | `int16` | Vitesse électrique (ERPM, signe corrigé) |
+| `temp_c` | `int8` | Température (°C) |
+| `err` | `uint8` | Code d'erreur du variateur |
 
 ## `StateInfo`
-Message contenant l'information de l'état de la machine à état lors d'un changement d'état.
 
+Événement de la machine d’états (`/minos/state_info`) ou refus d’une limite de vitesse (`/minos/linear_speed_limit/info`).
 
 | Nom | Type | Description |
 |---|---|---|
-| `stamp` | `builtin_interfaces/Time` | Horodatage (**timestamp**) du message |
-| `kind `| `uint8` | Type d'état de la requête de changement d'état (voir tableau ci-dessous) |
-| `state` | `string` | État lors du changement d'état |
-| `requested` | `string` | État demandé (voir tableau ci-dessous) |
-| `reason` | `string` | Description lisible pour l'utilisateur |
+| `stamp` | `builtin_interfaces/Time` | Horodatage |
+| `kind` | `uint8` | Type d’événement (tableau ci-dessous) |
+| `state` | `string` | État au moment de l’événement |
+| `requested` | `string` | État demandé, ou `speed_limit:<valeur>` pour une limite |
+| `reason` | `string` | Description lisible |
 
-### Valeurs pour l'entrée `kind`
+### Valeurs de `kind`
+
 | Nom | Valeur | Description |
 |---|---|---|
-| `KIND_EMERGENCY` | 0 | État d'urgence |
-| `KIND_REFUSED` | 1 | Refus de changement d'état |
-| `KIND_PENDING` | 2 | Requête d'état enregistrer, en attente du PLC |
-| `KIND_CANCELLED` | 3 | Requête en attente annulé |
+| `KIND_EMERGENCY` | 0 | Arrêt d'urgence |
+| `KIND_REFUSED` | 1 | Demande refusée |
+| `KIND_PENDING` | 2 | Demande en attente du PLC `Start` |
+| `KIND_CANCELLED` | 3 | Demande en attente annulée (Stop, urgence, délai, annulation) |
 
-## Dépendances déclarées dans le manifeste
-
-| Catégorie | Dépendance |
-|---|---|
-| `buildtool_depend` | `ament_cmake` |
-| `build_depend` | `rosidl_default_generators` |
-| `build_depend` | `builtin_interfaces` |
-| `build_depend` | `std_msgs` |
-| `exec_depend` | `rosidl_default_runtime` |
-| `exec_depend` | `builtin_interfaces` |
-| `exec_depend` | `std_msgs` |
+Une modification d’un `.msg` demande de recompiler tous les packages dépendants (`minos_hardware`, `minos_rviz_panel`) sur toutes les machines.

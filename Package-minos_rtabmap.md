@@ -4,85 +4,51 @@
 
 [Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-## Rôle et variantes
+## Rôle
 
-Contient deux launchs locaux dérivés de RTAB-Map. Ils lancent des composants externes (`rtabmap_slam`, `rtabmap_odom`, `rtabmap_sync`, `rtabmap_util`, `rtabmap_viz`); aucun SLAM Python maison n’est implémenté ici.
-
-| Fichier | Utilisation actuelle | Entrées du SLAM |
-|---|---|---|
-| `rtabmap_cam.launch.py` | Deux bringups par défaut | RGB-D + scan + odométrie filtrée |
-| `rtabmap.launch.py` | Alternative sans caméra, à lancer/sélectionner explicitement | Scan + odométrie filtrée; abonnements caméra désactivés |
-
-Les deux variantes ont maintenant `icp_odometry=true`, `/icp_odom` distinct et `publish_tf=false` pour le nœud ICP. La variante caméra désactive l’odométrie visuelle par défaut. La GUI `rtabmap_viz` est false par défaut dans la variante caméra et reste true dans la variante sans caméra. Les bringups la désactivent par défaut; le profil LiDAR séparé ci-dessus la désactive explicitement.
+Lance RTAB-Map (`rtabmap_slam/rtabmap`) pour la cartographie et la localisation, et en option `rtabmap_viz`. Un seul launch : `rtabmap.launch.py` (adapté du launch officiel). Les réglages du SLAM sont dans `config/rtabmap.yaml`. Guides : [SLAM](SLAM-et-cartes), [Localisation](Localisation), [Caméra et AprilTags](Camera-et-ICP).
 
 ## Circuit de données
 
-ICP : scan et TF de base → alignement → `/icp_odom` → vitesses `odom1` EKF. Le TF `odom` sert de prédiction ICP. SLAM : images/scan selon variante + `/odometry/filtered` → carte et correction `map → odom`.
+| Entrée | Topic (réel) |
+|---|---|
+| Image couleur / profondeur / CameraInfo | `/camera/camera/color/image_raw`, `/camera/camera/aligned_depth_to_color/image_raw`, `/camera/camera/color/camera_info` |
+| Scan | `/scan` |
+| Odométrie | `/odometry/filtered` |
+| IMU | `/imu/data` |
 
-Le SLAM ne doit pas synchroniser l’odom_info ICP avec la sortie filtrée; `subscribe_odom_info` est false dans le parcours principal. La variante sans caméra le fixe false; la variante caméra le conditionne seulement à `visual_odometry`.
+Sorties : `/map`, TF `map → odom`, base `.db`.
 
-`icp_odom_frame_id=icp_odom` et `vo_frame_id=vo_odom` sont des IDs de frame sans slash, distincts des topics. `publish_tf_odom` ne réactive pas le TF ICP, fixé false localement. [Caméra et ICP](Camera-et-ICP).
+## Arguments principaux
 
-## Paramètres personnalisés du SLAM
-
-| Paramètre | Variante sans caméra | Variante caméra |
+| Argument | Défaut | Effet |
 |---|---|---|
-| `Reg/Force3DoF` | Non fixé explicitement sur le SLAM | true |
-| `Reg/Strategy` | Non fixé explicitement sur le SLAM | 2 |
-| `Rtabmap/LoopThr` | 0,08 | 0,15 |
-| `RGBD/OptimizeMaxError` | 5,0 | 1,0 |
-| Autres | ProximityPathFilteringRadius=1,5; Vis/MinInliersDistribution=0,05 | Vis/MinInliers=25; Vis/MaxDepth=4; Kp/MaxDepth=4 |
-| ICP du SLAM | Non fixé explicitement localement | CorrespondenceRatio=0,3; VoxelSize=0,05; MaxCorrespondenceDistance=0,1 |
+| `localization` | `false` | Mode localisation (`Mem/IncrementalMemory=false`) |
+| `localization_tags_only` | `false` | Avec `localization` : AprilTags seulement (`Kp/MaxFeatures=-1`, `RGBD/ProximityBySpace=false`) |
+| `tags_only_angular_variance` | `0.1` | `Marker/VarianceAngular` dans ce mode |
+| `grid_from_depth` | `false` | `Grid/Sensor` 0 (scan) ou 2 (scan + profondeur) |
+| `database_path` | `~/Minos/src/minos_navigation/maps/minos_real.db` | Base |
+| `rtabmap_params` | `config/rtabmap.yaml` | Fichier de réglages |
+| `initial_pose` | `''` | Pose initiale en localisation |
+| `frame_id` | `base_footprint` | Repère du robot |
+| `odom_topic` | `/odometry/filtered` | Odométrie |
+| `visual_odometry` | `false` | Odométrie visuelle RTAB-Map (désactivée) |
+| `subscribe_scan` / `scan_topic` | `true` / `/scan` | Scan |
+| `rtabmap_viz` | `false` | Interface graphique |
+| `args` (ou `rtabmap_args`) | `''` | Options RTAB-Map, ex. `-d` = supprimer la base au démarrage |
+| `log_level` | `info` | Niveau de log (les bringups passent `warn` en réel) |
 
-Les paramètres d’alignement du nœud ICP sont un dictionnaire séparé et identique dans les deux launchs. Ils figurent dans [Caméra et ICP](Camera-et-ICP). Les seuils locaux sont à valider; les commentaires comparant des défauts amont ne valent pas pour toutes les versions installées.
+`args`/`rtabmap_args` ne sont pas transmis par les bringups : lancer `minos_rtabmap` seul pour les utiliser.
 
-## Base, localisation et synchronisation
+## Réglages clés (`config/rtabmap.yaml`)
 
-`database_path` choisit la base; `localization` règle `Mem/IncrementalMemory` et `Mem/InitWMWithAllNodes`. Le fichier existant est repris en cartographie; false ne signifie pas suppression. Aucune base n’est livrée dans le nouveau ZIP.
-
-`approx_sync_max_interval=0.001` est déclaré dans les launchs, mais n’est pas explicitement transmis au dictionnaire du nœud SLAM dans ces copies locales. Il est utilisé par certains traitements RGB-D conditionnels; ne pas présenter 1 ms comme la fenêtre effective garantie du SLAM. Lire les paramètres du nœud installé, puis contrôler stamps et QoS. Le défaut QoS 2 correspond à best effort. Les noms des services et topics annexes doivent être découverts sur la version installée.
-
-Les arguments stéréo restent déclarés dans la variante caméra même quand stéréo est false : des substitutions sont résolues au chargement. Éviter de commenter des déclarations uniquement parce qu’un nœud conditionnel n’est pas utilisé.
-
-## Dépendances déclarées dans le manifeste
-
-Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
-
-| Catégorie | Dépendance |
+| Groupe | Réglages |
 |---|---|
-| `buildtool_depend` | `ament_python` |
-| `exec_depend` | `launch` |
-| `exec_depend` | `launch_ros` |
-| `exec_depend` | `rtabmap_launch` |
+| AprilTags | `RGBD/MarkerDetection: true`, dictionnaire 36h11, 0,108 m, portée 2 m |
+| Recalage | `Reg/Strategy: 2` (visuel puis ICP sur le scan), `Reg/Force3DoF: true` |
+| Proximité lidar | `RGBD/ProximityBySpace: true`, `RGBD/ProximityPathMaxNeighbors: 10` |
+| Fermetures de boucle | `Rtabmap/LoopThr: 0.11`, `Kp/MaxFeatures: 1000`, `Vis/MinInliers: 20` |
+| ICP | voxel 0,05 m, correspondance 0,15 m, point-à-plan |
+| Grille | cellule 0,05 m, portée 5 m, sol < 0,05 m, obstacles < 0,5 m |
 
-## Exécutables installés ou déclarés
-
-Aucun entry point Python. Les exécutables C++/plugins et commandes applicables sont décrits plus haut.
-
-## Launchs présents
-
-| Fichier | Commande d’inspection |
-|---|---|
-| `rtabmap.launch.py` | `ros2 launch minos_rtabmap rtabmap.launch.py --show-args` |
-| `rtabmap_cam.launch.py` | `ros2 launch minos_rtabmap rtabmap_cam.launch.py --show-args` |
-
-Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
-
-## Interfaces déclarées dans les modules Python locaux
-
-Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
-
-Les interfaces C++ ou celles des composants externes sont décrites dans le contrat fonctionnel ci-dessus et dans [Topics et interfaces](Topics-et-interfaces).
-
-## Fichiers sources de référence
-
-Chemins relatifs au workspace. Les assets volumineux, bibliothèques tierces et fichiers sensibles ne sont pas reproduits.
-
-| Chemin | Fonction |
-|---|---|
-| `src/minos_rtabmap/launch/rtabmap.launch.py` | Composition, arguments, remappings |
-| `src/minos_rtabmap/launch/rtabmap_cam.launch.py` | Composition, arguments, remappings |
-| `src/minos_rtabmap/minos_rtabmap/__init__.py` | Implémentation ou ressource |
-| `src/minos_rtabmap/package.xml` | Manifeste et dépendances déclarées |
-| `src/minos_rtabmap/setup.cfg` | Configuration |
-| `src/minos_rtabmap/setup.py` | Installation / compilation |
+Liste complète : `rtabmap-console --params`.

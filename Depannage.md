@@ -6,80 +6,68 @@
 
 ## Installation et compilation
 
-| Symptôme | Cause à examiner | Action |
+| Symptôme | Cause probable | Action |
 |---|---|---|
 | `ros2: command not found` | ROS non sourcé | `source /opt/ros/jazzy/setup.bash` |
-| Package Minos introuvable | Overlay absent ou mauvais workspace | `source ~/Minos/install/setup.bash`, puis `ros2 pkg prefix NOM` |
-| Package `teleop` introuvable | Ancienne copie installée ou mauvais overlay | Vérifier puis recompiler/sourcer la copie actuelle de `minos_teleop` |
-| Package `tm_imu` inconnu mais dossier `imu` présent | Compilation/overlay | Utiliser le nom du manifeste `tm_imu` |
-| rosdep bloque sur `numpy` ou `libqt5-widgets` | Clés du manifeste | Installer les équivalents et suivre [Installation](Installation-Minos) |
-| Warning « already built in underlay » | Ancien overlay sourcé pendant le build | Compiler dans un shell ne chargeant que Jazzy, examiner les workspaces empilés |
-| `GzServer`, `RosGzBridge` ou launch spawn absent | API `ros_gz` de la machine différente | Vérifier les imports et les versions avant de changer le code |
-| `minos_description key_controller` ImportError | Entry point vers module absent | Utiliser `minos_hardware key_controller` |
+| Package Minos introuvable | Workspace non sourcé | `source ~/Minos/install/setup.bash` |
+| `tm_imu` inconnu alors que le dossier `imu` existe | Nom du package ≠ nom du dossier | Utiliser `tm_imu` |
+| rosdep bloque sur `ur_rtde_publisher` ou `libqt5-widgets` | Sous-module vide / clé Qt | `--skip-keys` ([Installation](Installation-Minos)) |
+| Cartes créées au mauvais endroit | Workspace ailleurs que `~/Minos` | Cloner dans `~/Minos` ou passer `database_path` |
 
-## Gazebo
+## Simulation
 
-**Le monde s’ouvre, mais le robot n’apparaît pas.** Examiner le spawn, le nom interne `<world>`, `/robot_description` et les erreurs de résolution des meshes. Ne pas passer un chemin `.sdf` au paramètre qui ajoute lui-même l’extension.
+**Le robot ne bouge pas avec Nav2 ou la manette.** La machine simulée démarre en `Start` : choisir `Autonome` ou `Manuel` dans le panneau RViz. Puis vérifier `/cmd_vel_nav_safe` → `/cmd_vel`.
 
-**Le robot est immobile en navigation.** Vérifier les goals et lifecycle, puis `/cmd_vel_nav`, `/cmd_vel_smoothed`, `/cmd_vel_nav_safe`, `/cmd_vel`. Le mux est maintenant inclus avec `twist_mux=true`; vérifier qu’il n’a pas été désactivé, doublé par la téléop ou concurrencé par le clavier direct.
+**Le robot bouge au clavier mais Nav2 est « bloqué ».** En simulation, le clavier publie directement `/cmd_vel` : l’arrêter pendant la navigation.
 
-**Les timers/odométries ne progressent pas.** Vérifier le bouton Play, `/clock` et `use_sim_time`. Une GUI ouverte n’implique pas que la simulation s’écoule. Une machine réelle avec téléop forcée en temps simulé peut présenter un autre problème d’horloge.
+**Les odométries ne progressent pas.** Gazebo en pause, `/clock` absent ou `use_sim_time` incorrect.
 
-**Pas d’images ou pas de scan GPU.** Confirmer le rendu, les plugins capteurs du monde et les topics Gazebo avant de régler RTAB-Map. Le bridge ne crée pas une donnée que le simulateur ne publie pas. Le rendu logiciel peut aider au diagnostic mais dégrader fortement la vitesse de simulation.
+**Pas d’images ou pas de scan.** Rendu GPU de Gazebo; essayer `LIBGL_ALWAYS_SOFTWARE=1` pour diagnostiquer ([Modèle et mondes](Mondes-et-modele)).
 
 ## PLC et robot réel
 
-**`Cannot assign requested address`.** `plc_com` tente un bind sur 192.168.0.2. Vérifier que cette adresse est locale avec `ip -br addr`. Changer l’IP distante dans le PLC ne corrige pas l’absence d’une IP locale.
+**`Cannot assign requested address`.** `192.168.0.2` n’est pas configurée sur l’IPC (`ip -br addr`).
 
-**`Address already in use`.** Rechercher le processus avec `ss -ltnp`. Arrêter proprement l’instance en trop; ne pas multiplier les launchs en espérant réinitialiser le port.
+**`Address already in use`.** Une autre instance de `plc_com` tourne (`ss -ltnp`).
 
-**Sockets ouvertes mais pas de retours moteur.** Vérifier les connexions établies des deux ports, la taille de frame de 21 octets, le programme PLC et l’ordre des champs. Les messages de log ont des numéros de ports inversés.
+**`/cmd_vel` reçoit des commandes mais le robot ne bouge pas.** Vérifier `/robot_state` (Manuel/Autonome), `/plc_state` (`Start`), puis `/cmd_vel_state_mach`.
 
-**`/cmd_vel` reçoit une commande mais le robot ne bouge pas.** Examiner `/robot_state`, `/plc_state`, les verrous et `/cmd_vel_state_mach`. Si le mode est Start/Stop/Urgence ou si le PLC n’annonce pas Start, la machine bloque la transmission.
+**Demande de mode « en attente ».** Le PLC n’est pas en `Start` (souvent `Idle`); la demande expire après 10 s.
 
-**Odométrie qui avance après déconnexion.** Les retours anciens continuent à être intégrés dans le code fourni. La fréquence de sortie seule ne mesure pas la fraîcheur des entrées; examiner leurs timestamps et la réception PLC.
+**Passage inattendu en urgence.** Lire la cause dans le panneau ou `/minos/state_info` : moteur `can_id=0`, image ou scan invalide, caméra muette 15 s, lidar muet 5 s, ou urgence du PLC.
+
+**« Motor feedback timeout, assuming zero velocity ».** Plus de retour moteur du PLC depuis 0,2 s (Stop, urgence ou connexion perdue).
+
+**La limite de vitesse ne change pas.** Le clavier/panneau attend la confirmation de `plc_com` sur `/minos/linear_speed_limit`; une augmentation est refusée pendant une urgence.
 
 ## Estimation et TF
 
-**`Invalid frame ID '/odom'`.** Un nom de topic a été utilisé comme frame. Corriger le frame en `odom`, et conserver `/odom` seulement pour le topic.
+**`Invalid frame ID '/odom'`.** Un nom de topic utilisé comme frame : le frame est `odom`.
 
-**La carte tourne alors que le robot pivote.** Mesurer successivement les signes de vitesse roue, le yaw de l’odométrie, le yaw IMU, la sortie EKF et la pose LiDAR. Vérifier qu’une seule autorité publie chaque TF. Les entraxes simulation/réel sont différents dans le source.
+**La carte tourne quand le robot pivote.** Vérifier dans l’ordre : signes des roues, yaw de `/odom`, yaw de l’IMU (montage à l’envers), pose du lidar. Une seule source doit publier chaque TF.
 
-**Liens TF intermittents ou roues absentes.** Vérifier `/joint_states` et les noms `roue_1_joint` / `roue_2_joint`. Éviter un joint_state_publisher de démonstration lancé en parallèle du vrai hardware. Certains launchs historiques publient aussi des TF statiques qui contredisent le Xacro.
+**`/icp_odom` dans la config EKF.** Entrée `odom1` sans producteur depuis le retrait de l’ICP : sans effet, à retirer ([État du code](Etat-du-code)).
 
-**EKF trop lent ou instable.** Examiner fréquence réelle des entrées, stamps, charge CPU et paramètres effectifs. Comparer maintenant roues, `/icp_odom`, IMU et sortie filtrée; vérifier les unités, la gravité et les covariances avant d’augmenter les files ou les timeouts.
+**IMU silencieuse.** Le pilote refuse un quaternion invalide (avertissement dans les logs); vérifier la configuration du capteur ([Configuration de l'IMU](Configuration-IMU)).
 
 ## RTAB-Map
 
-**Carte absente, mais capteurs visibles.** Vérifier les souscriptions actives du nœud, les remappings, la synchronisation, les QoS et l’odométrie. Les deux bringups consomment maintenant les images. `camera=false` ne sélectionne pas automatiquement la variante LiDAR; vérifier le profil réellement lancé. L’argument de fenêtre 1 ms n’est pas transmis à tous les nœuds : distinguer les paramètres effectifs du SLAM, les traitements RGB-D et le nuage RViz.
+**Carte absente alors que les capteurs fonctionnent.** Vérifier les abonnements (`ros2 node info /rtabmap`), la synchronisation des images et `/odometry/filtered`. Avec `camera:=false`, RTAB-Map attend des images qui n’arrivent pas.
 
-**`rtabmap/info` introuvable.** Inspecter les topics effectivement publiés et le namespace avec `ros2 node info /rtabmap`. Le nœud local est lancé sans namespace; un nom supposé dans une commande ne prouve pas l’emplacement réel du topic.
+**Pas de statistiques dans le terminal.** Normal en réel (`warn`) : `rtabmap_log_level:=info`.
 
-**Pas de lignes de statistiques dans le terminal.** Le launch réel filtre à `warn`. Vérifier `/map`, TF et les publishers avant de diagnostiquer une panne sur cette seule absence de log.
+**Ancienne carte rechargée.** `localization:=false` complète la base existante; choisir un autre `database_path`.
 
-**`Not enough inliers` en odométrie RGB-D.** Le parcours principal désactive l’odométrie visuelle. Si l’erreur apparaît, identifier le `rgbd_odometry` supplémentaire et son launch. Vérifier images, texture, profondeur et TF; ne pas supprimer l’odométrie des roues pour contourner ce message.
-
-**Ancienne carte rechargée au lieu d’une carte vide.** `localization=false` ne supprime pas une base existante. Choisir un nouveau `database_path`. Sauvegarder avant toute opération destructive de reset/suppression.
+**Localisation par tags impossible.** La carte ne contient pas de tag, tag 0 utilisé, ou taille différente de `Marker/Length`.
 
 ## Navigation et panneau
 
-**`bt_navigator` reste unconfigured.** Lire le premier échec du lifecycle manager : contrôleur, route, docking, TF ou plugin. Vérifier les dépendances et les versions. Ne pas activer un nœud isolé sans comprendre les autres échecs.
+**Le but est accepté mais le robot ne bouge pas.** Mode `Autonome` ? Puis contrôleur → smoother → collision monitor → mux → machine d’états → PLC, une étape à la fois.
 
-**Le goal est accepté, mais aucune vitesse n’atteint le robot.** Vérifier une étape à la fois : contrôleur → smoother → collision monitor → mux → machine → PLC. La sortie surveillée doit être `/cmd_vel_nav_safe`; un ancien YAML installé ou un mux qui écoute encore `/cmd_vel_nav` réintroduit un mauvais circuit. Examiner aussi les chemins docking/clavier.
+**Un nœud Nav2 reste `unconfigured`.** Lire le premier échec du `lifecycle_manager_navigation`.
 
-**Oscillations près du goal.** Valider d’abord estimation et adhérence, puis tolérances et rotation RPP. Les valeurs sont actuellement 0,2 m et 0,2 rad, pas celles d’anciens essais.
+**Oscillations près du but.** Valider l’estimation, puis tolérances (0,05 m / 0,07 rad) et rotation RPP.
 
-**Panneau « hors ligne » en simulation.** Le bringup simulation ne lance pas la machine d’états. La démo peut écouter les requêtes du panneau sans que celui-ci reçoive de confirmation d’état. Voir [Démo](Exploration-et-demo).
+**Panneau « En attente… ».** Aucune machine d’états lancée (`hardware:=false` en réel, ou `state_machine:=false` en simulation).
 
-**Explorateur qui choisit des goals incohérents.** `/amcl_pose` n’est pas produit par le parcours RTAB principal. Adapter la pose et vérifier les statuts d’action; ces outils restent expérimentaux.
-
-## Nouveaux symptômes ICP et IMU
-
-**`/icp_odom` absent.** Vérifier si le launch RTAB est réellement actif, puis `/scan`, les TF et les QoS de `/icp_odometry`. `rtabmap=false` dans le parent coupe aussi l’ICP inclus. L’ICP publie sur `/icp_odom`, jamais volontairement sur la sortie EKF.
-
-**TF `icp_odom` introuvable.** Le nœud ICP a `publish_tf=false`; son frame d’en-tête n’est pas une arête TF publiée. Vérifier le TF EKF `odom → base_footprint`, puis le contenu du message et les composantes fusionnées.
-
-**IMU silencieuse au démarrage.** Le nouveau pilote refuse de publier une orientation non finie ou dont la norme s’écarte de 1 de plus de 0,1. Lire le warning et vérifier les paquets/quaternions plutôt que supprimer le contrôle. La branche Combo convertit aussi g → m/s² et l’ordre w/x/y/z.
-
-**Localisation sans carte.** Aucune `.db` n’est livrée. Vérifier que le chemin vise une base sauvegardée non vide, pas seulement un fichier nouvellement créé.
-
+**Tout s’arrête quand on ferme RViz.** Comportement voulu de `rviz.launch.py` : lancer RViz séparément pour pouvoir le fermer.

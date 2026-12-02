@@ -6,64 +6,39 @@
 
 ## Rôle
 
-Fournit le modèle mécanique Xacro/URDF, les meshes, les mondes SDF, les ponts Gazebo–ROS et les launchs de description.
+Modèle du robot (Xacro), poses des capteurs, mondes Gazebo et pont ROS–Gazebo. Détails : [Modèle et mondes](Mondes-et-modele).
 
 ## Launchs
 
-| Launch | Usage | État |
+| Launch | Arguments (défaut) | Lance |
 |---|---|---|
-| `description.launch.py` | robot_state_publisher, modèle sélectionnable | Utilisé sur le réel |
-| `display.launch.py` | Gazebo, bridge, spawn, modèle | Utilisé en simulation |
-| `robot_display.launch.py` | Modèle dans RViz + positions d’articulations GUI | Visualisation isolée |
-| `slam.launch.py` | Ancienne chaîne slam_toolbox/Nav2 | YAML manquants, à reprendre avant usage |
+| `description.launch.py` | `use_sim_time` (`false`), `model` (Xacro installé) | robot_state_publisher (robot réel) |
+| `display.launch.py` | `use_sim_time` (`True`), `model`, `world` (`office`) | Client et serveur Gazebo, robot_state_publisher, pont `ros_gz_bridge`, spawn du modèle `minos` à (1,0; −0,5; 0,65) |
+
+## Fichiers
+
+| Fichier | Contenu |
+|---|---|
+| `minos_description/description/minos_urdf/robot.urdf.xacro` | Modèle (seule copie), plugins Gazebo DiffDrive et JointStatePublisher |
+| `minos_description/description/minos_urdf/assets/` | Maillages STL du robot |
+| `config/sensors_pose.yaml` | Poses et activation du lidar, de la caméra et de l’IMU |
+| `config/bridge_config.yaml` | Topics pontés Gazebo ↔ ROS |
+| `world/*.sdf` | `office`, `my_world`, `box_medium`, `box_large` |
+| `meshes/` | Ressources des mondes (murs NIST, bureau, accessoires) |
+
+## Pont Gazebo ↔ ROS
+
+| ROS | Gazebo | Sens |
+|---|---|---|
+| `/clock`, `/odom`, `/joint_states`, `/scan`, `/scan/points` | mêmes noms | GZ → ROS |
+| `/imu/data` | `/demo/imu` | GZ → ROS |
+| `/depth_camera/image_raw` | `/depth_camera/image` | GZ → ROS |
+| `/depth_camera/depth_image`, `/depth_camera/camera_info`, `/depth_camera/points` | mêmes noms | GZ → ROS |
+| `/cmd_vel` | `/cmd_vel` | ROS → GZ |
+
+## Vérifier
 
 ```bash
-ros2 launch minos_description description.launch.py use_sim_time:=false
+ros2 launch minos_description display.launch.py --show-args
+ros2 topic echo /robot_description --once | head
 ```
-
-Lancer cette commande seule pour le diagnostic du modèle; le bringup complet la lance déjà. Elle n’invente pas d’odométrie et ne publie pas de positions de roues physiques.
-
-## Modèle et installations
-
-Le `setup.py` installe le modèle depuis le sous-package Python `minos_description/description/minos_urdf`. Une copie parallèle sous `description/minos_urdf` existe et est identique dans le ZIP. Les assets doivent être installés dans le share et accessibles au poste qui ouvre RViz.
-
-Le robot a deux joints de roues continus et quatre roulettes fixes dans le Xacro. `base_link` est 0,237564 m au-dessus de `base_footprint`; `chassis_link` a un yaw de −π/2. Le DiffDrive utilise gauche=`roue_2_joint`, droite=`roue_1_joint`, rayon 0,05 m et entraxe 0,40005 m. Les poses des trois capteurs viennent de `sensors_sim.yaml`.
-
-## Interfaces simulation
-
-`bridge_config.yaml` ponte `/clock`, `/imu/data`, `/odom`, `/joint_states`, `/scan`, les images et nuages; il envoie `/cmd_vel` de type `Twist` vers Gazebo. Il ne ponte pas le TF odométrique Gazebo vers ROS, afin de laisser l’EKF propriétaire de cette arête.
-
-Le spawn sélectionne le monde par nom et insère `minos` à (1,−0,5,0,65). Le serveur et le bridge sont composés dans un container Gazebo distinct. La GUI `gz sim -g` est démarrée sans interrupteur dans le launch principal. [Modèle et mondes](Mondes-et-modele).
-
-## Dépendances déclarées dans le manifeste
-
-Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
-
-| Catégorie | Dépendance |
-|---|---|
-| `buildtool_depend` | `ament_cmake` |
-| `buildtool_depend` | `ament_python` |
-| `exec_depend` | `rclpy` |
-| `exec_depend` | `geometry_msgs` |
-| `exec_depend` | `ros_gz_bridge` |
-| `exec_depend` | `robot_localization` |
-
-
-## Launchs présents
-
-| Fichier | Commande d’inspection |
-|---|---|
-| `description.launch.py` | `ros2 launch minos_description description.launch.py --show-args` |
-| `display.launch.py` | `ros2 launch minos_description display.launch.py --show-args` |
-| `robot_display.launch.py` | `ros2 launch minos_description robot_display.launch.py --show-args` |
-| `slam.launch.py` | `ros2 launch minos_description slam.launch.py --show-args` |
-
-Les arguments, défauts et lignes de déclaration sont recensés dans [Référence des launchs](Reference-launchs). Un chargement peut échouer avant l’inspection si une dépendance manque.
-
-## Interfaces déclarées dans les modules Python locaux
-
-Lecture statique des appels non commentés; les launchs peuvent renommer et remapper les nœuds. La déclaration ne prouve pas une publication effective ni la disponibilité du composant externe.
-
-| Sens | Type dans le code | Nom dans le code | Source |
-|---|---|---|---|
-| Publication | `TwistStamped` | `/cmd_vel_teleop` | `src/minos_description/controller/key_controller.py:21` |

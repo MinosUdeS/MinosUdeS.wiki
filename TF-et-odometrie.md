@@ -6,14 +6,17 @@
 
 ## Responsabilité de chaque transformation
 
-| Transformation | Propriétaire dans le parcours principal | Utilité |
+| Transformation | Publiée par | Utilité |
 |---|---|---|
-| `map → odom` | RTAB-Map | Corriger la dérive avec la carte globale |
+| `map → odom` | RTAB-Map | Corriger la dérive avec la carte |
 | `odom → base_footprint` | EKF `robot_localization` | Estimation locale continue |
-| `base_footprint → base_link` | robot_state_publisher | Hauteur du corps par rapport au sol |
-| `base_link → chassis_link` | robot_state_publisher | Orientation du modèle mécanique |
-| Corps → capteurs | robot_state_publisher, et sous-arbre interne RealSense | Extrinsèques mesurées et frames optiques |
-| Châssis → roues | robot_state_publisher via `/joint_states` | Position des articulations continues |
+| `base_footprint → base_link` | robot_state_publisher | `base_link` à 0,236874 m du sol |
+| `base_link → chassis_link` | robot_state_publisher | Repère CAO Onshape (rotation −90° en z) |
+| `base_link → lidar_link / camera_link / imu_link` | robot_state_publisher | Poses de `sensors_pose.yaml` |
+| `camera_link → repères internes RealSense` | Pilote RealSense (`publish_tf=true`) | Repères optiques réels |
+| `chassis_link → roue / roue_2` | robot_state_publisher via `/joint_states` | Rotation des roues |
+
+Ni Gazebo, ni `motor_to_odom`, ni le pilote IMU ne publient de TF : seul l’EKF publie `odom → base_footprint`.
 
 ```mermaid
 flowchart TD
@@ -25,67 +28,51 @@ flowchart TD
   Base --> Camera["camera_link"]
   Base --> IMU["imu_link"]
   Camera --> Optical["camera_optical_frame"]
-  Chassis --> Left["roue_2"]
-  Chassis --> Right["roue"]
+  Chassis --> Left["roue_2 (gauche)"]
+  Chassis --> Right["roue (droite)"]
 ```
 
+## Géométrie configurée
 
-## Géométrie réellement configurée
-
-| Paramètre | Xacro/simulation | Constantes du hardware réel |
+| Paramètre | Valeur | Fichiers (à garder identiques) |
 |---|---|---|
-| Rayon roue | 0,05 m | 0,04931 m |
-| Distance entre roues | 0,40005 m | 0,334 m |
-| Largeur du corps | 0,465 m | À mesurer |
-| Longueur du corps | 0,634175 m | À mesurer |
-| `base_link` au-dessus du sol | 0,237564 m | Repris du même modèle |
+| Rayon de roue | 0,04931 m | `robot.urdf.xacro`, `minos_hardware/config/constants.py` |
+| Entraxe | 0,334 m | Mêmes fichiers |
+| Rapport de réduction | 6 | `constants.py` |
+| Paires de pôles moteur | 14 | `constants.py` |
+| Empreinte Nav2 | 0,6 × 0,4 m + marges | `nav2_params.yaml` (`robot_footprint`) |
 
-Ces valeurs ne sont pas identiques. Elles peuvent représenter une calibration volontaire ou une divergence : ne pas les harmoniser aveuglément. Mesurer l’entraxe effectif, le diamètre chargé et le déplacement pour un tour de roue. Les empreintes Nav2 ont aussi deux tailles différentes : [Navigation](Navigation).
-
-## Conversion des vitesses et intégration
-
-Sur le robot réel, après correction du signe et du facteur de transmission du retour PLC :
+## Odométrie des roues (réel)
 
 $$
 \omega_{roue}=\frac{ERPM}{14\times6}\frac{2\pi}{60},\quad
-v_{roue}=r\omega_{roue}
+v_{roue}=r\,\omega_{roue},\quad
+v=\frac{v_D+v_G}{2},\quad \dot\psi=\frac{v_D-v_G}{L}
 $$
 
-$$
-v=\frac{v_D+v_G}{2},\qquad \dot\psi=\frac{v_D-v_G}{L}
-$$
+`motor_to_odom` intègre la pose à 100 Hz et publie `/odom` (`odom → base_footprint` dans l’en-tête) et `/joint_states` (`roue_2_joint` gauche, `roue_1_joint` droite). Si un retour moteur manque depuis plus de 0,2 s, la vitesse est considérée nulle.
 
-`motor_to_odom` intègre d’abord le yaw, puis x et y avec ce yaw, à un timer de 100 Hz. Il publie `/odom` et `/joint_states`, joints gauche `roue_2_joint`, droit `roue_1_joint`. La pose initiale est zéro au démarrage du nœud. Le contrôle de fraîcheur des retours est présent comme fonction mais son utilisation est commentée : une ancienne vitesse peut donc continuer à être intégrée.
+## Ce que fusionne l’EKF
 
-## Ce que fusionne l’EKF actuel
+Ordre des vecteurs : `x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az`.
 
-Le vecteur de sélection suit l’ordre : `x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az`.
-
-| Entrée | Composantes activées |
+| Entrée | Composantes utilisées |
 |---|---|
-| `odom0=/odom` | vx, vy |
-| `odom1=/icp_odom` | vx, vy, vyaw |
-| `imu0=/imu/data` | yaw, vyaw, ax, ay |
+| `odom0 = /odom` | vx, vy |
+| `imu0 = /imu/data` | yaw, vyaw |
+| `odom1 = /icp_odom` | vx, vy, vyaw — **aucun producteur** (odométrie ICP retirée, voir [État du code](Etat-du-code)) |
 
-Le filtre est en 2D, à 30 Hz, `world_frame=odom`, `base_link_frame=base_footprint`. Il publie les accélérations filtrées. Les covariances des roues sont des valeurs codées, décrites comme provisoires dans le source; les covariances IMU ont maintenant une diagonale à 0,1 et des termes hors diagonale nuls.
+Filtre 2D à 30 Hz, `world_frame=odom`, `base_link_frame=base_footprint`, accélérations publiées. Covariances : `/odom` (vx 0,02², vy 0,01², vyaw 10) et IMU (0,1 sur la diagonale).
 
-## Vérifier et interpréter
+## Vérifier
 
 ```bash
 ros2 run tf2_tools view_frames
 ros2 run tf2_ros tf2_echo map odom
 ros2 run tf2_ros tf2_echo odom base_footprint
-ros2 run tf2_ros tf2_echo base_footprint lidar_link
-ros2 param get /ekf_filter_node use_sim_time
 ros2 topic echo /odometry/filtered --once
 ```
 
-Sans SLAM, l’absence de `map → odom` est normale. Si le robot tourne réellement mais que la carte semble tourner avec lui, vérifier d’abord le yaw de `/odom`, puis celui de l’IMU, l’EKF et les extrinsèques du LiDAR. Une compensation de position avec un TF statique arbitraire masque le problème au lieu de corriger l’estimation.
+Sans RTAB-Map, l’absence de `map → odom` est normale. Si la carte tourne avec le robot, vérifier dans l’ordre : signes des roues, yaw de `/odom`, yaw de l’IMU (montée à l’envers, `roll: 3.14159`), puis la pose du lidar.
 
-Sources : `src/minos_localization/config/ekf.yaml`, `src/minos_hardware/minos_hardware/motor_to_odom.py`, Xacro et `sensors_sim.yaml`. [Paramètres officiels robot_localization](Sources-officielles).
-
-## Nouvelle odométrie ICP
-
-L’ICP est inclus dans le launch RTAB actif des deux bringups. Il publie `/icp_odom` avec le frame d’en-tête `icp_odom`, `publish_tf=false` et `guess_frame_id=odom`. L’EKF fusionne seulement ses vitesses; sa pose n’est pas ajoutée directement au graphe TF.
-
-Le TF EKF sert de prédiction à l’alignement ICP. RTAB-Map lit ensuite l’odométrie filtrée. `rtabmap=false` coupe cet ICP inclus, sans supprimer le nœud EKF. L’absence d’un TF `icp_odom → base_footprint` est cohérente avec cette configuration. [Détails](Camera-et-ICP).
+Sources : `minos_localization/config/ekf.yaml`, `minos_hardware/motor_to_odom.py`, `minos_description/config/sensors_pose.yaml`.

@@ -4,67 +4,50 @@
 
 [Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-## LiDAR
+Chaque capteur peut être désactivé dans le bringup réel (`lidar:=false`, `camera:=false`, `imu:=false`) pour le tester seul.
 
-Le robot réel lance `sllidar_a2m12_launch.py` : série `/dev/ttyUSB0`, 256000 bauds, frame `lidar_link`, compensation angulaire activée, inversion désactivée. Il publie `/scan`. Les services `start_motor` et `stop_motor` sont des `std_srvs/srv/Empty` permettant de contrôler le moteur du lidar.
+## Lidar RPLIDAR A2M12
+
+Le bringup lance `sllidar_a2m12_launch.py` : `/dev/ttyUSB0`, 256000 bauds, frame `lidar_link`, compensation angulaire. Publie `/scan`. (`scan_mode` est déclaré mais pas transmis au nœud.) Services `/start_motor` et `/stop_motor` (`std_srvs/srv/Empty`).
 
 ```bash
-ros2 launch sllidar_ros2 sllidar_a2m12_launch.py \
-  serial_port:=/dev/ttyUSB0 serial_baudrate:=256000 frame_id:=lidar_link
+ros2 launch sllidar_ros2 sllidar_a2m12_launch.py serial_port:=/dev/ttyUSB0
 ```
 
-Ce lancement autonome est une alternative pour le diagnostic : désactiver `lidar` dans le bringup s’il tourne déjà, afin de ne pas ouvrir deux fois le port. `scan_mode` est déclaré dans ce launch mais n’est pas transmis dans son dictionnaire `parameters`; le passer en CLI ne suffit pas à garantir son effet.
+Simulation : lidar GPU 10 Hz, 360 points, portée 0,12 à 3,5 m, bruit 0,01 m.
 
-Dans Gazebo : LiDAR GPU à 10 Hz, 360 échantillons sur 0 à 2π, portée 0,12 à 3,5 m et bruit de distance gaussien d’écart type 0,01 m. Les points `/scan/points` peuvent être pontés, mais Nav2 consomme ici le LaserScan `/scan`.
+## Caméra RealSense D415
 
-## RealSense
-
-Le package local s’appelle `realsense_d415` et lance le pilote `realsense2_camera`. Il ne contient pas le SDK RealSense. Son nom n’impose pas le modèle connecté : le Xacro représente une D455, tandis que le bringup commente une D415. Confirmer la caméra physique et sa calibration.
-
-Configuration locale par défaut : couleur et profondeur 640×480 à 15 Hz. Le bringup réel demande en plus `enable_sync=true`, `align_depth.enable=true` et `publish_tf=true`. Les topics attendus sont sous `/camera/camera` car le namespace et le nom de caméra valent tous deux `camera`.
+Le package `realsense_d415` lance le pilote `realsense2_camera` (namespace et nom `camera`, d’où `/camera/camera/...`). Défauts : couleur et profondeur 640×480 à 30 Hz. Le bringup ajoute `enable_sync`, `align_depth.enable` et `publish_tf`.
 
 ```bash
-ros2 launch realsense_d415 rs_launch.py \
-  enable_color:=true enable_depth:=true enable_sync:=true \
-  align_depth.enable:=true \
-  rgb_camera.color_profile:=640,480,15 \
-  depth_module.depth_profile:=640,480,15
-```
-
-Pour tester ce pilote séparément, lancer le bringup avec `camera:=false`. Vérifier :
-
-```bash
-lsusb -t
+ros2 launch realsense_d415 rs_launch.py align_depth.enable:=true enable_sync:=true
 ros2 topic hz /camera/camera/color/image_raw
 ros2 topic hz /camera/camera/aligned_depth_to_color/image_raw
-ros2 topic echo /camera/camera/color/camera_info --once
 ```
 
-Un câble ou hub USB limité peut provoquer des frames timeout; comparer le bus détecté, le débit demandé et les logs du pilote. Ne pas changer en même temps résolution, fréquence, alimentation, TF et paramètres de SLAM : isoler le pilote d’abord.
+Un câble ou port USB 2 peut causer des « frames timeout » : utiliser un port USB 3.
 
-`global_settings.yaml` contient seulement `use_lifecycle_node: false`. Le launch l’ouvre via un chemin relatif à `__file__`. Avec des launchs installés en symlink, ce chemin peut pointer vers un répertoire ne contenant pas ce YAML. Le fichier installé dans le share existe, mais cette résolution reste fragile; utiliser `get_package_share_directory('realsense_d415')` pour le chemin en cas d’erreur.
+Simulation : caméra RGB-D 640×480 à 5 Hz, champ de vision 60°, portée 0,05 à 3,0 m.
 
-## IMU TransducerM / TM151
+## IMU TransducerM TM151
 
-Le dossier `imu` installe le package **`tm_imu`** et l’exécutable `transducer_m_imu`. Configuration du launch : `/dev/ttyACM0`, 115200 bauds, frame `imu_link`, lecture toutes les 5 ms. Le timer de lecture n’est pas une garantie de 200 nouveaux échantillons par seconde : cela dépend du capteur et du protocole série.
+Le dossier `imu` installe le package **`tm_imu`** (exécutable `transducer_m_imu`) : `/dev/ttyACM0`, 115200 bauds, frame `imu_link`, lecture toutes les 5 ms. Publie `/imu/data` (remappé), `/imu_data_mag` et `/imu_data_rpy`. Sa TF est désactivée : la pose vient du modèle (`roll: 3.14159`, IMU montée à l’envers). Configuration du capteur : [Configuration de l'IMU](Configuration-IMU).
 
 ```bash
 ros2 launch tm_imu imu.launch.py
-ros2 topic hz /imu/data
-ros2 run test_script quaternion_2_eueler
+ros2 topic echo /imu/data --once
 ```
 
-Le pilote publie aussi `/imu_data_mag` et `/imu_data_rpy`. La publication TF est désactivée pour laisser le modèle définir la pose du capteur. Dans `sensors_sim.yaml`, l’IMU est retournée de π autour de x.
+Simulation : IMU 100 Hz sur le topic Gazebo `/demo/imu`, ponté vers `/imu/data`.
 
-## Carte de correspondance
+## Correspondance réel / simulation
 
 | Donnée | Réel | Simulation |
 |---|---|---|
-| Scan | `/scan`, frame `lidar_link` | `/scan`, frame `lidar_link` |
-| IMU | `/imu/data`, frame `imu_link` | Idem, depuis `/demo/imu` GZ |
+| Scan | `/scan`, `lidar_link` | `/scan`, `lidar_link` |
+| IMU | `/imu/data`, `imu_link` | `/imu/data`, `imu_link` |
 | RGB | `/camera/camera/color/image_raw` | `/depth_camera/image_raw` |
-| Profondeur alignée | `/camera/camera/aligned_depth_to_color/image_raw` | `/depth_camera/depth_image` |
+| Profondeur | `/camera/camera/aligned_depth_to_color/image_raw` | `/depth_camera/depth_image` |
 | CameraInfo | `/camera/camera/color/camera_info` | `/depth_camera/camera_info` |
-| Nuage de visualisation | `/voxel_cloud` si launch RViz | `/voxel_cloud` si launch RViz |
-
-Les noms de frames internes RealSense peuvent dépendre de la version du pilote. Inspecter le `header.frame_id` des images et l’arbre TF; ne pas déduire qu’un frame générique `camera_optical_frame` équivaut à tous les frames optiques du pilote.
+| Nuage RViz | `/voxel_cloud` | `/voxel_cloud` |

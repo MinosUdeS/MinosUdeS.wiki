@@ -6,25 +6,27 @@
 
 ## Plateforme visée
 
-Le projet est basé sur **ROS 2 Jazzy** sur **Ubuntu 24.04 Noble**. L'installation de ROS peut se faire en suivant [les instructions officielles](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html).
+Le projet est basé sur **ROS 2 Jazzy** sur **Ubuntu 24.04 Noble**, avec **Gazebo Harmonic** pour la simulation. L'installation de ROS peut se faire avec [Installer ROS 2](Installation-ROS2) ou les [instructions officielles](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html).
 
-Pour la simulation, prévoir un environnement graphique fonctionnel et une accélération 3D. Le rendu du LiDAR GPU et de la caméra dépend de Gazebo; la physique seule ne garantit pas la présence des images. Sur l’IPC réel, la GUI peut tourner sur un autre ordinateur : [Réseau](Reseau-et-materiel).
+La simulation demande un environnement graphique avec accélération 3D (lidar GPU et caméra rendus par Gazebo). Sur le robot réel, RViz peut tourner sur un autre ordinateur : [Réseau](Reseau-et-materiel).
 
+Le workspace doit être cloné dans **`~/Minos`** : les launchs enregistrent les cartes dans `~/Minos/src/minos_navigation/maps` (chemin codé en dur).
 
-[Références officielles](Sources-officielles) contient les informations utiles en lien avec les différents packages externes utilisés dans le projet.
 ## Dépendances
 
-Le projet est basé sur ROS2. Il est fortement recommendé d'avoir une bonne connaissance des bases de ROS2 avant de travailler sur ce projet. Les principes de bases ne sont pas expliqués dans cette documentation. Il en va de même pour les packages ROS externes utilisés dans ce projet.
+Une bonne connaissance des bases de ROS 2 est fortement recommandée : les principes de base et les packages externes ne sont pas expliqués ici. [Sources officielles](Sources-officielles).
 
 | Nom | Description |
 |---|---|
-|[ROS 2 Jazzy](https://docs.ros.org/en/jazzy/index.html) | Intergiciel critique au fonctionnement de la partie logicielle |
-|[Nav2](https://docs.nav2.org/jazzy/) | Gère la navigation autonome |
-|[RTAB-Map](https://introlab.github.io/rtabmap/)| Gère la cartographie et la localisation (SLAM) |
-|[Robot localization](https://docs.ros.org/en/noetic/api/robot_localization/html/index.html) | EKF qui filtre l'odométrie |
-|[Joy](https://index.ros.org/p/joy/) |Permet de lire les entrées d'une manette de jeu |
-|[twist_mux](https://wiki.ros.org/twist_mux) | Permet de gérer plusieurs sources de commandes moteur |
-|[Gazebo](https://gazebosim.org/docs/harmonic/getstarted/) | Simulation du robot |
+| [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/index.html) | Intergiciel de toute la partie logicielle |
+| [Nav2](https://docs.nav2.org/) | Navigation autonome |
+| [RTAB-Map](https://introlab.github.io/rtabmap/) | Cartographie et localisation (SLAM) |
+| [robot_localization](https://docs.ros.org/en/jazzy/p/robot_localization/) | EKF qui filtre l'odométrie |
+| [joy](https://index.ros.org/p/joy/) / [teleop_twist_joy](https://index.ros.org/p/teleop_twist_joy/) | Lecture de la manette |
+| [twist_mux](https://index.ros.org/p/twist_mux/) | Sélection entre plusieurs sources de commandes de vitesse |
+| [realsense2_camera](https://github.com/realsenseai/realsense-ros) | Pilote de la caméra RealSense D415 |
+| [Gazebo Harmonic](https://gazebosim.org/docs/harmonic/getstarted/) | Simulation du robot |
+| [ur_robot_driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver) | Bras UR, seulement pour la [démo](Exploration-et-demo) |
 
 ## Vérifier la machine
 
@@ -32,7 +34,7 @@ Le projet est basé sur ROS2. Il est fortement recommendé d'avoir une bonne con
 lsb_release -a
 uname -m
 locale
-echo "$SHELL"
+echo "$ROS_DISTRO"
 ```
 
-Attendu : Ubuntu 24.04, architecture disposant des binaires Jazzy et locale UTF-8. La présence d’un autre ROS dans `.bashrc` peut expliquer qu’un terminal charge des packages incompatibles. Vérifier `echo "$ROS_DISTRO"` après sourcing.
+Attendu : Ubuntu 24.04, locale UTF-8 et `jazzy` après sourcing. Ne pas sourcer une autre distribution ROS dans le même terminal.

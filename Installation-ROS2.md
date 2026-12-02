@@ -17,7 +17,7 @@ export LANG=en_US.UTF-8
 sudo add-apt-repository universe
 ```
 
-Une locale française ou canadienne déjà en UTF-8 convient aussi; le choix anglais ci-dessus facilite la comparaison des messages de diagnostic.
+Une locale française déjà en UTF-8 convient aussi.
 
 ## 2. Ajouter les dépôts ROS
 
@@ -84,12 +84,8 @@ if [ -f "$HOME/Minos/install/setup.bash" ]; then
 fi
 ```
 
-Pour compiler depuis un environnement propre, ouvrir un terminal qui ne charge que `/opt/ros/jazzy` : [Compilation](Installation-Minos). Ne pas sourcer plusieurs distributions ROS dans un même shell.
+Ne pas sourcer plusieurs distributions ROS dans un même shell.
 
-Source : [installation Ubuntu par le projet ROS](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html). La sélection des dépendances spécifiques à Minos est expliquée à la page suivante.
+Les dépendances propres à Minos sont à la page suivante : [Installer Minos](Installation-Minos).
 
-## Version de cette procédure
-
-Procédure revue pour cette édition du 5 novembre 2026. La cible du projet reste Ubuntu 24.04/Jazzy; ne pas remplacer la distribution par la plus récente sans adapter les dépendances. En cas de conflit de dépendances de `ros-dev-tools`, vérifier les suites Ubuntu activées (`noble`, `noble-updates`, `noble-backports`) selon la documentation ROS avant de modifier les sources apt.
-
-Le texte source officiel peut être consulté dans [le dépôt de documentation ROS, branche Jazzy](https://github.com/ros2/ros2_documentation/blob/jazzy/source/Installation/Ubuntu-Install-Debs.rst), notamment si le site HTML applique une protection d’accès.
+Source : [installation Ubuntu officielle](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html).

@@ -6,68 +6,65 @@
 
 ## Rôle et points d’entrée
 
-Le package `minos_bringup` contient les launch files haut niveau du projet. Ne contient pas la totalité des launch files du projet, certain des autres launch files sont contenu dans les autres packages du projet. 
+Launchs de haut niveau qui assemblent tous les autres packages.
 
-| Launch | Fonction |
+| Launch | Usage |
 |---|---|
-| `robot.launch.py` | Lance les nœuds nécessaires au fonctionnement du vrai robot |
-| `sim.launch.py` | Lance les nœuds nécessaires pour faire fonctionner le pipeline en simulation Gazebo |
-| `twist_mux.launch.py` | Lance `twist_mux` avec le fichier de configuration YAML (`src/Minos_bringup/config/twist_mux.yaml`)|
-| `rviz.launch.py` | RViz et reconstruction RGB-D `/voxel_cloud` |
-| `tf_tree.launch.py` | Inspection du modèle/TF, articulation de démonstration optionnelle |
+| `robot.launch.py` | Robot réel |
+| `sim.launch.py` | Simulation Gazebo |
+| `rviz.launch.py` | RViz + nuage `/voxel_cloud` (inclus par les deux bringups) |
+| `twist_mux.launch.py` | twist_mux (`config/twist_mux.yaml`, sortie `/cmd_vel`) |
 
-## Options de lancement
-Les fichiers `robot.launch.py` et `sim.launch.py` peuvent être lancés avec des paramètres différents. Les paramètres sont les suivant :
-| Argument | Description | Valeur défaut - réel | Valeur défaut simulation |
-|---|---|---|---|
-| `navigation` | Lance le module de navigation autonome Nav2 | false | true |
-| `rtabmap` | Lance le module de SLAM RTAB-Map | true | true |
-| `teleop` | Lance le noeud de contrôle par manette de jeu | false | false |
-| `twist_mux` | Lance le multiplexeur pour la sélection de la source de commande de vitesse | true | true |
-| `rviz \| main_rviz`| Lance l'interface rviz avec la configuration du projet | false | true |
-| `localization` | Utilise la carte préenregistrer pour se localiser | false | false |
-| `database_path` | Chemin du fichier vers la base de données | `minos_real.db` | `minos_sim_<world>.db` |
-| `lidar` | Condition de lancement pour le package du lidar | true | s/o |
-| `camera` | Condition de lancement pour le package de la caméra | true | s/o |
-| `imu` | Condition de lancement pour le package de l'imu | true | s/o |
-| `hardware` | Condition de lancement pour le package de la machine à état et l'odométrie des encodeurs | true | s/o | 
-| `initial_pose` | Indique la pose initiale dans le repère monde pour RTAB-Map en mode localisation | '' | '' | 
-| `world` | Indique la carte à utiliser pour la simulation gazebo | s/o | 'office' |
+Fichiers : `config/twist_mux.yaml` ([priorités et verrous](Commande-et-etats)), `rviz/minos.rviz`, `launch_robot_nav.sh` (bringup en localisation AprilTags + Nav2 dans deux terminaux), `ROBOT_LAUNCH_FLAGS.md` (résumé des options en anglais).
 
-Une liste complète de tous les launch files et options de lancement sont recensés dans [Référence des launchs](Reference-launchs).
+## Options de `robot.launch.py`
 
-## Caméra et odométrie
+| Argument | Défaut | Effet |
+|---|---|---|
+| `lidar` | `true` | Lidar RPLIDAR A2M12 → `/scan` |
+| `camera` | `true` | RealSense D415 (couleur + profondeur alignée) |
+| `imu` | `true` | IMU TM151 → `/imu/data` |
+| `hardware` | `true` | `plc_com`, `state_machine`, `motor_to_odom` |
+| `twist_mux` | `true` | Multiplexeur des commandes → `/cmd_vel` |
+| `teleop` | `false` | Manette (`minos_teleop/teleop.launch.py`) |
+| `navigation` | `false` | Nav2, après validation des capteurs et TF |
+| `rtabmap` | `true` | RTAB-Map (`/map`, TF `map → odom`) |
+| `localization` | `false` | `true` = charger la carte sans la modifier |
+| `localization_tags_only` | `false` | Avec `localization:=true` : relocalisation par AprilTags seulement |
+| `grid_from_depth` | `false` | Carte 2D lidar + profondeur caméra |
+| `database_path` | `~/Minos/src/minos_navigation/maps/minos_real.db` | Base RTAB-Map |
+| `initial_pose` | `''` | `"x y z roll pitch yaw"` dans `map` (localisation) |
+| `rtabmap_viz` | `false` | Interface RTAB-Map |
+| `rtabmap_log_level` | `warn` | `info` = statistiques à chaque mise à jour |
+| `rviz` | `false` | RViz + `/voxel_cloud` |
 
-Les deux parents incluent `rtabmap_cam.launch.py` avec `visual_odometry=false`, `icp_odometry=true` et `odom_topic=/odometry/filtered`. Le nœud ICP publie `/icp_odom` pour l’EKF. Le réel transmet les topics RealSense; la simulation ceux du bridge.
+Toujours lancés : modèle et TF fixes (`minos_description/description.launch.py`) et EKF (`minos_localization`).
 
-`camera=false` désactive le pilote réel, mais ne sélectionne pas `rtabmap.launch.py`. `lidar=false` ne modifie pas non plus `subscribe_scan=true` transmis au SLAM. Pour un profil sans caméra, utiliser [les lancements séparés documentés](Camera-et-ICP) ou adapter explicitement le parent.
+## Options de `sim.launch.py`
 
-## Cartes et interfaces de launch
+| Argument | Défaut | Effet |
+|---|---|---|
+| `world` | `office` | Monde de `minos_description/world/` (sans `.sdf`) |
+| `twist_mux` | `true` | Multiplexeur → `/cmd_vel` (Gazebo) |
+| `state_machine` | `true` | `sim_state_machine` (modes depuis le panneau RViz) |
+| `teleop` | `false` | Manette |
+| `navigation` | `true` | Nav2 (avec les topics caméra simulée) |
+| `rtabmap` | `true` | RTAB-Map |
+| `main_rviz` | `true` | RViz |
+| `rtabmap_viz` | `false` | Interface RTAB-Map |
+| `localization`, `localization_tags_only`, `grid_from_depth`, `initial_pose` | comme le réel | |
+| `database_path` | `~/Minos/src/minos_navigation/maps/minos_sim_<world>.db` | Une base par monde |
 
-Les deux parents créent `~/Minos/src/minos_navigation/maps` au chargement. Aucune `.db` n’est livrée. Le dossier d’une base personnalisée doit exister et une localisation nécessite un fichier cartographié non vide.
+Toujours lancés : Gazebo + modèle + pont (`minos_description/display.launch.py`) et EKF.
+
+## Exemples
 
 ```bash
-ros2 launch minos_bringup robot.launch.py --show-args
-ros2 launch minos_bringup sim.launch.py --show-args
+ros2 launch minos_bringup robot.launch.py rtabmap_viz:=true                       # cartographier
+ros2 launch minos_bringup robot.launch.py localization:=true navigation:=true      # naviguer
+ros2 launch minos_bringup sim.launch.py world:=box_large                           # simulation
 ```
 
-Les paramètres optionnels des enfants ne sont pas tous transmis par le parent. Par exemple `icp_odometry=true` est explicitement imposé; un argument ajouté à la CLI du parent ne constitue pas un remplacement documenté de cette valeur.
+## Dépendances
 
-## Dépendances déclarées dans le manifeste
-
-Cette liste reflète le nouveau `package.xml`; elle peut rester incomplète pour le runtime. [Installation et compléments](Installation-Minos).
-
-| Catégorie | Dépendance |
-|---|---|
-| `buildtool_depend` | `ament_python` |
-| `exec_depend` | [minos_description](Package-minos_description) |
-| `exec_depend` | [minos_localization](Package-minos_localization) |
-| `exec_depend` | [minos_navigation](Package-minos_navigation) |
-| `exec_depend` | [minos_teleop](Package-minos_teleop) |
-| `exec_depend` | [minos_rtabmap](Package-minos_rtabmap) |
-| `exec_depend` | `slam_toolbox` |
-| `exec_depend` | `rviz2` |
-| `exec_depend` | `launch` |
-| `exec_depend` | `launch_ros` |
-
-
+`minos_description`, `minos_localization`, `minos_navigation`, `minos_teleop`, `minos_rtabmap`, `minos_hardware`, `rviz2`, `twist_mux`, `rtabmap_util`.
