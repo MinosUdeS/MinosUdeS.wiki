@@ -29,6 +29,7 @@
    - **Premier démarrage**
         - [Préparer le réseau et le matériel réel](Reseau-et-materiel)
         - [Connexion au PLC](Connection-PLC)
+        - [Configuration de l'IMU](Configuration-IMU)
         - [Robot réel — démarrage et validation](Robot-reel)
         - [Simulation Gazebo — procédure pas à pas](Simulation)
     - **Architecture**
