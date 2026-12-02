@@ -17,5 +17,5 @@ La vérification se fait selon les étapes suivantes. La vérification a été f
 5. Enregister la configuration dans le logiciel.
 6. S'assurer que l'IMU publie les bonnes informations dans son topic dans ROS.
 <br>
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/7fd4230f-1afb-463a-81fb-8531dee243ac" />
+<img width="1446" height="497" alt="image" src="https://github.com/user-attachments/assets/bb9d9723-908e-44da-b39f-b0fc35fd75b9" />
 
