@@ -8,16 +8,6 @@ La solution retenue consiste à utiliser **deux batteries Greenworks raccordées
 
 La batterie présentée à la Figure 1 a été retenue puisqu'elle répond aux besoins énergétiques du prototype tout en respectant les contraintes d'encombrement et de poids établies dans le cahier des charges. Les calculs préliminaires démontrent que cette solution permet d'atteindre l'objectif d'une autonomie d'au moins 3 heures dans les conditions d'utilisation prévues.
 
-
-<div align="center">
-
-<img width="1046" height="677" alt="image" src="https://github.com/user-attachments/assets/ad050673-ff83-4a15-b5df-a5055d3ee05a" />
-
-
-**Figure 1.** Batterie retenue par l'équipe pour le prototype selon les spécifications établies.
-
-</div>
-
 ## Sélection de la batterie
 
 ### Comparaison des solutions
