@@ -19,5 +19,4 @@ La batterie présentée à la Figure 1 a été retenue puisqu'elle répond aux b
 | Flex 24 V / 6 Ah | 259,2 Wh | 499,98 $ | Option axée sur la fiabilité; capacité inférieure à la cible préliminaire |
 | Flex 24 V / 8 Ah | 345,6 Wh | 539,98 $ | Option axée sur la fiabilité et offrant une capacité supérieure |
 
-<h3 align="center">Solution retenue : 2 Greenworks 24 V / 8 Ah en série</h3>
-
+### Solution retenue : 2 Greenworks 24 V / 8 Ah en série
