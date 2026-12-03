@@ -4,8 +4,6 @@
 
 [Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-> L’odométrie ICP (`icp_odometry`, `/icp_odom`) et la variante `rtabmap_cam.launch.py` ont été retirées du code. RTAB-Map utilise maintenant l’odométrie de l’EKF (roues + IMU) et un seul launch, `minos_rtabmap/rtabmap.launch.py`.
-
 ## Rôle de chaque capteur
 
 | Fonction | Données | Où |
