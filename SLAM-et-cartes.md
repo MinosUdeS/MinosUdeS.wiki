@@ -29,8 +29,14 @@ Le dossier est créé au lancement. `localization:=false` (défaut) **ajoute** �
 ros2 launch minos_bringup sim.launch.py world:=office navigation:=false
 
 # Robot réel
-ros2 launch minos_bringup robot.launch.py rviz:=true \
-  database_path:="$HOME/Minos/src/minos_navigation/maps/labo_01.db"
+ros2 launch minos_bringup robot.launch.py rtabmap_viz:=true \
+  database_path:="$HOME/MINOS_REPO/MinosUdeS/src/minos_navigation/maps/labo_01.db"
+
+Le folder de base où sont enregistré les cartes est `"$HOME/MINOS_REPO/MinosUdeS/src/minos_navigation/maps/"`. 
+
+Pour éffacer une ancienne carte:
+ros2 launch minos_bringup robot.launch.py rtabmap_viz:=true rtabmap_args:=--delete_db_on_start
+
 ```
 
 Déplacer le robot lentement ([Téléopération](Teleoperation)) et repasser dans des zones déjà vues pour obtenir des fermetures de boucle. Options utiles :
