@@ -67,7 +67,11 @@ Un verrou actif (`true`) bloque toutes les sources de priorité inférieure à l
 | `Stop` | Moteurs bloqués, suit le Stop du PLC |
 | `Arret_Urgence` | Tout est bloqué; sortie seulement par Fin d’urgence |
 
-| Demande | Origine autorisée | Destination |
+Une fois le robot en arrêt d'urgence on doit le repasser en `start` avant de repartir le robot.
+
+Le tableau suivant résume les transitions attendue de la machine a état. Tout autre combinaison de transition ne se retouvant pas dans se tableau seront ignorées par le noeud de machine à état. 
+
+| Demande | État d'origine autorisée | État de destination |
 |---|---|---|
 | Autonome / Manuel | Start, Manuel, Autonome | Autonome / Manuel (voir condition PLC ci-dessous) |
 | Start (Fin) | Autonome, Manuel, Stop | Start |
@@ -99,7 +103,7 @@ Le clavier (+/−) et le panneau RViz demandent une limite sur `/minos/linear_sp
 
 ## Simulation
 
-`sim_state_machine` (lancée par `sim.launch.py`) applique les mêmes états, sans PLC, sans manette/clavier et sans surveillance des capteurs. Elle ne lit que `/minos/state_request` et impose l’état par les verrous `/block_stop` et `/block_autonome`.
+`sim_state_machine` (lancée par `sim.launch.py`) applique les mêmes états, sans PLC, sans manette/clavier et sans surveillance des capteurs. Elle ne lit que `/minos/state_request` et impose l’état par les verrous `/block_stop` et `/block_autonome`. C'est une simulation de la machine a état de base afin que l'interface rviz reste fonctionnel en simulation.
 
 ## Vérifier le circuit
 
