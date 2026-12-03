@@ -72,7 +72,7 @@ Voici les vérifications à faire suite à la mise sous tension de la plateforme
     - **Correct :** Prochaine étape.
     - **Pas correct :** Changer la fusible.
 
-5. Vérifier le câblage entre l'équipement et la fusible.
+5. Vérifier le câblage entre l'équipement et la fusible et vérifier le jumper des fusibles.
     - **Correct :** Prochaine étape.
     - **Pas correct :** Refaire les branchements.
 
