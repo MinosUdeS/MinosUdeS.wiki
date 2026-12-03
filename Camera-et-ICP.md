@@ -6,6 +6,10 @@
 
 ## Rôle de chaque capteur
 
+Le lidar publie sur le topic /scan et est utilisé pour la détection d'obstacle, loop closure et la génération de `l'occupency grid`.
+La caméra est surtout utilisée pour la localisation et le procéssus de loop closure. Les données de la caméra peuvent être ajouté à `l'occupency grid` de rtabmap et la map global avec l'argument grid_from_depth du launch file minos_bringup `robot.launch.py` (voir la section Package minos_bringup de ce wiki). 
+L'odométry utilisé par tout les processus provient du EKF sur le topic `/odometry/filtered`. Il est aussi possible d'ajouter l'odométrie lidar au EKF.
+
 | Fonction | Données | Où |
 |---|---|---|
 | Odométrie locale | `/odom` (roues) + `/imu/data` | EKF → `/odometry/filtered` |
@@ -28,6 +32,7 @@ flowchart TD
 ```
 
 ## AprilTags
+Il est possible d'utiliser le robot minos sans AprilTags, dans des environement stable, rtabmap arrive à se localiser avec des aspects visuels seulement.
 
 RTAB-Map détecte lui-même les AprilTags (OpenCV, sans nœud supplémentaire) et les ajoute au graphe comme repères. Réglages dans `minos_rtabmap/config/rtabmap.yaml` :
 
