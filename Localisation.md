@@ -17,14 +17,14 @@ L’EKF (`minos_localization`) estime le mouvement dans `odom`, en cartographie 
 ros2 launch minos_bringup sim.launch.py localization:=true
 
 # Robot réel (base minos_real.db)
-ros2 launch minos_bringup robot.launch.py localization:=true rviz:=true
+ros2 launch minos_bringup robot.launch.py localization:=true
 
 # Autre base
 ros2 launch minos_bringup robot.launch.py localization:=true \
   database_path:="$HOME/Minos/src/minos_navigation/maps/labo_01.db"
 ```
 
-Attendre que le robot soit localisé (scan superposé aux murs) avant d’activer la navigation.
+Attendre que le robot soit localisé (scan superposé aux murs) avant d’activer la navigation. Démarrer le robot devant une caractéristique unique de la map afin que le robot se localise automatiquement.
 
 ## Localisation par AprilTags seulement
 
