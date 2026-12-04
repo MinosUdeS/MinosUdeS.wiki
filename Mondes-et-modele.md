@@ -6,7 +6,7 @@
 
 ## Le modèle
 
-Fichier unique : `src/minos_description/minos_description/description/minos_urdf/robot.urdf.xacro` (généré avec onshape-to-robot puis adapté aux repères ROS). Il sert à la simulation (`display.launch.py`) et au robot réel (`description.launch.py`).
+Fichier unique : `src/minos_description/minos_description/description/minos_urdf/robot.urdf.xacro` (généré à partir de onshape puis adapté aux repères ROS). Il sert à la simulation (`display.launch.py`) et au robot réel (`description.launch.py`).
 
 - `base_footprint` au sol, `base_link` à 0,236874 m (X avant, Y gauche, Z haut).
 - `chassis_link` garde le repère Onshape (avant = Y) : il ne contient que la CAO et peut être régénéré sans conversion.
