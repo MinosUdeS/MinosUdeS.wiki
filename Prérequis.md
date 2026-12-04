@@ -10,7 +10,7 @@ Le projet est basé sur **ROS 2 Jazzy** sur **Ubuntu 24.04 Noble**, avec **Gazeb
 
 La simulation demande un environnement graphique avec accélération 3D (lidar GPU et caméra rendus par Gazebo). Sur le robot réel, RViz peut tourner sur un autre ordinateur : [Réseau](Reseau-et-materiel).
 
-Le workspace doit être cloné dans **`~/MinosUdeS`** : les launchs enregistrent les cartes dans `~/MinosUdeS/src/minos_navigation/maps` (chemin codé en dur).
+Le workspace doit être cloné dans **`~/MinosUdeS`** : les launchs enregistrent les cartes dans `~/MinosUdeS/src/minos_navigation/maps`.
 
 ## Dépendances
 
