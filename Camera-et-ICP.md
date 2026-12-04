@@ -8,7 +8,7 @@
 
 Le lidar publie sur le topic /scan et est utilisé pour la détection d'obstacle, loop closure et la génération de `l'occupency grid`.
 La caméra est surtout utilisée pour la localisation et le procéssus de loop closure. Les données de la caméra peuvent être ajouté à `l'occupency grid` de rtabmap et la map global avec l'argument grid_from_depth du launch file minos_bringup `robot.launch.py` (voir la section Package minos_bringup de ce wiki). 
-L'odométry utilisé par tout les processus provient du EKF sur le topic `/odometry/filtered`. Il est aussi possible d'ajouter l'odométrie lidar au EKF.
+L'odométry utilisé par tout les processus provient du EKF sur le topic `/odometry/filtered`. Il est aussi possible d'ajouter l'odométrie lidar au EKF. Actuellement le IMU est utiliser pour la direction et la variation de la direction alors que l'odométrie des roues sert seulement à l'estimation de la vitesse linéaire.
 
 | Fonction | Données | Où |
 |---|---|---|
