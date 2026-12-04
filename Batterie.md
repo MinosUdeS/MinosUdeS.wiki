@@ -1,4 +1,4 @@
-## Sélection de la batterie
+# Sélection de la batterie
 
 Afin de respecter les exigences du projet, l'équipe devait sélectionner une solution d'alimentation fournissant une tension nominale de **48 VDC** tout en permettant au robot mobile autonome d'atteindre une **autonomie minimale de 3 heures** lors de son utilisation normale.
 
@@ -8,9 +8,7 @@ La solution retenue consiste à utiliser **deux batteries Greenworks raccordées
 
 La batterie présentée à la Figure 1 a été retenue puisqu'elle répond aux besoins énergétiques du prototype tout en respectant les contraintes d'encombrement et de poids établies dans le cahier des charges. Les calculs préliminaires démontrent que cette solution permet d'atteindre l'objectif d'une autonomie d'au moins 3 heures dans les conditions d'utilisation prévues.
 
-## Sélection de la batterie
-
-### Comparaison des solutions
+## Comparaison des solutions
 
 | Solution | Énergie nominale | Coût total | Évaluation |
 |---|---:|---:|---|
