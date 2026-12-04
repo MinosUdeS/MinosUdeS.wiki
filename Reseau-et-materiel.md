@@ -4,6 +4,13 @@
 
 [Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
+## Connection au robot à distance
+
+1. Se connecter au hotspot du robot. Au démarrage, le IPC démarre le hotspot au nom `minos` (le mot de passe est `minosipc`)
+2. Sur remmina (ou tout autre application de connexion a distance) configurer la connexion à l'adresse `192.168.50.1` cliquer sur connecter
+3. Il est aussi possible de se connecter par ethernet au IPC en configurant remminna à l'adresse `192.168.0.2` (s'assurer que l'adresse ipc du port ethernet se trouve sur le même sous-réseau que l'IPC.
+
+
 ## Liaison IPC – PLC
 
 ROS 2 utilise DDS entre les ordinateurs. Le PLC, lui, communique avec l'IPC par **deux connexions TCP** dont l'IPC est le serveur ([Protocole](Protocole-PLC)).
