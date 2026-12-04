@@ -39,12 +39,12 @@ ros2 launch minos_bringup robot.launch.py rtabmap_viz:=true rtabmap_args:=--dele
 
 ```
 
-Déplacer le robot lentement ([Téléopération](Teleoperation)) et repasser dans des zones déjà vues pour obtenir des fermetures de boucle. Options utiles :
+Déplacer le robot lentement ([Téléopération](Teleoperation)) et repasser dans des zones déjà vues pour obtenir des fermetures de boucle. Avec l'interface de visualisation de rtabmap, vérifier que le processus de loop closure se fait correctement. Options utiles :
 
 | Option | Effet |
 |---|---|
 | `rtabmap_viz:=true` | Interface RTAB-Map (graphe, fermetures de boucle, tags) |
-| `grid_from_depth:=true` | Carte 2D lidar + profondeur caméra (tables, étagères) |
+| `grid_from_depth:=true` | Carte 2D lidar + profondeur caméra (tables, étagères) cet argument n'a pas été testé en détaille. Les meilkleur résultat on été observé lorsque cet argument était à `false`.|
 | `rtabmap_log_level:=info` | Une ligne de statistiques par mise à jour (réel; `warn` par défaut) |
 
 ## Vérifier que le SLAM fonctionne
@@ -59,14 +59,14 @@ ros2 param get /rtabmap database_path
 
 ## Conserver la base
 
-Arrêter RTAB-Map proprement (`Ctrl+C`), puis copier la base :
+Arrêter RTAB-Map proprement (`Ctrl+C`) la carte est automatiquement sauvegardé. Il est possible de la copier ainsi:
 
 ```bash
-cp -a ~/Minos/src/minos_navigation/maps/minos_real.db \
-      ~/Minos/src/minos_navigation/maps/minos_real_sauvegarde.db
+cp -a /src/minos_navigation/maps/minos_real.db \
+      /src/minos_navigation/maps/minos_real_sauvegarde.db
 ```
 
-La base `.db` contient tout le graphe SLAM (images, scans, tags), pas seulement la carte 2D.
+La base `.db` contient tout le graphe SLAM (images, scans, tags) générer par rtabmap, pas seulement la carte 2D.
 
 ## Exporter une carte 2D
 
