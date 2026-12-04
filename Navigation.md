@@ -15,10 +15,11 @@ Carte publiée, robot localisé, TF complètes, scan cohérent et circuit de vit
 ros2 launch minos_bringup sim.launch.py localization:=true
 
 # Robot réel
-ros2 launch minos_bringup robot.launch.py localization:=true navigation:=true rviz:=true
+ros2 launch minos_bringup robot.launch.py localization:=true navigation:=true
 ```
 
 Nav2 peut aussi être lancé seul après le bringup : `ros2 launch minos_navigation navigation.launch.py`. Ne pas lancer de clavier Minos en simulation pendant la navigation : il publie directement sur `/cmd_vel`.
+Utiliser rviz sur l'ordinateur qui est connecté a distance au robot, ne pas rouler rviz directement sur le IPC du robot car cela consomme beaucoup de ressource.
 
 ## Nœuds lancés
 
