@@ -21,7 +21,7 @@ Une bonne connaissance des bases de ROS 2 est fortement recommandée : les princ
 | [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/index.html) | Intergiciel de toute la partie logicielle |
 | [Nav2](https://docs.nav2.org/) | Navigation autonome |
 | [RTAB-Map](https://introlab.github.io/rtabmap/) | Cartographie et localisation (SLAM) |
-| [robot_localization](https://docs.ros.org/en/jazzy/p/robot_localization/) | EKF qui filtre l'odométrie |
+| [robot_localization](https://wiki.ros.org/robot_localization) | EKF qui filtre l'odométrie |
 | [joy](https://index.ros.org/p/joy/) / [teleop_twist_joy](https://index.ros.org/p/teleop_twist_joy/) | Lecture de la manette |
 | [twist_mux](https://index.ros.org/p/twist_mux/) | Sélection entre plusieurs sources de commandes de vitesse |
 | [realsense2_camera](https://github.com/realsenseai/realsense-ros) | Pilote de la caméra RealSense D415 |
