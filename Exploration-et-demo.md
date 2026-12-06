@@ -4,8 +4,6 @@
 
 [Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-> Les anciens explorateurs autonomes (`minos_explorer`) ont été retirés du code.
-
 ## Principe
 
 Le nœud `aller_retour` (package [minos_demos](Package-minos_demos)) fait la boucle suivante avec Nav2 et un bras Universal Robots :
