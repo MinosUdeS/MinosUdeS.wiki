@@ -45,3 +45,13 @@ groups
 ```
 
 Si les droits manquent : `sudo usermod -aG dialout "$USER"`, puis rouvrir la session. Le dossier `sllidar_ros2/scripts` contient des règles udev pour le lidar.
+
+## Poste de visualisation distant
+Utiliser la même version ROS, le même workspace compilé (pour `minos_interfaces`, le panneau RViz et les meshes) et le même `ROS_DOMAIN_ID` sur les deux machines, avant de lancer les nœuds :
+
+```bash
+export ROS_DOMAIN_ID=42          # exemple, à choisir par l'équipe
+ros2 daemon stop; ros2 daemon start
+ros2 node list
+```
+Utiliser un autre domaine pour une simulation lancée en même temps. Synchroniser les horloges des machines (timedatectl status). Préférer l'Ethernet au Wi-Fi pour les images.
