@@ -27,10 +27,24 @@ ros2 launch minos_localization localization.launch.py use_sim_time:=false
 
 Détails et covariances : [TF et odométrie](TF-et-odometrie).
 
-## Vérifier
+## Vérifier le fonctionnement du filtre
 
-```bash
-ros2 node info /ekf_filter_node
-ros2 topic hz /odometry/filtered
-ros2 run tf2_ros tf2_echo odom base_footprint
-```
+Une fois le bringup lancé, ouvrir un deuxième terminal où l’environnement ROS 2 de Minos est chargé.
+
+1. Vérifier que le nœud est actif. Dans la section `Subscribers`, repérer les topics `/odom` et `/imu/data`.
+
+   ```bash
+   ros2 node info /ekf_filter_node
+   ```
+
+2. Vérifier que l’odométrie filtrée est publiée. La fréquence affichée devrait être proche de 30 Hz. Appuyer sur `Ctrl+C` avant de passer à la commande suivante.
+
+   ```bash
+   ros2 topic hz /odometry/filtered
+   ```
+
+3. Vérifier que la transformation entre `odom` et `base_footprint` est disponible. La commande doit afficher une translation et une rotation.
+
+   ```bash
+   ros2 run tf2_ros tf2_echo odom base_footprint
+   ```
