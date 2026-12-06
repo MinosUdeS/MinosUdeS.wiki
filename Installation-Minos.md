@@ -11,7 +11,11 @@ Le dépôt **est** le workspace ROS (il contient `src/`). Le cloner dans `~/Mino
 ```bash
 git clone https://github.com/Boie0601/MinosUdeS.git "$HOME/Minos"
 cd "$HOME/Minos"
-test -f src/minos_bringup/package.xml
+if test -f src/minos_bringup/package.xml; then
+  echo "Package minos_bringup trouvé."
+else
+  echo "Fichier introuvable. Vérifie que tu es dans ~/Minos."
+fi
 ```
 
 ## 2. Installer les dépendances
