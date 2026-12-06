@@ -79,8 +79,6 @@ Faites cette configuration **une seule fois par compte utilisateur**. Bash lit l
 
 ### 6.1 Ouvrir le fichier de configuration
 
-Ouvrez le terminal avec **Ctrl + Alt + T**, puis tapez cette commande et appuyez sur **Entrée**.
-
 ```bash
 nano ~/.bashrc
 ```
