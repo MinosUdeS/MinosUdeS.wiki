@@ -1,3 +1,4 @@
+
 # Électrique
 
 ## Survol
@@ -22,7 +23,14 @@ Cette section couvre uniquement de l'aspect électrique du projet Minos, soit un
 ## Structure de la section
 
 - **Fonctionnement global :** Présentation des différentes composantes du système électrique de la plateforme.
+    - [Fonctionnement électrique](https://github.com/MinosUdeS/MinosUdeS/wiki/Fonctionnement-%C3%A9lectrique)
 - **Guide d'opération :** Étapes pour démarrer la plateforme.
+    - [Démarrer le robot](https://github.com/MinosUdeS/MinosUdeS/wiki/D%C3%A9marrer-le-robot)
 - **Déverminage :** Guide qui permet de trouver facilement la cause de la panne.
+    - [Guide de déverminage](https://github.com/MinosUdeS/MinosUdeS/wiki/Guide-de-d%C3%A9verminage)
 - **Fabrication & intégration :** Guide d'assemblage et de branchement pour fabriquer le système électrique.
-
+    - [Plan électrique](https://github.com/MinosUdeS/MinosUdeS/wiki/Plans-PDF)        
+    - [Branchement](https://github.com/MinosUdeS/MinosUdeS/wiki/Branchement)    
+    - [Batterie](https://github.com/MinosUdeS/MinosUdeS/wiki/Batterie)    
+    - [Liste de composantes](https://github.com/MinosUdeS/MinosUdeS/wiki/Liste-composantes)    
+    
