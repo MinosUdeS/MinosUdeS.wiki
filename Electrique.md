@@ -21,4 +21,8 @@ Cette section couvre uniquement de l'aspect électrique du projet Minos, soit un
 
 ## Structure de la section
 
+- **Fonctionnement global :** Présentation des différentes composantes du système électrique de la plateforme.
+- **Guide d'opération :** Étapes pour démarrer la plateforme.
+- **Déverminage :** Guide qui permet de trouver facilement la cause de la panne.
+- **Fabrication & intégration :** Guide d'assemblage et de branchement pour fabriquer le système électrique.
 
