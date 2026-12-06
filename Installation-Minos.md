@@ -55,7 +55,7 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
-`colcon list` doit afficher 13 packages (14 si `ur_rtde_publisher` est présent). Le package du dossier `src/imu` s'appelle **`tm_imu`**. Sur l'IPC, ajouter `--executor sequential` si la mémoire manque.
+La compilation doit se terminer par Summary: 14 packages finished, avec ur_rtde_publisher inclus. Le SDK du lidar sllidar_ros2 peut afficher des avertissements pendant la compilation.
 
 ## 5. Vérifier l’installation
 
