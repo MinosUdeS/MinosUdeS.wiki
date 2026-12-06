@@ -79,7 +79,7 @@ Si ROS affiche `Package not found`, recharger les deux scripts ci-dessus dans le
 
 ```bash
 cd "$HOME/Minos"
-colcon build --symlink-install --packages-select minos_navigation
+colcon build --symlink-install --packages-select minos_PACKAGEMODIFIE
 source install/setup.bash
 ```
 
