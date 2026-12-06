@@ -83,8 +83,6 @@ Faites cette configuration **une seule fois par compte utilisateur**. Bash lit l
 nano ~/.bashrc
 ```
 
-`~` désigne votre dossier personnel. La commande ouvre le fichier `.bashrc` dans l’éditeur Nano avec votre compte utilisateur.
-
 ### 6.2 Ajouter les lignes à la fin du fichier
 
 Dans Nano, descendez à la fin du fichier avec les flèches du clavier. Placez le curseur sur une nouvelle ligne, puis collez le bloc suivant avec **Ctrl + Maj + V**.
