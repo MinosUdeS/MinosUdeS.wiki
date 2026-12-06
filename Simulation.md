@@ -22,6 +22,16 @@ ros2 launch minos_bringup sim.launch.py
 
 Par défaut : Gazebo (monde `office`), modèle `minos`, pont ROS–Gazebo, EKF, twist_mux, machine d’états simulée (`sim_state_machine`), RTAB-Map en cartographie, Nav2 et RViz. Toutes les options : [minos_bringup](Package-minos_bringup).
 
+**Sur une machine virtuelle (VM)**
+
+Si Gazebo affiche un écran noir ou si les capteurs simulés ne produisent pas de données, arrêter la simulation avec `Ctrl+C`, puis la relancer avec le rendu logiciel.
+
+```bash
+LIBGL_ALWAYS_SOFTWARE=1 ros2 launch minos_bringup sim.launch.py
+```
+
+Le rendu logiciel utilise le processeur et peut ralentir la simulation.
+
 Pour l'infrastructure seule :
 
 ```bash
