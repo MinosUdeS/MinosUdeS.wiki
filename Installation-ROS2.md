@@ -126,11 +126,6 @@ La première commande doit afficher `jazzy`. La deuxième doit afficher le chemi
 ros2 pkg list | grep '^minos_'
 ```
 
-La commande devrait afficher les noms des paquets qui commencent par `minos_`. Si aucun paquet ne s’affiche après la compilation, vérifiez que le chemin dans `~/.bashrc` correspond au dossier où vous avez lancé `colcon build` et que ce dossier contient bien `install/setup.bash`.
-
-**Page suivante** · [Installer Minos](Installer-Minos)  
-**Documentation ROS 2** · [Installation de Jazzy sur Ubuntu](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
-
 Ne pas sourcer plusieurs distributions ROS dans un même shell.
 
 Les dépendances propres à Minos sont à la page suivante : [Installer Minos](Installation-Minos).
