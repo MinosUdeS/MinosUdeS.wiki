@@ -35,15 +35,14 @@ sudo apt install \
 
 Les pilotes `sllidar_ros2` et `tm_imu` sont fournis en source avec leur SDK.
 
-## 3. Résoudre les manifestes
+## 3. Installer les dépendances avec rosdep
 
 ```bash
 cd "$HOME/Minos"
 source /opt/ros/jazzy/setup.bash
-rosdep install --from-paths src --ignore-src --rosdistro jazzy -y
+rosdep install --from-paths src --ignore-src --rosdistro jazzy -y \
+  --skip-keys "ament_python libqt5-widgets"
 ```
-
-Si rosdep bloque sur `ur_rtde_publisher` (sous-module absent) ou `libqt5-widgets`, ajouter `--skip-keys "ur_rtde_publisher libqt5-widgets"` : la clé Qt est déjà couverte par `qtbase5-dev`.
 
 ## 4. Compiler
 
