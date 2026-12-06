@@ -6,7 +6,9 @@
 
 ## Rôle
 
-Lance l’EKF `robot_localization` (`ekf_filter_node`) qui fusionne l’odométrie des roues et l’IMU. Toujours lancé par les deux bringups.
+Le package `minos_localization` lance le nœud `ekf_filter_node`, qui fusionne l’odométrie des roues et les mesures de l’IMU. Le nœud démarre automatiquement avec le bringup du robot réel ou de la simulation.
+
+Pour tester le filtre séparément sur le robot réel, lancer la commande suivante dans un terminal où l’environnement ROS 2 de Minos est chargé.
 
 ```bash
 ros2 launch minos_localization localization.launch.py use_sim_time:=false
