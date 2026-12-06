@@ -79,8 +79,8 @@ Ajouter une seule fois à `~/.bashrc` :
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-if [ -f "$HOME/Minos/install/setup.bash" ]; then
-  source "$HOME/Minos/install/setup.bash"
+if [ -f "$HOME/MinosUdeS/install/setup.bash" ]; then
+  source "$HOME/MinosUdeS/install/setup.bash"
 fi
 ```
 
