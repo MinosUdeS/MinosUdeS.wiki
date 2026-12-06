@@ -73,51 +73,38 @@ ros2 run demo_nodes_py listener
 
 Le listener doit recevoir les messages du talker. Arrêter les deux avec `Ctrl+C`. Cette vérification isole l’installation ROS des problèmes propres à Minos.
 
-## 6. Charger ROS 2 et Minos automatiquement dans chaque terminal
+## 6. Charger ROS 2 et Minos à l’ouverture d’un terminal
 
-Faites cette configuration **une seule fois par compte utilisateur**. Bash lit le fichier `~/.bashrc` à l’ouverture d’un terminal standard sous Ubuntu. En y ajoutant les lignes ci-dessous, la commande `ros2` sera disponible automatiquement et les paquets de Minos seront chargés dès que le projet aura été compilé.
-
-### 6.1 Ouvrir le fichier de configuration
+Effectuer cette configuration une seule fois par compte utilisateur. Ouvrir le fichier de configuration de Bash.
 
 ```bash
 nano ~/.bashrc
 ```
 
-### 6.2 Ajouter les lignes à la fin du fichier
-
-Dans Nano, descendez à la fin du fichier avec les flèches du clavier. Placez le curseur sur une nouvelle ligne, puis collez le bloc suivant avec **Ctrl + Maj + V**.
+Ajouter les lignes suivantes à la fin du fichier.
 
 ```bash
 # Charger ROS 2 Jazzy
 source /opt/ros/jazzy/setup.bash
 
-# Charger les paquets de Minos une fois le projet compilé
+# Charger les paquets de Minos après la compilation
 if [ -f "$HOME/Minos/install/setup.bash" ]; then
   source "$HOME/Minos/install/setup.bash"
 fi
 ```
 
-- La première commande charge ROS 2 Jazzy. Si cette ligne est déjà présente, gardez-la une seule fois, au-dessus du bloc Minos. Si une ligne charge une autre distribution de ROS, par exemple Humble, ajoutez un `#` au début de cette ligne pour la désactiver.
-- Le bloc `if` vérifie si le fichier `install/setup.bash` de Minos existe avant de le charger. Ce fichier est créé lors de la compilation du projet avec `colcon build`. Vous pouvez donc ajouter ce bloc dès maintenant et poursuivre l’installation de Minos ensuite.
-- `$HOME/MinosUdeS` correspond au dossier `MinosUdeS` dans votre dossier personnel. Si vous avez placé le projet ailleurs, remplacez `$HOME/MinosUdeS` par son chemin dans **les deux lignes** du bloc.
+Si la ligne qui charge Jazzy existe déjà, la conserver une seule fois, au-dessus du bloc Minos. Commenter toute ligne qui charge une autre distribution ROS en ajoutant `#` au début de la ligne.
 
-### 6.3 Enregistrer et quitter Nano
+Si le projet se trouve ailleurs, remplacer `$HOME/Minos` dans les deux lignes du bloc `if`. Le bloc chargera les paquets de Minos dès que `colcon build` aura créé le fichier `install/setup.bash`.
 
-1. Appuyez sur **Ctrl + O** (la lettre O) pour enregistrer.
-2. Appuyez sur **Entrée** pour confirmer le nom du fichier proposé.
-3. Appuyez sur **Ctrl + X** pour quitter Nano et revenir au terminal.
-
-### 6.4 Vérifier dans un nouveau terminal
-
-Ouvrez une **nouvelle fenêtre de terminal** avec **Ctrl + Alt + T**, puis exécutez les deux commandes suivantes.
+Dans Nano, enregistrer avec `Ctrl+O`, confirmer avec `Entrée`, puis quitter avec `Ctrl+X`. Ouvrir un nouveau terminal et vérifier le chargement de Jazzy.
 
 ```bash
 echo "$ROS_DISTRO"
 command -v ros2
 ```
 
-La première commande doit afficher `jazzy`. La deuxième doit afficher le chemin de la commande `ros2`, normalement `/opt/ros/jazzy/bin/ros2`.
-
+La première commande doit afficher `jazzy` et la deuxième, `/opt/ros/jazzy/bin/ros2`.
 
 Ne pas sourcer plusieurs distributions ROS dans un même shell.
 
