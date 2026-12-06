@@ -7,7 +7,7 @@
 ## Connexion au robot à distance
 
 1. Se connecter au hotspot du robot. Au démarrage, le IPC démarre le hotspot au nom `minos` (le mot de passe est `minosipc`)
-2. Sur remmina (ou tout autre application de connexion a distance) configurer la connexion à l'adresse `192.168.50.1`. Ensuite, cliquer sur le bouton 'connecter'
+2. Sur remmina (ou tout autre application de connexion a distance) configurer la connexion à l'adresse `192.168.50.1`. Ensuite, cliquer sur le bouton `connecter`
 3. Il est aussi possible de se connecter par ethernet au IPC en configurant remmina à l'adresse `192.168.0.2` (s'assurer que l'adresse du port ethernet du PC se trouve sur le même sous-réseau que l'IPC).
 
 
