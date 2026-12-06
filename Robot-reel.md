@@ -12,8 +12,6 @@ Avoir terminé [l’installation](Installation-Minos), [la préparation réseau/
 
 ```bash
 cd "$HOME/Minos"
-source /opt/ros/jazzy/setup.bash
-source install/setup.bash
 ros2 launch minos_bringup robot.launch.py rtabmap:=false
 ```
 
