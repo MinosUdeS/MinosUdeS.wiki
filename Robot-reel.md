@@ -6,7 +6,7 @@
 
 ## Conditions de départ
 
-Avoir terminé [l’installation](Installation-Minos), [la préparation réseau/matériel](Reseau-et-materiel) et [la mise sous tension](Démarrer-le-robot). Pour les premiers essais, garder les roues hors du sol et savoir où est l'arrêt d'urgence matériel.
+Avoir terminé [l’installation](Installation-Minos), [la préparation réseau/matériel](Reseau-et-materiel), la configuration de l'IMU [Configuration-IMU] et [la mise sous tension](Démarrer-le-robot). Pour les premiers essais, garder les roues hors du sol et savoir où est l'arrêt d'urgence matériel.
 
 ## 1. Démarrer les capteurs, le PLC et l’EKF
 
