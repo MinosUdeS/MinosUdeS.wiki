@@ -26,10 +26,6 @@ Nœuds lancés : `controller_server`, `planner_server`, `behavior_server`, `bt_n
 
 Le bloc `robot_footprint` de `nav2_params.yaml` n’est pas un nœud : le launch le convertit en polygone d’empreinte pour les deux costmaps.
 
-## Fichiers restants à nettoyer
-
-`launch/minos_ur.launch.py` et `minos_navigation/megageniale_demo.py`, `set_point.py`, `ur_publisher.py` sont d’anciennes copies : ils ne sont pas installés comme exécutables. Utiliser [minos_demos](Package-minos_demos).
-
 ## Vérifier
 
 ```bash
