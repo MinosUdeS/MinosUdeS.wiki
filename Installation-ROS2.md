@@ -92,8 +92,8 @@ Dans Nano, descendez à la fin du fichier avec les flèches du clavier. Placez l
 source /opt/ros/jazzy/setup.bash
 
 # Charger les paquets de Minos une fois le projet compilé
-if [ -f "$HOME/MinosUdeS/install/setup.bash" ]; then
-  source "$HOME/MinosUdeS/install/setup.bash"
+if [ -f "$HOME/Minos/install/setup.bash" ]; then
+  source "$HOME/Minos/install/setup.bash"
 fi
 ```
 
