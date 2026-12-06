@@ -59,11 +59,21 @@ La compilation doit se terminer par Summary: 14 packages finished, avec ur_rtde_
 
 ## 5. Vérifier l’installation
 
+Après la compilation, charger ROS 2 Jazzy et les packages MINOS dans le terminal utilisé pour les vérifications.
+
 ```bash
-ros2 pkg executables minos_hardware
-ros2 interface show minos_interfaces/msg/MotorState
-ros2 launch minos_bringup sim.launch.py --show-args
+source /opt/ros/jazzy/setup.bash
+source "$HOME/Minos/install/setup.bash"
 ```
+
+| Commande | Résultat attendu |
+|---|---|
+| `ros2 pkg executables minos_hardware` | Affiche les exécutables du package, dont `key_controller`, `motor_to_odom` et `sim_state_machine`. |
+| `ros2 interface show minos_interfaces/msg/MotorState` | Affiche la définition du message `MotorState`, avec des champs comme `can_id` et `spd_erpm`. |
+| `ros2 launch minos_bringup sim.launch.py --show-args` | Affiche les arguments de lancement, dont `world`, `navigation` et `rtabmap`, puis revient au terminal. |
+| `ros2 pkg executables ur_rtde_publisher` | Affiche `ur_rtde_publisher_node`, utilisé par la démonstration avec le bras UR. |
+
+Si ROS affiche `Package not found`, recharger les deux scripts ci-dessus dans le même terminal. Si l’erreur persiste, vérifier que la compilation s’est terminée avec `14 packages finished`.
 
 ## 6. Recompiler après une modification
 
@@ -78,3 +88,5 @@ Après une modification de `minos_interfaces`, recompiler aussi ses dépendants 
 ## Cartes
 
 Aucune base RTAB-Map `.db` n'est fournie. Le dossier `~/Minos/src/minos_navigation/maps` est créé au lancement; la première cartographie crée la base. [SLAM et cartes](SLAM-et-cartes).
+
+Une fois les vérifications réussies, passer à la [simulation Gazebo](Simulation).
