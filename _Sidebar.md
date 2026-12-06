@@ -17,8 +17,8 @@
     - **Déverminage**
         - [Guide de déverminage](Guide-de-déverminage)
     - **Fabrication & intégration**
-        - [Plans électriques PDF](Plans-PDF)
-        - [Fichiers Autocad](Fichiers-Autocad)
+        - [Plans électriques](Plans-PDF)
+        - [Branchement](Branchement)
         - [Batterie](Batterie)
         - [Liste des composantes](Liste-composantes)
 - [Logiciel](Logiciel)
