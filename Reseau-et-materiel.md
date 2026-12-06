@@ -44,7 +44,7 @@ ls -l /dev/serial/by-id/ /dev/ttyUSB* /dev/ttyACM*
 groups
 ```
 
-Ces noms peuvent changer à la reconnexion; préférer `/dev/serial/by-id/...`. Si les droits manquent : `sudo usermod -aG dialout "$USER"`, puis rouvrir la session. Le dossier `sllidar_ros2/scripts` contient des règles udev pour le lidar.
+Si les droits manquent : `sudo usermod -aG dialout "$USER"`, puis rouvrir la session. Le dossier `sllidar_ros2/scripts` contient des règles udev pour le lidar.
 
 ## Poste de visualisation distant
 
