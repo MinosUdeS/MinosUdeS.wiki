@@ -33,14 +33,6 @@ sudo apt install \
   python3-yaml qtbase5-dev
 ```
 
-Seulement pour la [démo avec le bras UR](Exploration-et-demo) :
-
-```bash
-sudo apt install ros-jazzy-ur-robot-driver ros-jazzy-ur-dashboard-msgs
-```
-
-La démo utilise aussi le paquet `ur_rtde_publisher` (dossier `src/RTDE_ROS2_Publisher`). Ce dossier est un sous-module Git sans fichier `.gitmodules` : il est **vide après un clone**. Y cloner manuellement le dépôt `RTDE_ROS2_Publisher` si la démo est nécessaire.
-
 Les pilotes `sllidar_ros2` et `tm_imu` sont fournis en source avec leur SDK.
 
 ## 3. Résoudre les manifestes
