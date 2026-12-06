@@ -33,6 +33,6 @@ Liste complète : `ros2 launch realsense_d415 rs_launch.py --show-args`.
 
 ## Fichiers
 
-`config/global_settings.yaml` : `use_lifecycle_node: false`. Le launch le cherche avec un chemin relatif à `__file__`; en cas de `FileNotFoundError`, vérifier l’installation ([État du code](Etat-du-code)).
+`config/global_settings.yaml` : `use_lifecycle_node: false`. Le launch le cherche avec un chemin relatif à `__file__`; en cas de `FileNotFoundError`, vérifier l’installation.
 
 Le pilote publie ses repères sous `camera_link`; la pose de `camera_link` vient du modèle ([Capteurs](Capteurs)).
