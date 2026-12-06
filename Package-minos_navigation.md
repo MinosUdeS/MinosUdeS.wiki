@@ -26,9 +26,18 @@ Nœuds lancés : `controller_server`, `planner_server`, `behavior_server`, `bt_n
 
 Le bloc `robot_footprint` de `nav2_params.yaml` n’est pas un nœud : le launch le convertit en polygone d’empreinte pour les deux costmaps.
 
-## Vérifier
+## Vérifier le fonctionnement de Nav2
+
+Lancer Minos avec la navigation activée sur le robot réel ou en simulation, selon le [guide de navigation](Navigation). Laisser le bringup en cours d’exécution et ouvrir un deuxième terminal où l’environnement ROS 2 de Minos est chargé.
+
+```bash
+ros2 lifecycle get /bt_navigator
+```
+
+Le résultat attendu est `active [3]`. Si le nœud reste dans l’état `unconfigured` ou `inactive`, consulter les messages d’erreur dans le terminal du bringup.
+
+Pour consulter les arguments de `navigation.launch.py` et leurs valeurs par défaut, exécuter la commande suivante. Elle peut être utilisée avant de lancer Minos.
 
 ```bash
 ros2 launch minos_navigation navigation.launch.py --show-args
-ros2 lifecycle get /bt_navigator
 ```
