@@ -118,11 +118,6 @@ command -v ros2
 
 La première commande doit afficher `jazzy`. La deuxième doit afficher le chemin de la commande `ros2`, normalement `/opt/ros/jazzy/bin/ros2`.
 
-**Une fois Minos compilé**, ouvrez un nouveau terminal et lancez cette commande pour vérifier que ROS 2 trouve les paquets du projet.
-
-```bash
-ros2 pkg list | grep '^minos_'
-```
 
 Ne pas sourcer plusieurs distributions ROS dans un même shell.
 
