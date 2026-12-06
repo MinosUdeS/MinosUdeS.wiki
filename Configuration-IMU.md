@@ -15,7 +15,7 @@ La vérification se fait selon les étapes suivantes. La vérification a été f
 3. Se connecter à l'IMU avec le logiciel. Le scan ne semble pas toujours fonctionner du premier coup. Dans ce cas, débrancher le cable USB de l'IMU, le rebrancher et reprendre le scan.
 4. S'assurer que les options du nouvel IMU sont les mêmes que celles de l'image ci-dessous.
 <img width="1446" height="497" alt="image" src="https://github.com/user-attachments/assets/bb9d9723-908e-44da-b39f-b0fc35fd75b9" />
-5. Enregister la configuration dans le logiciel.
+5. Enregister la configuration dans le logiciel. <br>
 6. Vérifier les mesures de l’IMU dans ROS 2.
    Fermer le logiciel de configuration, puis brancher l’IMU à la machine Ubuntu où Minos est installé.
 
