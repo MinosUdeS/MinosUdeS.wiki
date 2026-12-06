@@ -75,7 +75,7 @@ Le listener doit recevoir les messages du talker. Arrêter les deux avec `Ctrl+C
 
 ## 6. Charger ROS 2 et Minos à l’ouverture d’un terminal
 
-Effectuer cette configuration une seule fois par compte utilisateur. Ouvrir le fichier de configuration de Bash.
+Effectuer cette configuration une seule fois par compte utilisateur. Ouvrir le fichier de configuration de Bash à partir d'un nouveau terminal.
 
 ```bash
 nano ~/.bashrc
