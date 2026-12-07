@@ -4,18 +4,6 @@
 
 [Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-## Architecture du système
-
-Le robot UR10e transfère quatre pièces entre la station fixe située près de sa base et la plateforme de MINOS. MINOS assure le transport des pièces et le UR assure leur chargement et leur déchargement.
-
-```mermaid
-flowchart LR
-    A[MINOS - ROS 2] <-->|Ethernet - Dashboard et RTDE| B[Contrôleur UR10e]
-    B --> C[Préhenseur]
-    D[Système de vision] -->|Position de MINOS| B
-    C <-->|Transfert de 4 pièces| E[Station fixe et plateforme MINOS]
-```
-
 ## Programmes disponibles
 
 Les deux programmes sont exécutés dans PolyScope.
@@ -93,7 +81,7 @@ La communication s'effectue par Ethernet à l'aide du Dashboard Server et du RTD
 
 ### Dashboard Server
 
-Le Dashboard Server permet à MINOS de charger, démarrer et arrêter les programmes PolyScope, ainsi que de vérifier leur état d'exécution. Le contrôle à distance doit être autorisé dans PolyScope pour permettre le démarrage automatique.
+Le Dashboard Server permet à MINOS de charger, démarrer et arrêter les programmes PolyScope, ainsi que de vérifier leur état d'exécution. Le contrôle à distance doit être autorisé dans PolyScope et le UR doit être placé en mode `Remote Control` (et non `Local Control`) avant de démarrer la démonstration.
 
 ### RTDE
 
@@ -132,7 +120,10 @@ En cas d'échec DROP ou PICK, utiliser respectivement le registre 65 ou 66. La c
 2. Vérifier que la zone de travail est dégagée, que le préhenseur fonctionne et que les quatre pièces sont correctement positionnées.
 3. Vérifier que les programmes PICK et DROP ainsi que leur installation PolyScope sont disponibles.
 4. Vérifier que la navigation de MINOS et le système de vision fonctionnent.
-5. Autoriser le contrôle à distance du UR dans PolyScope lorsque requis.
+5. Activer le contrôle à distance dans les paramètres de PolyScope si nécessaire, puis sélectionner le mode `Remote Control` (plutôt que `Local Control`).
+
+> [!IMPORTANT]
+> Avant de démarrer la démonstration, s’assurer que le UR est effectivement en mode `Remote Control`. Sans ce mode, MINOS ne peut pas démarrer automatiquement les programmes PICK et DROP via le Dashboard Server.
 
 ### Communication réseau
 
@@ -151,43 +142,6 @@ ros2 launch minos_demos minos_ur.launch.py robot_ip:=10.71.30.63
 ```
 
 Une réponse au ping ne confirme pas à elle seule le fonctionnement de Dashboard et RTDE.
-
-### Configuration des points A et B
-
-Le point A correspond à la destination de déplacement de MINOS et le point B à la station de transfert près du UR.
-
-Positionner MINOS au point A, puis exécuter :
-
-```bash
-ros2 run minos_demos set_point a
-```
-
-Positionner MINOS au point B, puis exécuter :
-
-```bash
-ros2 run minos_demos set_point b
-```
-
-Les points sont enregistrés dans :
-
-```text
-~/Minos/src/minos_navigation/maps/aller_retour_points.yaml
-```
-
-Si la carte ou la station de transfert est modifiée, vérifier et réenregistrer les points au besoin.
-
-### Lancement
-
-```bash
-ros2 run minos_demos megageniale_demo
-```
-
-Placer MINOS en mode autonome lorsque la zone est sécurisée. MINOS se déplace entre les points A et B et alterne les opérations DROP et PICK à la station. Le délai maximal prévu pour un cycle UR est de 180 secondes.
-
-En cas d'échec, la logique de démonstration prévoit un retour au point A avant une nouvelle tentative au point B.
-
-> [!WARNING]
-> Si un cycle échoue après avoir transféré une partie des pièces, interrompre la reprise automatique et vérifier leur emplacement avant de relancer le programme. Ne pas recommencer un cycle complet avec des pièces dans des positions inattendues.
 
 ## Modification des programmes
 
@@ -211,7 +165,7 @@ Pour modifier le nombre de pièces, adapter les emplacements, les séquences, le
 | Le décalage varie selon la pièce | Vérifier la correction de l'orientation de MINOS. |
 | Le préhenseur ne saisit pas la pièce | Vérifier la position de préhension, l'ouverture et la fermeture du préhenseur. |
 | UR inaccessible sur le réseau | Vérifier l'adresse IP, le câblage Ethernet et le ping. |
-| Le programme ne démarre pas | Vérifier le contrôle à distance, l'état du UR et la communication Dashboard. Ne pas contourner les protections. |
+| Le programme ne démarre pas | Vérifier que le UR est en mode `Remote Control`, l'état du UR et la communication Dashboard. Ne pas contourner les protections. |
 | Programme introuvable | Vérifier les noms `AA_MINOS_DROP.urp` et `AA_MINOS_PICK.urp`. |
 | MINOS ne repart pas après le cycle | Vérifier le signal DONE (registre 64) et la communication RTDE. |
 | Échec DROP ou PICK non détecté | Vérifier les registres 65 et 66 ainsi que leur réinitialisation. |
@@ -220,6 +174,9 @@ Pour modifier le nombre de pièces, adapter les emplacements, les séquences, le
 | MINOS se positionne mal devant le UR | Vérifier le point B et le réenregistrer au besoin. |
 | Cycle partiellement complété | Arrêter la démonstration, vérifier les quatre emplacements et rétablir une configuration cohérente avant la reprise. |
 
+> [!WARNING]
+> Si un cycle échoue après avoir transféré une partie des pièces, interrompre la reprise automatique et vérifier leur emplacement avant de relancer le programme. Ne pas recommencer un cycle complet avec des pièces dans des positions inattendues.
+
 ## Checklist de validation
 
 - [ ] Communication Ethernet, Dashboard et RTDE fonctionnelle.
@@ -227,7 +184,7 @@ Pour modifier le nombre de pièces, adapter les emplacements, les séquences, le
 - [ ] TCP et préhenseur correctement configurés.
 - [ ] Détection de MINOS fonctionnelle dans les conditions d'éclairage actuelles.
 - [ ] Positions corrigées validées avec plusieurs positionnements de MINOS.
-- [ ] Points A et B correctement configurés.
+- [ ] UR en mode `Remote Control` avant le démarrage de la démonstration.
 - [ ] Chargement et déchargement des quatre pièces validés à vitesse réduite.
 - [ ] Signaux DONE et d'erreur correctement transmis.
 - [ ] Arrêts d'urgence et mesures de prévention des collisions vérifiés.
