@@ -19,8 +19,6 @@ Fichiers de configuration actifs. Pour les valeurs effectives : `ros2 param dump
 | `src/realsense_d415/config/global_settings.yaml` | Launch RealSense | `use_lifecycle_node: false` |
 | `src/minos_hardware/minos_hardware/config/constants.py` | Nœuds `minos_hardware` | Géométrie, moteurs, limites de vitesse |
 
-`src/minos_teleop/config/twist_mux.yaml` existe encore mais n’est chargé par aucun launch.
-
 ## twist_mux (`minos_bringup/config/twist_mux.yaml`)
 
 | Entrée | Topic | Priorité | Timeout |
