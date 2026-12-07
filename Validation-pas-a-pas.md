@@ -26,10 +26,33 @@ Si une commande échoue, vérifier que ROS 2 Jazzy et l’espace de travail Mino
 
 ## 2. Infrastructure sans SLAM ni navigation
 
-- Simulation : `sim.launch.py navigation:=false rtabmap:=false main_rviz:=false`
-- Réel : `robot.launch.py rtabmap:=false`
+Lancer l’infrastructure sans SLAM ni navigation :
 
-Attendu : modèle, capteurs, EKF, twist_mux, machine d’états et `/odom`. Pas de `/map` ni de `map → odom`.
+```bash
+# Simulation
+ros2 launch minos_bringup sim.launch.py navigation:=false rtabmap:=false main_rviz:=false
+
+# Robot réel (dans un autre essai)
+ros2 launch minos_bringup robot.launch.py rtabmap:=false
+```
+
+Dans les journaux de lancement et la liste des nœuds, vérifier que le modèle du robot, les capteurs, l’EKF, `twist_mux` et la machine d’états sont actifs. Les noms exacts des nœuds peuvent varier selon la configuration. Les topics des capteurs et les états ROS/PLC doivent être présents et publier; les détails des mesures sont vérifiés à la section 3.
+
+Vérifier que `/odom` existe et reçoit des messages récents :
+
+```bash
+ros2 topic info /odom
+ros2 topic hz /odom
+ros2 topic echo /odom --once
+```
+
+Dans cette configuration, `/map` ne doit pas apparaître parmi les topics et aucune transformée `map → odom` ne doit être publiée. Vérifier la liste avec `ros2 topic list` et, si nécessaire, confirmer l’absence de cette transformée avec :
+
+```bash
+ros2 run tf2_ros tf2_echo map odom
+```
+
+L’absence de transformation `map → odom` est attendue ici; ne pas confondre ce résultat avec une erreur de l’EKF, qui doit publier `odom → base_footprint`.
 
 ## 3. Mesures et repères
 
