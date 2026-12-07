@@ -37,11 +37,61 @@ Vérifier une avance puis une rotation antihoraire (vitesses positives).
 
 ## 4. Modes et contrôle manuel (réel)
 
-Observer `/robot_state`, `/plc_state`, `/minos/state_info`. Tester : refus d’un mode en Stop, urgence (panneau, U, bouton Logo), fin d’urgence, puis déplacement lent au clavier en `Manuel`.
+Faire les essais sur un sol plat et dégagé, sans personne ni objet dans la trajectoire. Une personne reste au poste de commande et une autre garde l’arrêt d’urgence physique accessible. Commencer à l’arrêt, avec une limite de vitesse basse confirmée. Ne jamais contourner la machine d’états ni publier directement sur `/cmd_vel_state_mach`. En cas de mouvement inattendu, appuyer sur l’arrêt d’urgence et interrompre les essais.
+
+Dans des terminaux séparés, observer les états et les commandes :
+
+```bash
+ros2 topic echo /robot_state
+ros2 topic echo /plc_state
+ros2 topic echo /minos/state_info --qos-durability transient_local
+ros2 topic echo /cmd_vel
+ros2 topic echo /cmd_vel_state_mach
+```
+
+Vérifier la valeur des états, pas seulement la présence de messages. Pour les essais de commande, lancer le clavier dans un terminal interactif et le garder sélectionné :
+
+```bash
+ros2 run minos_hardware key_controller
+```
+
+1. **Démarrage et refus en `Stop`** — Sans envoyer de commande, confirmer que la machine ROS est en `Start` et qu’il n’y a aucun mouvement spontané. Demander `Stop` (`T`), puis essayer `Manuel` (`P`) ou `Autonome` (`O`) : l’état doit rester `Stop`, le refus doit apparaître dans `/minos/state_info` et aucune commande non nulle ne doit être relayée vers `/cmd_vel_state_mach`. Revenir à `Start` avec `R`.
+2. **Transitions de mode** — Depuis `Start`, demander `Manuel` avec `P` (ou le bouton `B` de la manette). Si le PLC est en `Idle`, la demande peut attendre jusqu’à 10 s; si son état est inconnu, `Stop` ou `Arret_Urgence`, elle est refusée. À l’arrêt, passer ensuite en `Autonome` (`O` ou bouton `A`), puis revenir en `Manuel`, sans envoyer de but de navigation. Aucun déplacement ne doit se produire sans consigne.
+3. **Clavier et sens du mouvement** — Avec la limite basse confirmée et la zone libre, essayer brièvement `W` (avance), `S` (recul), puis `A` et `D` (rotations opposées). Appuyer sur **Espace après chaque mouvement** : relâcher `W`, `S`, `A` ou `D` ne remet pas la consigne à zéro. En `Manuel`, vérifier que `/cmd_vel` passe vers `/cmd_vel_state_mach`. En `Stop` ou `Start`, les commandes peuvent apparaître sur `/cmd_vel`, mais ne doivent pas être relayées aux moteurs.
+4. **Arrêt logiciel** — À l’arrêt et en `Manuel`, demander `Stop` (`T`), puis `Start` (`R`). Les moteurs doivent rester bloqués dans les deux états. Il faut redemander explicitement `Manuel` avant de conduire.
+5. **Urgence** — À l’arrêt, activer l’urgence au clavier (`U`) et vérifier que l’état devient `Arret_Urgence`, que les commandes restent bloquées et qu’une simple demande `Manuel` ne réactive pas le mode. Vérifier séparément l’arrêt d’urgence physique du panneau, la touche `U` et le bouton `Logo` de la manette, si disponible; réinitialiser complètement l’urgence entre les essais. Après avoir réarmé le dispositif physique selon la procédure du PLC, demander la fin d’urgence avec `Y` (ou `Start` sur la manette) : le retour doit se faire à `Start`, pas à `Manuel` ou `Autonome`.
+
+Pour chaque essai, noter l’état observé, le message de `/minos/state_info` et le résultat (réussi/échoué). En cas d’écart, rester en `Stop` ou en urgence et consulter [Commande et états](Commande-et-etats), [Téléopération](Teleoperation) et [Dépannage](Depannage); ne pas poursuivre avec les essais de navigation.
 
 ## 5. Cartographie puis localisation
 
-Cartographier (`rtabmap:=true`, défaut), observer `/map`, fermer proprement, sauvegarder la `.db`, puis relancer avec `localization:=true`. Attendu : `Mem/IncrementalMemory=false` et scan superposé à la carte. [SLAM](SLAM-et-cartes), [Localisation](Localisation).
+### Cartographie
+
+Lancer la simulation ou le robot réel avec RTAB-Map activé (`rtabmap:=true`, valeur par défaut). Pour la simulation, garder l’affichage RViz activé afin de suivre la carte pendant sa construction.
+
+Vérifier que les capteurs et l’odométrie fournissent des données récentes :
+
+```bash
+ros2 topic echo /scan --once
+ros2 topic echo /odom --once
+ros2 topic info /map --verbose
+```
+
+Dans RViz, afficher la carte et le scan. Parcourir lentement la zone à cartographier et vérifier que les murs et obstacles s’ajoutent progressivement à `/map`, que le scan reste aligné avec la carte et que la pose du robot évolue sans saut majeur. Corriger la configuration des capteurs ou des repères si la carte dérive, se dédouble ou reste vide; ne pas passer à la localisation tant que la cartographie n’est pas cohérente.
+
+Arrêter proprement le lancement avec `Ctrl+C` et attendre la fin des nœuds afin que la base soit fermée et écrite sur disque. Repérer le chemin effectif de la base `.db` dans la configuration ou les journaux de lancement, puis vérifier que le fichier existe et n’est pas vide. Conserver une copie de cette base pour les essais de localisation.
+
+### Localisation sur la carte sauvegardée
+
+Relancer le même environnement avec la base `.db` sauvegardée et `localization:=true`. Vérifier dans les journaux que RTAB-Map charge bien cette base. Sur le nœud RTAB-Map (généralement `/rtabmap`; adapter son nom si nécessaire), contrôler le paramètre :
+
+```bash
+ros2 param get /rtabmap Mem/IncrementalMemory
+```
+
+La valeur attendue est `false`. Dans RViz, vérifier que la carte est chargée, que le scan se superpose aux murs existants et que la pose du robot se stabilise sur la carte. Faire un déplacement lent dans une zone connue et confirmer que la localisation reste cohérente, sans reconstruire ni modifier la carte.
+
+Si la carte ne se charge pas, vérifier le chemin de la `.db` et les journaux. Si le scan ne s’aligne pas ou si la pose dérive, vérifier les données capteurs, l’odométrie et les repères avant de poursuivre. [SLAM](SLAM-et-cartes), [Localisation](Localisation).
 
 ## 6. Chaîne de commande Nav2
 
@@ -56,6 +106,6 @@ Mode `Autonome`, puis un objectif court dans une zone libre. Vérifier la pose f
 
 ## 7. Démo
 
-Définir A et B (`set_point`), lancer le pilote UR et la démo, passer en `Autonome`. Tester une sortie du mode pendant un trajet (le but doit être annulé). [Démo](Exploration-et-demo).
+Dans une zone dégagée, définir les points A et B avec `set_point`, puis lancer le pilote UR et la démo. Passer en `Autonome` et vérifier que le robot suit le trajet prévu. Pendant le trajet, quitter le mode `Autonome` : le but doit être annulé et le robot ne doit pas reprendre le déplacement sans nouvelle consigne. Noter le résultat. [Démo](Exploration-et-demo).
 
 Conserver un rosbag et les paramètres effectifs : [Diagnostic](Diagnostic-et-enregistrement).
