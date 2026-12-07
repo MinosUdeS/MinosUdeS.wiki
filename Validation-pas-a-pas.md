@@ -41,7 +41,23 @@ Attendu : modèle, capteurs, EKF, twist_mux, machine d’états et `/odom`. Pas 
 | Images RGB / profondeur | Même résolution, horodatages proches | USB 3, profil |
 | `odom → base_footprint` | Publiée par l’EKF seulement | Autre publisher de TF |
 
-Vérifier une avance puis une rotation antihoraire (vitesses positives).
+### Procédure de vérification
+
+Commencer avec les nœuds de l’étape 2 lancés. Pour repérer les topics disponibles, utiliser `ros2 topic list`; remplacer les noms entre chevrons ci-dessous par ceux de l’installation. Pour chaque topic, vérifier qu’il a un publisher et que les messages se mettent à jour :
+
+```bash
+ros2 topic info /odom --verbose
+ros2 topic hz /odom
+ros2 topic echo /odom --once
+```
+
+- **Odométrie et moteurs** — Repérer le topic de retour moteur avec `ros2 topic list`, puis inspecter un message avec `ros2 topic echo <topic_retour_moteur> --once`. Comparer les signes et l’évolution des vitesses moteur avec `/odom`. Faire une avance puis une rotation antihoraire à vitesse faible, en respectant la procédure de contrôle manuel de la section 4. Les valeurs doivent évoluer dans le sens attendu et les messages doivent rester récents.
+- **IMU** — Exécuter `ros2 topic echo /imu/data --once` au repos. Vérifier que le quaternion contient des valeurs finies et est normalisé (norme proche de 1), et que l’accélération selon z est proche de 9,81 m/s². Contrôler que les horodatages et `frame_id` sont renseignés.
+- **Lidar** — Exécuter `ros2 topic echo /scan --once` et vérifier `header.frame_id` égal à `lidar_link`, ainsi que des valeurs de portée plausibles. Dans RViz, afficher le scan et vérifier que les murs droits apparaissent cohérents, sans décalage évident avec le robot.
+- **Caméras RGB et profondeur** — Repérer les topics d’image et de `camera_info` avec `ros2 topic list`. Comparer les champs `height` et `width` des deux messages `camera_info` avec `ros2 topic echo <topic_camera_info> --once`; ils doivent être identiques. Vérifier que les topics d’image publient régulièrement avec `ros2 topic hz <topic_image>` et afficher les deux flux dans RViz. Si les horodatages sont exposés par l’outil d’affichage, comparer les `header.stamp` des images : ils doivent être proches.
+- **TF odométrique** — Dans un terminal, exécuter `ros2 run tf2_ros tf2_echo odom base_footprint`. La transformation doit être disponible et évoluer avec le mouvement du robot. Pour vérifier le publisher de `/tf`, lancer `ros2 topic info /tf --verbose` : l’EKF doit être le seul publisher de `odom → base_footprint`.
+
+Si une mesure manque ou semble incohérente, noter le topic, le `frame_id`, l’horodatage et le résultat observé; consulter les causes indiquées dans le tableau avant de poursuivre.
 
 ## 4. Modes et contrôle manuel (réel)
 
