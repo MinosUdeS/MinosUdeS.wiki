@@ -1,17 +1,18 @@
 # Impression des pièces
+> [!IMPORTANT]
+> L'accronime "3MF" est utilisé tout au long de cette page, il fait référence à un fichier de projet du *slicer* OrcaSlicer.
 
 ## Fichiers à imprimer
 
-- Dossier des fichiers STL : [mecanique/stl](https://github.com/Boie0601/MinosUdeS/tree/main/mecanique/stl)
-- Projet OrcaSlicer (15 plateaux, pièces déjà orientées) : [minos-pieces-a-imprimer.3mf](https://github.com/Boie0601/MinosUdeS/blob/main/mecanique/stl/minos-pieces-a-imprimer.3mf)
-- Nombre total de pièces différentes : 15
-- Temps d'impression total estimé : prévoir une semaine
-
-Le projet 3MF contient un seul exemplaire de chaque pièce : ajuste les quantités selon le tableau plus bas.
+- **Dossier des fichiers STL :** [mecanique/stl](https://github.com/Boie0601/MinosUdeS/tree/main/mecanique/stl)
+- **Projet OrcaSlicer (15 plateaux, pièces déjà orientées) :** [minos-pieces-a-imprimer.3mf](https://github.com/Boie0601/MinosUdeS/blob/main/mecanique/stl/minos-pieces-a-imprimer.3mf)
+    - Le projet contient un seul exemplaire de chaque pièce. Ajuster les quantités selon le tableau plus bas.
+- **Nombre total de pièces différentes :** 15 pièces.
+- **Temps d'impression total estimé :** Environ une semaine.
 
 ## Réglages généraux
 
-Réglages du projet 3MF.
+Réglages du projet 3MF
 
 | Paramètre | Valeur | Notes |
 |---|---|---|
