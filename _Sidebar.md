@@ -79,4 +79,3 @@
         - [Diagnostic, logs et enregistrement rosbag](Diagnostic-et-enregistrement)
         - [Dépannage par symptôme](Depannage)
         - [Développement et maintenance](Developpement)
-        - [État du code et corrections à prévoir](Etat-du-code)
