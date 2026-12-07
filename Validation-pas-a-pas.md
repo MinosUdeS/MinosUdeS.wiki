@@ -16,6 +16,14 @@ ros2 interface show minos_interfaces/msg/MotorState
 ros2 launch minos_bringup sim.launch.py --show-args
 ```
 
+Les deux commandes `source` doivent se terminer sans erreur; elles n’affichent généralement rien. Ensuite, vérifier que :
+
+- `ros2 pkg executables minos_hardware` affiche les exécutables installés du package, dont `key_controller` s’il est inclus dans cette version.
+- `ros2 interface show minos_interfaces/msg/MotorState` affiche la définition du message : types et noms des champs utilisés pour l’état moteur.
+- `ros2 launch minos_bringup sim.launch.py --show-args` affiche les arguments disponibles pour le lancement et leurs valeurs par défaut. La commande ne doit pas démarrer la simulation.
+
+Si une commande échoue, vérifier que ROS 2 Jazzy et l’espace de travail Minos sont bien sourcés dans le terminal courant, puis confirmer que les packages ont été compilés et installés.
+
 ## 2. Infrastructure sans SLAM ni navigation
 
 - Simulation : `sim.launch.py navigation:=false rtabmap:=false main_rviz:=false`
