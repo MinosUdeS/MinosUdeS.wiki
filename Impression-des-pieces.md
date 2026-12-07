@@ -10,9 +10,7 @@
 - **Nombre total de pièces différentes :** 15 pièces.
 - **Temps d'impression total estimé :** Environ une semaine.
 
-## Réglages généraux
-
-Réglages du projet 3MF
+## Réglages généraux du *slicer*
 
 | Paramètre | Valeur | Notes |
 |---|---|---|
@@ -25,8 +23,8 @@ Réglages du projet 3MF
 
 ### Matériau
 
-- PLA+ ou PETG (le projet 3MF est réglé pour du PLA+)
-- Couleur : libre
+- **Type :** PLA+ ou PETG (le projet 3MF est réglé pour du PLA+).
+- **Couleur :** Au choix.
 
 ## Liste des pièces imprimées
 
@@ -49,15 +47,15 @@ Réglages du projet 3MF
 | <a href="images/impression/fixateur-de-fil.png"><img src="images/impression/fixateur-de-fil.png" alt="Fixateur de fil" width="180"></a> | Fixateur de fil | Selon le besoin | [STL](https://github.com/Boie0601/MinosUdeS/blob/main/mecanique/stl/fixateur-de-fil.stl) | Non |  |
 
 > [!IMPORTANT]
-> Respecte l'orientation montrée sur la photo : elle détermine la résistance de la pièce selon le sens des couches. Les STL ne sont pas tous déjà orientés ; le projet 3MF l'est.
+> - Respecte l'orientation montrée sur la photo : elle détermine la résistance de la pièce selon le sens des couches. 
+> - Les STL ne sont pas tous déjà orientés, le projet 3MF l'est.
 
 ## Après l'impression
 
-- Retirer les supports avec précaution (voir [Risques et dangers](Risques-et-dangers)).
-- Ébavurer les arêtes et les trous si nécessaire.
-- Vérifier le jeu des trous de vis ou des axes avant l'assemblage.
-  - **À compléter** : ajouter les outils de mesure ou les gabarits utilisés.
-- Étiqueter chaque pièce avec sa référence.
+1. Retirer les supports avec précaution (voir [Risques et dangers](Risques-et-dangers)).
+2. Ébavurer les arêtes et les trous si nécessaire.
+3. Vérifier le jeu des trous de vis ou des axes avant l'assemblage.
+4. Étiqueter chaque pièce avec sa référence.
 
 ## Contrôle de qualité
 
