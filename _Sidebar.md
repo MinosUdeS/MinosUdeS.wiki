@@ -50,6 +50,7 @@
         - [RViz, nuages de points et panneau Minos](Visualisation)
         - [Modèle du robot, poses des capteurs et mondes Gazebo](Mondes-et-modele)
     - **Démos**
+        - [Programmation du bras UR](Programmation-UR)
         - [Démonstration aller-retour avec le bras UR](Exploration-et-demo)
     - **Packages**
         - [tm_imu](Package-tm_imu)
