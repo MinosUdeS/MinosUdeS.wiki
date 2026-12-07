@@ -1,17 +1,17 @@
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+# Assemblage
 
-## 7. Assemblage
+## Avant de commencer
 
-### Avant de commencer
-
+### Prérequis
 - [ ] Section [Risques et dangers](Risques-et-dangers) lue
 - [ ] Pièces reçues ([Commandes des pièces](Commandes-des-pieces))
 - [ ] Pièces imprimées contrôlées ([Impression des pièces](Impression-des-pieces))
 - [ ] Outils rassemblés ([Outils nécessaires](Outils-necessaires))
 
-**Temps estimé** : À compléter. **Niveau** : À compléter.
+- **Temps estimé** : À compléter. 
+- **Niveau de difficulté** : À compléter.
 
-**Ordre d'assemblage**
+### Ordre d'assemblage 
 
 1. [7.1 Suspension gauche](#71-suspension-gauche)
 2. [7.2 Suspensions et blocs arrière sur le boîtier](#72-suspensions-et-blocs-arrière-sur-le-boîtier)
@@ -24,7 +24,7 @@ Cahier d'assemblage complet : [CAHIER D'ASSY.pdf](https://github.com/MinosUdeS/M
 
 ---
 
-### 7.1 Suspension gauche
+## 7.1 Suspension gauche
 
 [![Suspension gauche](images/assy/page-01.png)](images/assy/page-01.png)
 
@@ -32,7 +32,7 @@ Cahier d'assemblage complet : [CAHIER D'ASSY.pdf](https://github.com/MinosUdeS/M
 
 ---
 
-### 7.2 Suspensions et blocs arrière sur le boîtier
+## 7.2 Suspensions et blocs arrière sur le boîtier
 
 [![Suspensions et blocs arrière sur le boîtier](images/assy/page-02.png)](images/assy/page-02.png)
 
@@ -40,7 +40,7 @@ Cahier d'assemblage complet : [CAHIER D'ASSY.pdf](https://github.com/MinosUdeS/M
 
 ---
 
-### 7.3 Batterie et blocs avant
+## 7.3 Batterie et blocs avant
 
 [![Batterie et blocs avant](images/assy/page-03.png)](images/assy/page-03.png)
 
@@ -48,7 +48,7 @@ Cahier d'assemblage complet : [CAHIER D'ASSY.pdf](https://github.com/MinosUdeS/M
 
 ---
 
-### 7.4 Panneau électrique et panneau arrière
+## 7.4 Panneau électrique et panneau arrière
 
 [![Panneau électrique et panneau arrière](images/assy/page-04.png)](images/assy/page-04.png)
 
@@ -56,7 +56,7 @@ Cahier d'assemblage complet : [CAHIER D'ASSY.pdf](https://github.com/MinosUdeS/M
 
 ---
 
-### 7.5 Capot
+## 7.5 Capot
 
 [![Capot](images/assy/page-05.png)](images/assy/page-05.png)
 
@@ -64,7 +64,7 @@ Cahier d'assemblage complet : [CAHIER D'ASSY.pdf](https://github.com/MinosUdeS/M
 
 ---
 
-### 7.6 Assemblage final
+## 7.6 Assemblage final
 
 [![Assemblage final](images/assy/page-06.png)](images/assy/page-06.png)
 
@@ -72,7 +72,7 @@ Cahier d'assemblage complet : [CAHIER D'ASSY.pdf](https://github.com/MinosUdeS/M
 
 ---
 
-### Tests et vérifications
+## Tests et vérifications
 
 - [ ] Inspection visuelle : toutes les vis en place, aucune pièce desserrée
 - [ ] Mouvement libre sur toute la course : **À compléter**
