@@ -23,12 +23,6 @@ Ce document présente les composantes électriques intégrées au panneau de con
 | Switch Ethernet non géré | 6GK5008-0BA10-1AB2 | 1 |
 | IPC | Box IPC BX-21A | 1 |
 
-## Motorisation
-
-| Composante                    | Modèle                      | Quantité |
-|-------------------------------|-----------------------------|----------|
-| Moteur | AK60-6 V1.1 KV80 | 2 |
-
 ## Sécurité
 
 | Composante                    | Modèle                      | Quantité |
