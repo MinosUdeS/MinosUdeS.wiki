@@ -6,28 +6,6 @@
 > - Commander plus de quincaillerie que nécessaire puisque les petites pièces se perdent facilement.
 > 
 
-## Impression 3D
-
-
-
-| Désignation                        | Qté |
-| ---------------------------------- | --- |
-| [Bloc arrière droit](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/bloc-arriere-droit.stl)                 | 1   |
-| [Bloc arrière gauche](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/bloc-arriere-gauche.stl)                | 1   |
-| [Bloc avant droit](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/bloc-avant-droit.stl)                   | 1   |
-| [Bloc avant gauche](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/bloc-avant-gauche.stl)                  | 1   |
-| [Espaceur moteur](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/espaceur-moteur.stl)                    | 2   |
-| [Espaceur roulement](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/espaceur-roulement.stl)                 | 2   |
-| [Espaceur suspension](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/espaceur-suspension.stl)                | 2   |
-| [Interface droite](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/interface-droite.stl)                   | 1   |
-| [Interface gauche](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/interface-gauche.stl)                   | 1   |
-| [Interface RPLIDAR A2M12](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/interface-rplidar-a2m12.stl)            | 1   |
-| [Interface Intel D415](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/interface-intel-d415.stl)               | 1   |
-| [Poignée](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/poignee.stl)                            | 4   |
-| [Roue pneu](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/roue-pneu.stl)                          | 2   |
-| [Support à batterie Greenworks 24 V](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/support-batterie-greenworks.stl) | 1   |
-| [Fixateur de fil](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/M%C3%A9canique/stl/fixateur-de-fil.stl)                    | Selon le besoin |
-
 ##  Découpe laser et pliage
 Fournisseur : LaserAMP, TransMetal, etc.
 
