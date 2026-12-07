@@ -469,5 +469,3 @@ ros2 launch minos_bringup rviz.launch.py
 ```
 
 Adapter `robot.launch.py` à la simulation si nécessaire. Arrêter le système avec `Ctrl+C` dans le terminal du bringup, pas en fermant uniquement la fenêtre RViz.
-
-[Home](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
