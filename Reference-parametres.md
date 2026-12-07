@@ -4,7 +4,7 @@
 
 [Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-Fichiers de configuration actifs. Pour les valeurs effectives : `ros2 param dump /NOEUD`.
+Fichiers de configuration utilisés selon les composants lancés. Pour consulter les paramètres ROS effectifs d’un nœud : `ros2 param dump /NOEUD`. Les constantes Python et les fichiers lus directement par Xacro ou par un launch doivent être consultés séparément.
 
 | Fichier | Nœud(s) | Détails |
 |---|---|---|
@@ -31,7 +31,7 @@ Fichiers de configuration actifs. Pour les valeurs effectives : `ros2 param dump
 | verrou block_stop | `/block_stop` | 190 | 0 |
 | verrou block_autonome | `/block_autonome` | 85 | 0 |
 
-`use_stamped: False` : toutes les commandes sont des `geometry_msgs/Twist`.
+`use_stamped: False` : les commandes de vitesse du multiplexeur sont des `geometry_msgs/Twist`.
 
 ## EKF (`minos_localization/config/ekf.yaml`)
 
@@ -41,7 +41,7 @@ Fichiers de configuration actifs. Pour les valeurs effectives : `ros2 param dump
 | `two_d_mode`, `publish_tf`, `publish_acceleration` | `true` |
 | `map_frame` / `odom_frame` / `world_frame` / `base_link_frame` | `map` / `odom` / `odom` / `base_footprint` |
 | `odom0` | `/odom` : vx, vy |
-| `odom1` | `/icp_odom` : vx, vy, vyaw (sans producteur) |
+| `odom1` | `/icp_odom` : vx, vy, vyaw (aucun producteur dans les launches actuels) |
 | `imu0` | `/imu/data` : yaw, vyaw; `imu0_remove_gravitational_acceleration: true` |
 
 ## Manette (`minos_teleop/config/joystick.yaml`)
