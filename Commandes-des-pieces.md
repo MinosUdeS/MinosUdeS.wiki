@@ -7,7 +7,9 @@
 > 
 
 ##  Découpe laser et pliage
-Fournisseur : LaserAMP, TransMetal, etc.
+Fournisseurs utilisés durant la conception : 
+- [LaserAMP](https://laseramp.com/en/home/)
+- [TransMetal](https://www.transmetal.ca/?gad_source=1&gad_campaignid=21885993563&gbraid=0AAAAA-dwx_8f6JuecmtlopN_kUzzARY84&gclid=Cj0KCQiArNTYBhCTARIsAFDons-sMAVeQYjmZ8sVr64KkWYukmo7UkNvxXyxY0w-4WOQzj_a03n6paMaAmCPEALw_wcB)
 
 | Désignation                  | Qté |
 | ---------------------------- | --- |
