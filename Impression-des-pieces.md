@@ -1,8 +1,6 @@
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+# Impression des pièces
 
-## 5. Impression des pièces
-
-### Fichiers à imprimer
+## Fichiers à imprimer
 
 - Dossier des fichiers STL : [mecanique/stl](https://github.com/Boie0601/MinosUdeS/tree/main/mecanique/stl)
 - Projet OrcaSlicer (15 plateaux, pièces déjà orientées) : [minos-pieces-a-imprimer.3mf](https://github.com/Boie0601/MinosUdeS/blob/main/mecanique/stl/minos-pieces-a-imprimer.3mf)
@@ -11,7 +9,7 @@
 
 Le projet 3MF contient un seul exemplaire de chaque pièce : ajuste les quantités selon le tableau plus bas.
 
-### Réglages généraux
+## Réglages généraux
 
 Réglages du projet 3MF.
 
@@ -29,7 +27,7 @@ Réglages du projet 3MF.
 - PLA+ ou PETG (le projet 3MF est réglé pour du PLA+)
 - Couleur : libre
 
-### Liste des pièces imprimées
+## Liste des pièces imprimées
 
 | Photo | Pièce | Qté | Fichier | Supports | Notes |
 |---|---|---|---|---|---|
@@ -52,7 +50,7 @@ Réglages du projet 3MF.
 > [!IMPORTANT]
 > Respecte l'orientation montrée sur la photo : elle détermine la résistance de la pièce selon le sens des couches. Les STL ne sont pas tous déjà orientés ; le projet 3MF l'est.
 
-### Après l'impression
+## Après l'impression
 
 - Retirer les supports avec précaution (voir [Risques et dangers](Risques-et-dangers)).
 - Ébavurer les arêtes et les trous si nécessaire.
@@ -60,7 +58,7 @@ Réglages du projet 3MF.
   - **À compléter** : ajouter les outils de mesure ou les gabarits utilisés.
 - Étiqueter chaque pièce avec sa référence.
 
-### Contrôle de qualité
+## Contrôle de qualité
 
 - Pas de déformation (gauchissement) visible
 - Dimensions critiques vérifiées au pied à coulisse : **À compléter** (lesquelles)
