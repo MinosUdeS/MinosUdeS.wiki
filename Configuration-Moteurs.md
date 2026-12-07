@@ -10,7 +10,7 @@ Les moteurs CubeMars AK60-6 V1.1 KV80 sont commandés par le PLC de MINOS via le
 
 ```mermaid
 flowchart TD
-    B <-->|CAN bus| C[Moteur gauche - ID 1]
+    B[PLC] <-->|CAN bus| C[Moteur gauche - ID 1]
     B <-->|CAN bus| D[Moteur droit - ID 0]
 ```
 
