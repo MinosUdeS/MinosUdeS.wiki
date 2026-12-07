@@ -1,15 +1,13 @@
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
+# Commandes des pièces
 
-## 4. Commandes des pièces
-
-### Avant de commander
+## Avant de commander
 
 - Vérifier inventaire actuel
 - Commande un peu plus de quincaillerie que nécessaire : les petites pièces se perdent facilement.
 
 Quantités tirées du BOM Onshape (MINOS - AMR), pour un robot complet.
 
-### Impression 3D
+## Impression 3D
 
 - Voir [Impression des pièces](Impression-des-pieces)
 
@@ -31,7 +29,7 @@ Quantités tirées du BOM Onshape (MINOS - AMR), pour un robot complet.
 | Support à batterie Greenworks 24 V | 1   |
 | Fixateur de fil                    | Selon le besoin |
 
-### Découpe laser et pliage
+##  Découpe laser et pliage
 Fournisseur : LaserAMP, TransMetal, etc.
 
 | Désignation                  | Qté |
@@ -48,9 +46,9 @@ Fournisseur : LaserAMP, TransMetal, etc.
 | Structure de la susp. droite | 1   |
 | Structure de la susp. gauche | 1   |
 
-### Quincaillerie
+## Quincaillerie
 
-#### Composants
+### Composants
 
 | Désignation                | Qté | Fournisseurs                                                                                                                                                                                                                                                                                                 | Notes                                                                                                       |
 | -------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
@@ -61,7 +59,7 @@ Fournisseur : LaserAMP, TransMetal, etc.
 | Roulette Colson 1.02266.52 | 4   | Bercor · [Fastenal](https://www.fastenal.ca/product/Material%20Handling%2C%20Lifting%20and%20Rigging/Casters%20and%20Wheels/Plate%20Casters?query=caster%20wheel&Category%20Attributes.Bolt%20Hole%20Pattern=15%2F16%22%20x%202-1%2F8%22&categoryId=614904) · [McMaster](https://www.mcmaster.com/78155t41/) | 2,5 po de haut, motif de trous 15/16 po × 2-1/8 po                                                          |
 
 
-#### Boulonnerie
+### Boulonnerie
 
 | Désignation                            | Qté | Fournisseurs                                                                                                                                                                                                                                                                                                                                                                                                            |
 | -------------------------------------- | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
