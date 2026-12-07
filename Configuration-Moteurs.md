@@ -4,584 +4,302 @@
 
 [Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
 
-> Cette procédure concerne les moteurs CubeMars AK60-6 V1.1 KV80. Les identifiants CAN donnés en exemple, le mode, le débit, les unités et les commandes doivent être validés avec le firmware et le programme PLC réellement utilisés avant tout essai.
+## Architecture du système
 
-## Introduction
+Les moteurs CubeMars AK60-6 V1.1 KV80 sont commandés par le PLC de MINOS via le CAN bus. La configuration initiale s'effectue avec le logiciel CubeMars Upper Computer et un adaptateur R-Link.
 
-Le robot mobile autonome MINOS utilise des moteurs CubeMars AK60-6 V1.1 KV80. Ces actionneurs intègrent un moteur électrique sans balais, un réducteur mécanique, un encodeur ainsi qu'un contrôleur électronique permettant de commander le moteur.
+```mermaid
+flowchart TD
+    A[ROS 2] <-->|TCP/IP| B[PLC]
+    B <-->|CAN bus| C[Moteur gauche - ID 1]
+    B <-->|CAN bus| D[Moteur droit - ID 0]
+```
 
-L'intégration du contrôleur directement dans l'actionneur permet de réduire le nombre de composants électroniques externes nécessaires au fonctionnement du robot.
+## Matériel nécessaire
 
-La communication entre le système de contrôle principal de MINOS et les moteurs est réalisée à l'aide du protocole CAN bus.
+- Moteur CubeMars AK60-6 V1.1 KV80;
+- Adaptateur CubeMars R-Link et câbles USB et UART compatibles;
+- Alimentation DC compatible avec le moteur;
+- Ordinateur Windows et logiciel CubeMars Upper Computer;
+- Multimètre;
+- Interface CAN bus pour les essais, au besoin.
 
-Cette documentation présente les différentes étapes nécessaires à la mise en service d'un nouveau moteur, de sa première connexion à un ordinateur jusqu'à son intégration au réseau de communication CAN bus du robot.
-
-## Objectifs
-
-Cette procédure doit notamment permettre aux prochaines équipes de :
-
-- Configurer un nouveau moteur à la suite d'un remplacement;
-- Installer les logiciels nécessaires à la communication;
-- Comprendre les différents modes de fonctionnement du contrôleur;
-- Effectuer la calibration du moteur;
-- Configurer les paramètres de communication CAN bus;
-- Vérifier le fonctionnement du moteur avant son intégration;
-- Comprendre la structure des commandes envoyées au moteur;
-- Diagnostiquer les principaux problèmes de communication et de fonctionnement.
-
-## Présentation du moteur
-
-### Caractéristiques générales
-
-| Caractéristique | Description |
-| --- | --- |
-| Fabricant | CubeMars |
-| Modèle | AK60-6 |
-| Version | V1.1 |
-| Constante de vitesse du moteur | 80 tr/min/V |
-| Type de moteur | Brushless triphasé |
-| Rapport de réduction | 6:1 |
-| Contrôleur électronique | Intégré |
-| Retour de position | Encodeur intégré |
-| Communication opérationnelle | CAN bus |
-| Communication de configuration | UART |
-| Logiciel de configuration | CubeMars Upper Computer |
-| Modes de fonctionnement | Servo et MIT |
-
-Il est important de respecter la version du moteur lors du téléchargement des logiciels, des firmwares et des paramètres. Les différentes versions des moteurs CubeMars AK60-6 ne possèdent pas nécessairement les mêmes caractéristiques électriques ni les mêmes paramètres de communication.
-
-### Architecture du système
-
-Le moteur reçoit son alimentation électrique indépendamment des signaux de communication. Le contrôleur intégré reçoit les commandes provenant du système de contrôle et assure la gestion des courants dans les trois phases du moteur.
-
-L'encodeur intégré permet au contrôleur de connaître la position du moteur et de réaliser les différentes boucles d'asservissement.
-
-Le réseau CAN bus permet notamment de transmettre les consignes de mouvement et de récupérer les informations relatives à l'état du moteur.
-
-## Matériel nécessaire pour la configuration
-
-Afin de configurer un nouveau moteur, le matériel suivant est nécessaire :
-
-- Un moteur CubeMars AK60-6 V1.1 KV80;
-- Une alimentation électrique compatible avec les caractéristiques du moteur;
-- Un adaptateur CubeMars R-Link compatible;
-- Un câble USB;
-- Un câble de communication UART compatible avec le moteur;
-- Un ordinateur Windows;
-- Le logiciel CubeMars Upper Computer;
-- Une interface CAN bus pour effectuer les essais de communication;
-- Un multimètre pour vérifier les connexions électriques.
-
-Il est recommandé d'effectuer la configuration initiale du moteur indépendamment du reste du robot. Cette méthode facilite le diagnostic et évite qu'une mauvaise configuration affecte les autres composants de MINOS.
+Configurer un seul moteur à la fois, indépendamment du reste du robot.
 
 ## Installation des logiciels
 
-### Téléchargement
+Sur le [site officiel de CubeMars](https://www.cubemars.com/technical-support-and-software-download.html), sélectionner le modèle AK60-6 V1.1 KV80 et télécharger :
 
-Les logiciels nécessaires à la configuration sont disponibles sur le site officiel du fabricant CubeMars.
+- Le logiciel Upper Computer compatible;
+- Le pilote USB du R-Link;
+- Le manuel du contrôleur et du protocole CAN;
+- Le firmware compatible, uniquement si une mise à jour est nécessaire.
 
-[Centre de téléchargements CubeMars](https://www.cubemars.com/technical-support-and-software-download.html)
+### Installation du pilote USB
 
-Dans la section de téléchargement, sélectionner le modèle AK60-6 V1.1 KV80.
+1. Installer le pilote du R-Link.
+2. Brancher le R-Link à l'ordinateur.
+3. Ouvrir le gestionnaire de périphériques Windows.
+4. Dans `Ports (COM et LPT)`, identifier le port COM correspondant au R-Link.
 
-Les fichiers suivants doivent être récupérés :
-
-- Le logiciel Upper Computer compatible avec la version du moteur;
-- Le pilote de communication USB correspondant au R-Link;
-- Le manuel d'utilisation du moteur;
-- Le manuel du protocole de communication;
-- Le firmware correspondant au moteur, si nécessaire.
-
-Il est recommandé de conserver une copie de ces fichiers dans le dépôt GitHub de MINOS lorsque leur licence de distribution le permet. Cela permet de retrouver les versions utilisées même si le fabricant modifie son site Internet.
-
-### Installation du pilote de communication
-
-L'adaptateur R-Link permet d'établir une communication série entre le moteur et l'ordinateur.
-
-Après avoir installé le pilote correspondant, brancher l'adaptateur à l'ordinateur et ouvrir le gestionnaire de périphériques de Windows.
-
-Dans la section « Ports (COM et LPT) », un nouveau port de communication devrait apparaître.
-
-Noter le numéro du port COM, puisque celui-ci devra être sélectionné dans le logiciel de configuration.
-
-Si aucun port n'apparaît, vérifier le pilote, le câble USB et la connexion de l'adaptateur.
+Si plusieurs ports sont présents, débrancher et rebrancher l'adaptateur pour identifier celui qui apparaît.
 
 ## Première connexion au moteur
 
 ### Branchement électrique
 
-Avant d'effectuer les branchements, s'assurer que l'alimentation électrique est hors tension.
-
-Le moteur doit être alimenté conformément à ses spécifications électriques. Il est important de respecter la polarité de l'alimentation afin d'éviter d'endommager le contrôleur intégré.
-
-Effectuer les connexions suivantes :
-
-| Connexion | Fonction |
-| --- | --- |
-| VCC | Alimentation positive du moteur |
-| GND | Masse de l'alimentation |
-| UART TX | Transmission série |
-| UART RX | Réception série |
-| CAN H | Signal CAN High |
-| CAN L | Signal CAN Low |
-
-Le brochage physique des connecteurs doit être vérifié dans le manuel du moteur. Il ne faut pas se fier uniquement à la couleur des fils.
-
-Lors de la configuration initiale, le moteur communique avec l'ordinateur par l'intermédiaire du R-Link. Il n'est donc pas nécessaire de connecter immédiatement le moteur au réseau CAN bus de MINOS.
-
-### Schéma de connexion initiale
+> [!WARNING]
+> Effectuer les branchements hors tension. Respecter la tension, la polarité et le brochage indiqués dans le manuel. Fixer solidement le moteur et dégager son arbre de sortie avant tout essai.
 
 ```mermaid
 flowchart LR
-    PC[Ordinateur Windows] -->|USB| R[R-Link]
-    R -->|UART| M[Moteur AK60-6]
-    A[Alimentation compatible] --> M
+    A[Ordinateur Windows] -->|USB| B[R-Link]
+    B <-->|UART| C[Moteur AK60-6]
+    D[Alimentation DC] -->|VCC et GND| C
 ```
 
-*Architecture de connexion pour la configuration initiale du moteur.*
+1. Brancher le câble USB entre l'ordinateur et le R-Link.
+2. Brancher le câble UART entre le R-Link et le moteur (TX, RX et GND selon le brochage du fabricant).
+3. Brancher l'alimentation DC au moteur.
+4. Vérifier la polarité et les connexions.
+5. Mettre le moteur sous tension.
 
-### Connexion au logiciel Upper Computer
+Le réseau CAN de MINOS n'a pas besoin d'être connecté à cette étape.
 
-Une fois les branchements effectués :
+### Connexion avec Upper Computer
 
-1. Mettre le moteur sous tension.
-2. Lancer le logiciel CubeMars Upper Computer.
-3. Sélectionner le port COM correspondant au R-Link.
-4. Établir la communication avec le moteur.
-5. Vérifier que les données du moteur sont accessibles.
-6. Lire les paramètres actuellement enregistrés dans le contrôleur.
-7. Effectuer une sauvegarde des paramètres d'origine.
+1. Ouvrir Upper Computer.
+2. Sélectionner le port COM identifié précédemment.
+3. Établir la communication avec le moteur.
+4. Vérifier que les données du moteur sont accessibles.
+5. Lire les paramètres avec `Read Parameters`.
+6. Sauvegarder les paramètres d'origine avec `Export Settings`, si disponible.
 
-Il est fortement recommandé de conserver une copie de la configuration initiale avant d'effectuer toute modification. Cette sauvegarde permettra de restaurer les paramètres d'origine en cas de problème.
+### Configuration du mode de fonctionnement
 
-## Mise à jour du firmware
+MINOS utilise le **MIT Mode**.
 
-Le firmware correspond au programme exécuté directement par le contrôleur électronique du moteur. Il assure notamment la gestion des boucles de contrôle, la lecture de l'encodeur et l'interprétation des messages CAN bus.
+1. Désactiver le moteur.
+2. Accéder à l'onglet `Mode Switch`.
+3. Sélectionner `Enter MIT Mode`.
+4. Redémarrer le moteur si nécessaire.
+5. Rétablir la communication et vérifier que le MIT Mode est actif.
 
-Une mise à jour du firmware peut être nécessaire lorsqu'un moteur possède une version incompatible avec le programme de MINOS ou lorsqu'un problème de fonctionnement est identifié.
-
-Cependant, il n'est pas recommandé de mettre systématiquement à jour le firmware d'un moteur fonctionnel.
-
-Avant une mise à jour, vérifier :
-
-- Le modèle exact du moteur;
-- La version matérielle du contrôleur;
-- La constante KV du moteur;
-- La compatibilité du firmware;
-- La compatibilité avec le protocole CAN utilisé dans MINOS.
-
-L'alimentation et la communication USB ne doivent pas être interrompues pendant la mise à jour.
-
-Après la mise à jour, il est nécessaire de vérifier les paramètres du moteur et de procéder à sa calibration conformément aux instructions du fabricant.
-
-## Modes de fonctionnement du moteur
-
-Les moteurs CubeMars de la série AK disposent de deux principaux modes de fonctionnement : le Servo Mode et le MIT Mode.
-
-### Servo Mode
-
-Le Servo Mode permet de commander le moteur selon différentes stratégies de contrôle.
-
-Selon le firmware, il est notamment possible de contrôler :
-
-- Le courant;
-- Le couple;
-- La vitesse;
-- La position;
-- Le freinage;
-- Le rapport cyclique.
-
-Ce mode est particulièrement adapté aux applications nécessitant une commande conventionnelle du moteur, notamment pour contrôler la vitesse de rotation d'une roue.
-
-### MIT Mode
-
-Le MIT Mode permet de transmettre simultanément plusieurs paramètres de contrôle dans une même trame CAN bus.
-
-Les cinq paramètres principaux sont les suivants :
-
-| Paramètre | Description | Unité usuelle |
-| --- | --- | --- |
-| P | Position désirée | rad |
-| V | Vitesse désirée | rad/s |
-| Kp | Gain proportionnel de position | Nm/rad |
-| Kd | Gain associé à l'erreur de vitesse | Nm/(rad/s) |
-| T | Couple anticipatif | Nm |
-
-Le principe de fonctionnement peut être représenté par l'équation suivante :
-
-$$
-T_{\text{commande}}= K_p(P_d-P_m)+K_d(V_d-V_m)+T_{ff}
-$$
-
-Où :
-
-- $P_d$ représente la position désirée;
-- $P_m$ représente la position mesurée;
-- $V_d$ représente la vitesse désirée;
-- $V_m$ représente la vitesse mesurée;
-- $T_{ff}$ représente le couple anticipatif.
-
-Cette méthode permet notamment de réaliser un contrôle en position, en vitesse ou en couple selon les gains et les consignes transmis au moteur.
-
-Pour une application de contrôle en vitesse, le gain de position Kp peut être maintenu à zéro, tandis que le gain Kd permet de corriger l'erreur entre la vitesse désirée et la vitesse mesurée.
-
-### Sélection du mode de fonctionnement
-
-Dans le logiciel Upper Computer, accéder à la section de changement du mode de fonctionnement, généralement appelée « Mode Switch ».
-
-Sélectionner le mode correspondant au protocole implémenté dans le contrôleur de MINOS.
-
-Après avoir effectué le changement, redémarrer le moteur si nécessaire et vérifier que le mode sélectionné a été conservé.
-
-> [!WARNING]
-> les protocoles CAN bus du Servo Mode et du MIT Mode sont différents. Il est donc essentiel d'utiliser le même mode que celui prévu dans le programme du robot.
+Les intitulés des commandes peuvent varier selon la version d'Upper Computer et du firmware.
 
 ## Calibration du moteur
 
-### Principe de la calibration
+Un moteur neuf peut déjà être calibré en usine. Effectuer une nouvelle calibration si nécessaire, notamment après un remplacement du contrôleur ou lorsque le fabricant l'exige après une mise à jour du firmware.
 
-La calibration permet au contrôleur électronique de déterminer les paramètres nécessaires au fonctionnement du moteur, notamment la relation entre la position mesurée par l'encodeur et la position électrique du rotor.
+> [!WARNING]
+> Le moteur peut tourner automatiquement pendant la calibration. Fixer son boîtier, retirer les charges mécaniques si possible et s'assurer que l'arbre peut tourner librement. Garder une coupure d'alimentation accessible.
 
-Une mauvaise calibration peut entraîner :
+1. Accéder à l'onglet `MIT Control`.
+2. Ouvrir la fenêtre `DEBUG`.
+3. Entrer et envoyer la commande suivante :
 
-- Des vibrations;
-- Une rotation irrégulière;
-- Une consommation excessive de courant;
-- Une perte de couple;
-- Une surchauffe;
-- Une incapacité à contrôler correctement le moteur.
+   ```text
+   calibrate
+   ```
 
-Une nouvelle calibration est notamment nécessaire après une mise à jour du firmware, un remplacement du contrôleur ou une modification du branchement des phases.
-
-Un moteur neuf déjà calibré en usine ne nécessite pas nécessairement une nouvelle calibration.
-
-### Préparation
-
-Avant de procéder à la calibration :
-
-1. Immobiliser correctement le boîtier du moteur.
-2. S'assurer que l'arbre peut tourner librement.
-3. Retirer les charges mécaniques lorsque possible.
-4. Vérifier que l'alimentation est stable.
-5. Vérifier la communication avec le logiciel Upper Computer.
-6. S'assurer qu'aucun obstacle ne peut entrer en contact avec les composants mobiles.
-
-### Calibration en MIT Mode
-
-Dans les versions compatibles du logiciel Upper Computer :
-
-1. Accéder à la section « MIT Control ».
-2. Ouvrir la fenêtre « DEBUG ».
-3. Entrer la commande `calibrate`.
 4. Laisser le moteur effectuer sa séquence de calibration.
-5. Attendre la confirmation de la calibration.
-6. Attendre le redémarrage du contrôleur, si celui-ci est effectué automatiquement.
-7. Vérifier que le moteur fonctionne normalement.
+5. Attendre la confirmation du logiciel et le redémarrage éventuel du contrôleur.
+6. Rétablir la connexion et vérifier les données du moteur.
 
-### Calibration en Servo Mode
-
-La calibration en Servo Mode s'effectue généralement dans les paramètres du moteur.
-
-Elle comprend la mesure des paramètres électriques du moteur, la mise à jour de ces paramètres et l'identification du décalage électrique de l'encodeur.
-
-Les intitulés des boutons peuvent varier selon la version du logiciel. Il est donc nécessaire de suivre la procédure correspondant au manuel du contrôleur installé.
-
-### Différence entre la calibration et la position zéro
-
-Il est important de différencier la calibration électrique du moteur et la définition de sa position mécanique zéro.
-
-La calibration électrique permet au contrôleur de commander correctement le moteur.
-
-La définition de la position zéro permet plutôt de déterminer une référence mécanique à partir de laquelle les positions seront mesurées.
-
-Ces deux opérations sont indépendantes et ne doivent pas être confondues.
+La calibration électrique ne doit pas être confondue avec la définition de la position mécanique zéro (`Set Origin`).
 
 ## Configuration de la communication CAN bus
 
-### Principe du CAN bus
+### Identifiants CAN
 
-Le CAN bus est un protocole de communication permettant à plusieurs appareils électroniques de communiquer sur un même réseau.
+| Moteur | CAN ID | Hexadécimal |
+| --- | ---: | --- |
+| Gauche | 1 | `0x01` |
+| Droit | 0 | `0x00` |
 
-Il utilise principalement deux conducteurs :
+1. Connecter un seul moteur à Upper Computer.
+2. Lire les paramètres actuels.
+3. Localiser le paramètre `CAN ID` ou `Motor ID` dans les paramètres de communication.
+4. Entrer l'identifiant correspondant au côté du moteur.
+5. Enregistrer les paramètres (`Write Parameters` ou commande équivalente selon le firmware).
+6. Redémarrer le moteur et relire les paramètres pour confirmer la sauvegarde.
+7. Répéter la procédure pour l'autre moteur.
 
-- CAN High (CAN H);
-- CAN Low (CAN L).
+### Débit CAN
 
-La transmission différentielle améliore la résistance aux perturbations électromagnétiques, ce qui est particulièrement important dans un environnement comprenant des moteurs électriques et des circuits de puissance.
-
-Dans MINOS, ce réseau permet au contrôleur de transmettre les commandes aux moteurs et de récupérer leurs informations de fonctionnement.
-
-### Configuration des identifiants CAN
-
-Chaque moteur connecté au réseau doit posséder un identifiant unique.
-
-Cet identifiant permet au contrôleur de déterminer à quel moteur une commande est destinée et de reconnaître l'origine des données reçues.
-
-Par exemple :
-
-| Composant | Exemple de CAN ID |
+| Paramètre | Configuration MINOS |
 | --- | --- |
-| Moteur gauche | 1 |
-| Moteur droit | 2 |
+| Mode | MIT Mode |
+| Débit CAN | 1 Mbit/s (1 000 kbit/s) |
+| CAN ID gauche | 1 |
+| CAN ID droit | 0 |
 
-Ces valeurs sont fournies à titre d'exemple. Les identifiants réellement utilisés doivent correspondre à ceux configurés dans le programme du contrôleur de MINOS.
-
-Il est recommandé d'effectuer la configuration des identifiants un moteur à la fois afin d'éviter les conflits sur le réseau.
-
-### Configuration du débit de communication
-
-Le débit CAN doit être identique pour l'ensemble des composants connectés au réseau.
-
-Le fabricant recommande généralement un débit de 1 Mbps pour le MIT Mode.
-
-| Paramètre | Configuration |
-| --- | --- |
-| Débit CAN en MIT Mode | 1 000 kbit/s |
-| Identifiant CAN | Unique pour chaque moteur |
-| Type de trame en MIT Mode | Standard, 11 bits |
-| Longueur de données en MIT Mode | 8 octets |
-| Mode de fonctionnement | Selon le programme de MINOS |
-| Timeout de communication | Selon les exigences du système |
-
-Après avoir configuré les paramètres, les enregistrer dans la mémoire du contrôleur. Effectuer ensuite un redémarrage et relire les paramètres afin de vérifier qu'ils ont été conservés.
+Tous les appareils du réseau doivent utiliser le même débit. Si le firmware permet de modifier ce paramètre, enregistrer la valeur et vérifier sa conservation après redémarrage.
 
 ### Résistances de terminaison
 
-Le réseau CAN bus doit comporter deux résistances de terminaison de 120 ohms, situées aux deux extrémités physiques du réseau.
+Installer une résistance de 120 Ω à chacune des deux extrémités physiques du réseau CAN. Utiliser une paire torsadée pour CAN H et CAN L.
 
-```text
-120 Ω                                      120 Ω
-  │                                          │
-  ├──── CAN H / CAN L ──────┬────────────────┤
-  │                        │                │
- PLC                   Moteur gauche    Moteur droit
-```
-
-*Exemple de topologie d'un réseau CAN comportant deux moteurs.*
-
-Lorsque le réseau est complètement hors tension, il est possible de mesurer la résistance entre CAN H et CAN L à l'aide d'un multimètre.
-
-Les deux résistances de terminaison étant en parallèle, la résistance équivalente est :
-
-$$
-R_{\text{eq}}=\frac{120\times120}{120+120}=60\ \Omega
-$$
-
-| Résistance mesurée | Interprétation possible |
-| --- | --- |
-| Environ 60 Ω | Deux terminaisons présentes |
-| Environ 120 Ω | Une seule terminaison présente |
-| Environ 40 Ω | Trois terminaisons présentes |
-| Près de 0 Ω | Court-circuit possible |
-| Résistance très élevée | Terminaisons absentes ou circuit ouvert |
-
-Il est également recommandé d'utiliser une paire torsadée pour les signaux CAN H et CAN L et d'éviter les longues dérivations sur le réseau.
+Mesurer la résistance entre CAN H et CAN L lorsque le réseau est entièrement hors tension : elle doit être d'environ 60 Ω. Une mesure de 120 Ω indique généralement une terminaison manquante, tandis qu'une mesure proche de 0 Ω peut indiquer un court-circuit.
 
 ## Structure des commandes CAN en MIT Mode
 
-### Activation du moteur
+Le format ci-dessous correspond au protocole MIT historique CubeMars. Vérifier sa compatibilité exacte avec le firmware installé et le programme du PLC avant d'envoyer des commandes. Ce format utilise des trames CAN standard de 11 bits avec 8 octets de données pour les commandes de mouvement.
 
-Avant de transmettre des commandes de mouvement, le moteur doit être activé.
-
-Dans les versions du protocole MIT utilisant les commandes historiques CubeMars, les trames spéciales sont les suivantes :
+### Commandes spéciales
 
 | Fonction | Données hexadécimales |
 | --- | --- |
-| Activation | FF FF FF FF FF FF FF FC |
-| Désactivation | FF FF FF FF FF FF FF FD |
-| Définition de la position zéro | FF FF FF FF FF FF FF FE |
+| Activation | `FF FF FF FF FF FF FF FC` |
+| Désactivation | `FF FF FF FF FF FF FF FD` |
+| Définition de la position zéro | `FF FF FF FF FF FF FF FE` |
 
-La compatibilité de ces commandes doit être vérifiée dans le manuel associé au firmware installé avant leur utilisation.
+L'identifiant de la trame correspond au moteur ciblé pour ce format historique.
 
-### Encodage des commandes de mouvement
+### Commandes de mouvement
 
-Une trame CAN classique contient un maximum de huit octets de données. Les cinq paramètres du MIT Mode doivent donc être convertis et regroupés dans un espace de 64 bits.
+| Paramètre | Description | Unité usuelle | Taille |
+| --- | --- | --- | ---: |
+| P | Position désirée | rad | 16 bits |
+| V | Vitesse désirée | rad/s | 12 bits |
+| Kp | Gain de position | Nm/rad | 12 bits |
+| Kd | Gain de vitesse | Nm/(rad/s) | 12 bits |
+| T | Couple anticipatif | Nm | 12 bits |
+| **Total** | | | **64 bits** |
 
-Le format MIT couramment utilisé répartit ces données de la manière suivante :
-
-| Paramètre | Nombre de bits |
-| --- | --- |
-| Position | 16 |
-| Vitesse | 12 |
-| Kp | 12 |
-| Kd | 12 |
-| Couple | 12 |
-| Total | 64 |
-
-Les valeurs physiques doivent être converties en nombres entiers non signés avant d'être intégrées dans la trame CAN.
-
-La conversion linéaire peut être représentée par l'équation suivante :
-
-$$
-X_{\text{int}}= \frac{X-X_{\min}}{X_{\max}-X_{\min}} (2^n-1)
-$$
-
-Où :
-
-- $X$ est la valeur physique à transmettre;
-- $X_{\min}$ est la valeur minimale autorisée;
-- $X_{\max}$ est la valeur maximale autorisée;
-- $n$ est le nombre de bits disponibles.
-
-La valeur doit être limitée à sa plage admissible avant la conversion.
-
-Les plages de conversion doivent correspondre exactement au modèle AK60-6 V1.1 KV80 et au firmware installé. Une mauvaise plage de conversion pourrait entraîner l'exécution d'une commande différente de celle demandée.
-
-### Retour d'information du moteur
-
-Le moteur peut transmettre différentes informations au contrôleur, notamment :
-
-- Son identifiant;
-- Sa position mesurée;
-- Sa vitesse mesurée;
-- Son courant ou son couple estimé;
-- Sa température;
-- Ses codes d'erreur, selon le firmware.
-
-Ces informations permettent au système de contrôle de vérifier l'état des moteurs et de détecter les anomalies.
-
-## Intégration des moteurs dans MINOS
-
-### Architecture de commande
-
-Selon la documentation logicielle de MINOS, la communication entre ROS 2 et le contrôleur logique programmable (PLC) est effectuée par TCP.
-
-Le PLC constitue donc l'interface entre les commandes provenant du système de navigation et la commande matérielle des moteurs.
-
-```mermaid
-flowchart LR
-    ROS[ROS 2] -->|TCP| PLC[PLC]
-    PLC -->|CAN bus| G[Moteur gauche]
-    PLC -->|CAN bus| D[Moteur droit]
+```text
+Bit 63                                              Bit 0
++------------+---------+---------+---------+---------+
+| Position   | Vitesse | Kp      | Kd      | Couple  |
+| 16 bits    | 12 bits | 12 bits | 12 bits | 12 bits |
++------------+---------+---------+---------+---------+
 ```
 
-*Architecture générale de commande des moteurs de MINOS.*
+Les valeurs physiques sont encodées en entiers non signés selon les plages définies par le firmware du moteur. Respecter ces plages et les conventions du PLC.
 
-### Paramètres mécaniques de MINOS
+Pour une commande en vitesse, maintenir Kp à zéro, utiliser un gain Kd approprié et maintenir le couple anticipatif à zéro si celui-ci n'est pas requis.
 
-Les paramètres suivants sont indiqués dans la documentation du package minos_hardware du projet :
+### Retour d'information
 
-| Paramètre | Valeur |
+Selon le firmware, le moteur renvoie notamment sa position, sa vitesse, son courant ou couple estimé ainsi que des informations de température et d'erreur.
+
+## Premier essai du moteur
+
+### Validation avec Upper Computer
+
+1. Accéder à `MIT Control` et sélectionner l'identifiant du moteur.
+2. Initialiser les consignes et les gains à zéro.
+3. Activer le moteur avec `RUN`.
+4. Maintenir Kp et le couple anticipatif à zéro.
+5. Appliquer une faible consigne de vitesse et un faible gain Kd compatible avec les réglages validés.
+6. Envoyer la commande et vérifier le sens de rotation et la vitesse mesurée.
+7. Ramener la consigne à zéro et désactiver le moteur avec `EXIT`.
+8. Répéter l'essai dans le sens opposé.
+
+Le moteur doit tourner sans vibrations, bruit anormal ni surchauffe. En cas d'anomalie, arrêter l'essai avant de poursuivre.
+
+### Validation avec le PLC
+
+1. Couper l'alimentation, débrancher le R-Link et connecter les moteurs au réseau CAN de MINOS.
+2. Soulever et sécuriser le robot afin que les roues puissent tourner librement.
+3. Mettre le robot sous tension et démarrer le PLC.
+4. Vérifier la réception des données des deux moteurs (gauche : ID 1; droit : ID 0).
+5. Envoyer de faibles commandes de déplacement avant, arrière et de rotation.
+6. Vérifier le sens de rotation des roues et le retour à l'arrêt.
+7. Vérifier l'arrêt d'urgence et le comportement en cas de perte de communication, selon la stratégie de sécurité du robot.
+
+La désactivation du couple ne constitue pas nécessairement un freinage mécanique.
+
+## Mise à jour du firmware (si nécessaire)
+
+Ne pas mettre systématiquement à jour un moteur fonctionnel.
+
+1. Télécharger le firmware correspondant exactement au modèle AK60-6 V1.1 KV80 et à la version du contrôleur.
+2. Sauvegarder les paramètres actuels.
+3. Dans `Mode Switch`, sélectionner le fichier `.bin` compatible.
+4. Activer le `Bootloader` et lancer le transfert selon la procédure du fabricant.
+5. Attendre la fin du transfert avant de redémarrer.
+6. Vérifier le mode MIT, les paramètres CAN et la calibration.
+
+> [!WARNING]
+> Ne jamais couper l'alimentation ou débrancher le R-Link pendant le transfert du firmware.
+
+## Troubleshooting
+
+### Le R-Link ou le moteur n'est pas détecté
+
+| Cause possible | Solution |
 | --- | --- |
-| Distance entre les roues | 0,334 m |
-| Rayon des roues | 0,04931 m |
-| Diamètre des roues | 0,09862 m |
-| Rapport de réduction | 6:1 |
-| Nombre de paires de pôles | 14 |
-| Direction du moteur gauche | −1 |
-| Direction du moteur droit | +1 |
-| Limite maximale de vitesse linéaire configurée | 0,5 m/s |
+| Pilote USB absent | Installer ou réinstaller le pilote |
+| Câble USB de recharge uniquement | Utiliser un câble permettant le transfert de données |
+| Mauvais port COM | Vérifier le gestionnaire de périphériques Windows |
+| Port COM déjà utilisé | Fermer les autres logiciels utilisant ce port |
+| Moteur non alimenté | Vérifier la tension au connecteur |
+| Mauvais branchement UART | Vérifier TX, RX et GND selon le manuel |
+| Logiciel incompatible | Vérifier la version d'Upper Computer |
+| Contrôleur en Bootloader | Vérifier l'état du firmware |
 
-Source : [Package minos_hardware](Package-minos_hardware).
+### La calibration ne fonctionne pas
 
-### Conversion de la vitesse du robot en vitesse des moteurs
-
-MINOS utilise une architecture de déplacement différentielle. La direction et la vitesse du robot sont déterminées par la vitesse relative de ses deux roues motrices.
-
-Les vitesses angulaires des roues peuvent être calculées à l'aide des équations suivantes :
-
-$$
-\omega_g=\frac{v-\frac{L}{2}\Omega}{r}
-$$
-
-$$
-\omega_d=\frac{v+\frac{L}{2}\Omega}{r}
-$$
-
-Où :
-
-- $v$ est la vitesse linéaire désirée du robot en m/s;
-- $\Omega$ est la vitesse angulaire désirée du robot en rad/s;
-- $L$ est la distance entre les roues;
-- $r$ est le rayon des roues;
-- $\omega_g$ est la vitesse angulaire de la roue gauche;
-- $\omega_d$ est la vitesse angulaire de la roue droite.
-
-Par exemple, pour une vitesse linéaire de 0,5 m/s en ligne droite :
-
-$$
-\omega=\frac{0,5}{0,04931} =10,14\ \text{rad/s}
-$$
-
-Ce qui correspond à une vitesse de rotation des roues de :
-
-$$
-N=\frac{10,14\times60}{2\pi} =96,8\ \text{tr/min}
-$$
-
-Avec un rapport de réduction de 6:1, le rotor du moteur tourne alors à environ 581 tr/min.
-
-Il est essentiel de vérifier si la vitesse demandée par le protocole CAN correspond à la vitesse du rotor, à la vitesse de sortie du réducteur ou à une vitesse électrique avant d'appliquer les facteurs de conversion.
-
-### Sens de rotation des moteurs
-
-Puisque les deux moteurs sont installés de manière opposée sur MINOS, leurs sens de rotation doivent être pris en considération.
-
-Une commande de déplacement vers l'avant doit entraîner une rotation permettant aux deux roues de propulser le robot dans la même direction.
-
-Si le robot tourne sur lui-même lorsqu'une commande de déplacement rectiligne est envoyée, il est possible que le sens de rotation d'un moteur soit incorrect.
-
-La correction doit être effectuée conformément aux conventions utilisées dans les programmes de MINOS.
-
-## Validation du fonctionnement
-
-Avant de remettre le robot en service, plusieurs vérifications doivent être effectuées.
-
-### Validation individuelle
-
-Tester chaque moteur séparément.
-
-- Vérifier la communication avec le moteur.
-- Vérifier son identifiant CAN.
-- Envoyer une commande d'activation compatible.
-- Appliquer une faible consigne de vitesse.
-- Vérifier le sens de rotation.
-- Vérifier la vitesse mesurée.
-- Ramener la consigne à zéro.
-- Vérifier la désactivation du moteur.
-
-### Validation des deux moteurs
-
-Une fois les essais individuels terminés, connecter les deux moteurs au réseau CAN.
-
-Immobiliser le châssis sur un support approprié afin que les roues puissent tourner librement.
-
-Effectuer les essais suivants :
-
-| Essai | Résultat attendu |
+| Cause possible | Solution |
 | --- | --- |
-| Commande d'arrêt | Les deux roues sont immobiles |
-| Déplacement avant | Les roues propulsent le robot vers l'avant |
-| Déplacement arrière | Les roues propulsent le robot vers l'arrière |
-| Rotation sur place | Les roues propulsent le robot en directions opposées |
-| Désactivation | Suppression des commandes actives selon le mode |
-| Perte de communication | Transition vers un état sécuritaire défini |
-| Arrêt d'urgence | Fonctionnement conforme à la stratégie de sécurité |
+| Mauvais mode | Vérifier que le MIT Mode est actif |
+| Arbre bloqué | Retirer les contraintes mécaniques |
+| Alimentation instable | Vérifier la tension pendant la calibration |
+| Firmware incompatible | Vérifier le modèle KV80 et la version matérielle |
+| Encodeur ou paramètres incorrects | Vérifier les données de position et les paramètres compatibles |
 
-La désactivation du couple moteur ne constitue pas nécessairement un freinage mécanique. Le comportement du robot lors d'un arrêt doit être validé séparément.
+### Le moteur fonctionne avec Upper Computer, mais pas avec le PLC
 
-## Résolution des problèmes
+| Cause possible | Solution |
+| --- | --- |
+| Mauvais CAN ID | Vérifier gauche = 1 et droit = 0 |
+| Mauvais débit | Vérifier 1 Mbit/s sur tous les appareils |
+| CAN H et CAN L inversés | Vérifier le câblage |
+| Mauvaise terminaison | Mesurer environ 60 Ω hors tension |
+| Mauvais mode | Vérifier le MIT Mode |
+| Mauvais format de trame | Vérifier le firmware et le protocole du PLC |
+| Commande d'activation absente | Vérifier la séquence de démarrage |
+| Masse de référence absente | Vérifier le raccordement selon le schéma électrique |
+| Timeout | Vérifier la fréquence d'envoi des commandes et les protections |
 
-| Problème | Cause possible | Solution |
-| --- | --- | --- |
-| Moteur non détecté par l'ordinateur | Pilote USB absent | Vérifier l'installation du pilote |
-| Port COM absent | Câble ou R-Link défectueux | Vérifier les connexions USB |
-| Aucune communication CAN | Mauvais débit | Vérifier le débit de tous les appareils |
-| Aucune réponse du moteur | Identifiant incorrect | Relire le CAN ID |
-| Moteur alimenté, mais immobile | Moteur non activé | Vérifier la procédure d'activation |
-| Moteur qui vibre | Calibration ou paramètres incorrects | Vérifier la configuration |
-| Vitesse différente de la consigne | Mauvaise conversion des unités | Vérifier les facteurs de conversion |
-| Communication intermittente | Mauvaise terminaison | Vérifier la résistance du réseau |
-| Deux moteurs réagissent ensemble | Identifiants identiques | Attribuer des identifiants uniques |
-| Robot qui tourne au lieu d'avancer | Mauvais sens de rotation | Vérifier les conventions de signe |
-| Surchauffe | Surcharge ou gains trop élevés | Arrêter et vérifier les paramètres |
-| Paramètres perdus au redémarrage | Configuration non sauvegardée | Enregistrer les paramètres |
+### Le moteur reçoit les commandes, mais ne tourne pas
+
+| Cause possible | Solution |
+| --- | --- |
+| Moteur désactivé | Vérifier la commande d'activation |
+| Consigne nulle ou gain Kd nul | Vérifier les paramètres de commande en vitesse |
+| Mauvaise conversion des unités | Vérifier l'encodage et les unités du firmware |
+| Protection active | Consulter les codes d'erreur |
+| Blocage mécanique | Vérifier la transmission hors tension |
+
+### Autres problèmes
+
+| Problème | Solution |
+| --- | --- |
+| Les deux moteurs réagissent ensemble | Vérifier que les identifiants sont distincts : gauche 1, droit 0 |
+| Le robot tourne sur lui-même au lieu d'avancer | Vérifier les identifiants, les sens de rotation et les conventions de signe du PLC et de `minos_hardware` |
+| Paramètres perdus après redémarrage | Enregistrer les paramètres, redémarrer et les relire |
+| Communication intermittente | Vérifier les terminaisons, les connecteurs et le câblage CAN |
+| Vibrations ou surchauffe | Arrêter immédiatement et vérifier la calibration, les gains, les limites de courant, l'alimentation et la mécanique |
+
+## Checklist de validation
+
+- [ ] Le moteur est détecté par Upper Computer.
+- [ ] Les paramètres d'origine sont sauvegardés.
+- [ ] Le MIT Mode est actif.
+- [ ] La calibration est valide.
+- [ ] Le moteur gauche possède le CAN ID 1.
+- [ ] Le moteur droit possède le CAN ID 0.
+- [ ] Le débit CAN est de 1 Mbit/s.
+- [ ] Les paramètres sont conservés après redémarrage.
+- [ ] La résistance du réseau CAN est d'environ 60 Ω hors tension.
+- [ ] Les moteurs tournent correctement dans les deux directions.
+- [ ] La communication avec le PLC fonctionne.
+- [ ] L'arrêt d'urgence et la perte de communication ont été validés.
 
 ## Documentation de référence
 
-- [CubeMars – Logiciels et téléchargements](https://www.cubemars.com/technical-support-and-software-download.html)
-- Manuel du contrôleur AK60-6 V1.1 KV80
-- CubeMars – Tutoriel de configuration en MIT Mode
-- [MINOS – Dépôt GitHub](https://github.com/MinosUdeS/MinosUdeS)
-- [MINOS – Package minos_hardware](Package-minos_hardware)
-
+- [CubeMars — Logiciels et téléchargements](https://www.cubemars.com/technical-support-and-software-download.html)
+- [CubeMars — Configuration en MIT Mode](https://www.cubemars.com/setup-cubemars-ak60-6-kv80-for-mit-mode.html)
+- [MINOS — Dépôt GitHub](https://github.com/MinosUdeS/MinosUdeS)
