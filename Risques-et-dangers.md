@@ -1,5 +1,5 @@
 > [!WARNING]
-> Lis cette page avant de commencer. Elle s'applique à toutes les étapes du wiki.
+> Lire cette page avant de commencer. Elle s'applique à toutes les étapes du wiki.
 
 # Risques et dangers
 
