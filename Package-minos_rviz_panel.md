@@ -34,3 +34,9 @@ Couleurs : Start bleu, Autonome vert, Manuel violet, Stop orange, urgence rouge.
 `src/minos_panel.cpp`, `include/minos_rviz_panel/minos_panel.hpp`, `plugins.xml`. Dépendances : `rclcpp`, `rviz_common`, `pluginlib`, `std_msgs`, `minos_interfaces`, Qt 5.
 
 Si le panneau n’apparaît pas : recompiler le package et sourcer `~/Minos/install/setup.bash` dans le terminal qui lance RViz.
+<br>
+
+---
+<br>
+
+← Page précédente - [minos_rtabmap](Package-minos_rtabmap) | Page suivante - [minos_teleop](Package-minos_teleop) →
