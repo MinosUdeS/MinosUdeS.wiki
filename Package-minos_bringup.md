@@ -68,3 +68,9 @@ ros2 launch minos_bringup sim.launch.py world:=box_large                        
 ## Dépendances
 
 `minos_description`, `minos_localization`, `minos_navigation`, `minos_teleop`, `minos_rtabmap`, `minos_hardware`, `rviz2`, `twist_mux`, `rtabmap_util`.
+<br>
+
+---
+<br>
+
+← Page précédente - [tm_imu](Package-tm_imu) | Page suivante - [minos_demos](Package-minos_demos) →
