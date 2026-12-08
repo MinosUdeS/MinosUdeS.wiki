@@ -46,3 +46,9 @@ ros2 topic echo /imu/data --once
 ros2 topic hz /imu/data
 ros2 run tf2_ros tf2_echo base_footprint imu_link
 ```
+<br>
+
+---
+<br>
+
+Page suivante - [minos_bringup](Package-minos_bringup) →
