@@ -42,3 +42,9 @@ Modèle du robot (Xacro), poses des capteurs, mondes Gazebo et pont ROS–Gazebo
 ros2 launch minos_description display.launch.py --show-args
 ros2 topic echo /robot_description --once | head
 ```
+<br>
+
+---
+<br>
+
+← Page précédente - [minos_demos](Package-minos_demos) | Page suivante - [minos_hardware](Package-minos_hardware) →
