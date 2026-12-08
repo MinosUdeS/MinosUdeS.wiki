@@ -52,3 +52,9 @@ Sorties : `/map`, TF `map → odom`, base `.db`.
 | Grille | cellule 0,05 m, portée 5 m, sol < 0,05 m, obstacles < 0,5 m |
 
 Liste complète : `rtabmap-console --params`.
+<br>
+
+---
+<br>
+
+← Page précédente - [minos_navigation](Package-minos_navigation) | Page suivante - [minos_rviz_panel](Package-minos_rviz_panel) →
