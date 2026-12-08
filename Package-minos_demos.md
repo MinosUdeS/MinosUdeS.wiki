@@ -35,3 +35,9 @@ Démonstration aller-retour entre deux points avec Nav2, coordonnée avec un bra
 ## Dépendances
 
 `nav2_msgs`, `tf2_ros_py`, `ur_dashboard_msgs`, `ur_robot_driver`, `ur_rtde_publisher` (sous-module `src/RTDE_ROS2_Publisher`, voir [Installation](Installation-Minos)).
+<br>
+
+---
+<br>
+
+← Page précédente - [minos_bringup](Package-minos_bringup) | Page suivante - [minos_description](Package-minos_description) →
