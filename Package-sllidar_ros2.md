@@ -38,3 +38,9 @@ Ne pas lancer en même temps que le bringup (`lidar:=false` pour le tester seul)
 Le package contient les launchs constructeur des autres modèles (A1, A2M7, A2M8, A3, C1, S1, S1 TCP, S2, S2E, S3, T1) et leurs variantes `view_*` qui ouvrent RViz. Ils ne sont pas utilisés par Minos.
 
 Règles udev du constructeur : `scripts/create_udev_rules.sh` (crée `/dev/rplidar`).
+<br>
+
+---
+<br>
+
+← Page précédente - [realsense_d415](Package-realsense_d415) | Page suivante - [PLC TIA Portal V20 Programme](PLC-programme) →
