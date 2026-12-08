@@ -50,3 +50,9 @@ ros2 interface show minos_interfaces/msg/StateInfo
 | `KIND_CANCELLED` | 3 | Demande en attente annulée (Stop, urgence, délai, annulation) |
 
 Une modification d’un `.msg` demande de recompiler tous les packages dépendants (`minos_hardware`, `minos_rviz_panel`) sur toutes les machines.
+<br>
+
+---
+<br>
+
+← Page précédente - [minos_hardware](Package-minos_hardware) | Page suivante - [minos_localization](Package-minos_localization) →
