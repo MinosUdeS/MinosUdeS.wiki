@@ -48,3 +48,9 @@ Une fois le bringup lancé, ouvrir un deuxième terminal où l’environnement R
    ```bash
    ros2 run tf2_ros tf2_echo odom base_footprint
    ```
+<br>
+
+---
+<br>
+
+← Page précédente - [minos_interfaces](Package-minos_interfaces) | Page suivante - [minos_navigation](Package-minos_navigation) →
