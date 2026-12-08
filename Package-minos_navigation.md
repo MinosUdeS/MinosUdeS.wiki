@@ -41,3 +41,9 @@ Pour consulter les arguments de `navigation.launch.py` et leurs valeurs par déf
 ```bash
 ros2 launch minos_navigation navigation.launch.py --show-args
 ```
+<br>
+
+---
+<br>
+
+← Page précédente - [minos_localization](Package-minos_localization) | Page suivante - [minos_rtabmap](Package-minos_rtabmap) →
