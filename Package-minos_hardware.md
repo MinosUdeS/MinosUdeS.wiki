@@ -41,3 +41,9 @@ ros2 pkg executables minos_hardware
 ros2 topic echo /plc_state --once --qos-durability transient_local
 ros2 topic echo /robot_state
 ```
+<br>
+
+---
+<br>
+
+← Page précédente - [minos_description](Package-minos_description) | Page suivante - [minos_interfaces](Package-minos_interfaces) →
