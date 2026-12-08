@@ -12,7 +12,8 @@ Le dossier `src/imu` installe le package **`tm_imu`** et l’exécutable C++ `tr
 ros2 launch tm_imu imu.launch.py
 ```
 
-Le launch nomme le nœud `/tm_imu`, remappe `/imu_data` → `/imu/data` et `/tf` → `/tf_unused`.
+Le launch nomme le nœud `/tm_imu`, remappe `/imu_data` → `/imu/data` et `/tf` → `/tf_unused` (la pose de l'imu provient du fichier de config [`sensors_pose.yaml`](../../blob/main/src/minos_description/config/sensors_pose.yaml).
+
 
 | Paramètre (`src/imu/config/params.yaml`) | Valeur |
 |---|---|
@@ -37,7 +38,6 @@ Le launch nomme le nœud `/tm_imu`, remappe `/imu_data` → `/imu/data` et `/tf`
 | `/imu_data_rpy` | sensor_msgs/MagneticField (angles en degrés dans les champs x/y/z) |
 | `/imu_data_mag` | sensor_msgs/MagneticField |
 
-Le nœud ne publie pas de TF : la pose de `imu_link` vient du modèle (`sensors_pose.yaml`).
 
 ## Vérifier
 
