@@ -19,7 +19,6 @@
     - **Fabrication & intégration**
         - [Plans électriques](Plans-PDF)
         - [Branchement](Branchement)
-        - [Batterie](Batterie)
         - [Liste des composantes](Liste-composantes)
 - [Logiciel](Logiciel)
     - **Installation**
