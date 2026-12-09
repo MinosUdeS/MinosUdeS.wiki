@@ -7,7 +7,7 @@ Ce dossier contient le projet PLC du robot mobile autonome **Minos**.
 
 > ⚠️ Ce projet doit être ouvert avec **TIA Portal V20** ou une version plus récente.
 
-[Minos_V20_Final.zip](https://github.com/user-attachments/files/35650398/Minos_V20_Final.zip)
+- 📄 **[Minos_V20_Final (Programme PLC)](https://github.com/MinosUdeS/MinosUdeS/blob/main/Hardware/Minos_V20_Final.zip)**
 
 
 <img width="377" height="589" alt="image" src="https://github.com/user-attachments/assets/3d263f2f-5f90-46a4-966a-8d2f97eb63db" />
