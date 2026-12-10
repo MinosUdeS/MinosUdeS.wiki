@@ -1,9 +1,5 @@
 # Package — minos_navigation
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle
 
 Configuration et lancement de Nav2. Le dossier `maps/` (créé au lancement) contient aussi les bases RTAB-Map et les points de la démo. Guide : [Navigation](Navigation).
