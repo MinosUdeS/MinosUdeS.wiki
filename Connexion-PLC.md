@@ -108,3 +108,5 @@ Pour transférer le projet vers le PLC :
 
 - Les deux ports Ethernet externes donnent accès au réseau interne du robot.
 - Aucune configuration supplémentaire n'est normalement requise pour accéder au PLC à partir de ces ports.
+
+Page suivante : [Configuration de l'IMU](Configuration-IMU)
