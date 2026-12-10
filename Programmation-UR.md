@@ -1,9 +1,5 @@
 # Configuration et utilisation du UR
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Programmes disponibles
 
 Les deux programmes sont exécutés dans PolyScope.
