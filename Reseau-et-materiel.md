@@ -1,9 +1,5 @@
 # Préparer le réseau et le matériel réel
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Connexion au robot à distance
 
 1. Se connecter au hotspot du robot. Au démarrage, le IPC démarre le hotspot au nom `minos` (le mot de passe est `minosipc`)
