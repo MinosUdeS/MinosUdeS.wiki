@@ -1,9 +1,5 @@
 # Package — minos_rtabmap
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle
 
 Lance RTAB-Map (`rtabmap_slam/rtabmap`) pour la cartographie et la localisation, et en option `rtabmap_viz`. Un seul launch : `rtabmap.launch.py` (adapté du launch officiel). Les réglages du SLAM sont dans `config/rtabmap.yaml`. Guides : [SLAM](SLAM-et-cartes), [Localisation](Localisation), [Caméra et AprilTags](Camera-et-ICP).
