@@ -1,9 +1,5 @@
 # Package — minos_description
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle
 
 Modèle du robot (Xacro), poses des capteurs, mondes Gazebo et pont ROS–Gazebo. Détails : [Modèle et mondes](Mondes-et-modele).
