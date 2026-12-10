@@ -1,9 +1,5 @@
 # Référence des topics, services et actions
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 Tous les noms sont dans le namespace racine. Vérifier sur le système lancé avec `ros2 topic info NOM --verbose`.
 
 ## Capteurs et estimation
