@@ -1,9 +1,5 @@
 # Caméra, AprilTags et fusion EKF
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle de chaque capteur
 
 Le lidar publie sur le topic /scan et est utilisé pour la détection d'obstacle, loop closure et la génération de `l'occupency grid`.
