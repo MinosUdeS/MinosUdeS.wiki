@@ -1,9 +1,5 @@
 # Sources officielles et documentation amont
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 | Sujet | Source | Usage |
 | --- | --- | --- |
 | ROS 2 Jazzy sur Ubuntu | [Guide officiel Jazzy](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) | Installation et sourcing |
