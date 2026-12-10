@@ -1,9 +1,5 @@
 # Package — tm_imu
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle, nom et lancement
 
 Le dossier `src/imu` installe le package **`tm_imu`** et l’exécutable C++ `transducer_m_imu`, pour l’IMU TransducerM TM151. C’est le package du fabricant avec quelques modifications (bibliothèques EasyProfile et serialib incluses). Le package original et le logiciel de configuration sont sur le [site du fabricant](https://www.syd-dynamics.com/download-center/). Configuration du capteur : [Configuration de l'IMU](Configuration-IMU).
