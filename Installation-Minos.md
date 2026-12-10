@@ -1,9 +1,5 @@
 # Installer les dépendances et compiler Minos
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## 1. Cloner le workspace
 
 Le dépôt **est** le workspace ROS (il contient `src/`). Le cloner dans `~/Minos` : les launchs enregistrent les cartes dans `~/Minos/src/minos_navigation/maps`.
