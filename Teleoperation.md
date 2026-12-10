@@ -1,9 +1,5 @@
 # Téléopération au clavier et à la manette
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Choisir un seul chemin de commande
 
 | Outil | Commande | Sortie |
