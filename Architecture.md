@@ -1,9 +1,5 @@
 # Architecture logicielle et circulation des données
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Les couches du système
 
 | Couche | Packages | Responsabilité |
