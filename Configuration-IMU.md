@@ -33,3 +33,5 @@ Le logiciel de configuration a été testé sous Windows. Une version Linux est 
    ```
 
    Des messages doivent défiler avec les champs `orientation`, `angular_velocity` et `linear_acceleration`. Incliner doucement l’IMU et vérifier que l’orientation change et que la vitesse angulaire réagit pendant le mouvement. Appuyer sur `Ctrl+C` pour arrêter l’affichage.
+
+Page suivante : [Configuration des moteurs](Configuration-Moteurs)
