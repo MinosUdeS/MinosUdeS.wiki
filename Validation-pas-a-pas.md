@@ -1,9 +1,5 @@
 # Validation progressive de Minos
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 Valider chaque étape avant d’ajouter la suivante. Noter la date, l’ordinateur, le commit et le profil utilisé.
 
 ## 1. Installation
