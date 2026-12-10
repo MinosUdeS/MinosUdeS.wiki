@@ -57,3 +57,6 @@ Les points (`[x, y, yaw]` dans `map`) sont enregistrés dans `~/Minos/src/minos_
 | `output_bit_register_66` | Échec PICK |
 
 Après une erreur (service UR indisponible, point invalide…), la démo se verrouille : la relancer.
+
+## Vidéo de la démonstration
+
