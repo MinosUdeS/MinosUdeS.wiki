@@ -1,9 +1,5 @@
 # Package — minos_teleop
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle
 
 Lance les nœuds de la manette. Le twist_mux n’est **pas** dans ce package : il est lancé par `minos_bringup` ([Commande et états](Commande-et-etats)). Boutons : [Téléopération](Teleoperation).
