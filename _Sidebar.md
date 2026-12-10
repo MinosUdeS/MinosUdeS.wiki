@@ -27,7 +27,7 @@
         - [Installer les dépendances et compiler Minos](Installation-Minos)
     - **Premier démarrage**
         - [Préparer le réseau et le matériel réel](Reseau-et-materiel)
-        - [Connexion au PLC](Connection-PLC)
+        - [Connexion au PLC](Connexion-PLC)
         - [Configuration de l'IMU](Configuration-IMU)
         - [Configuration des moteurs](Configuration-Moteurs)
         - [Robot réel — démarrage et validation](Robot-reel)
