@@ -1,9 +1,5 @@
 # Package — sllidar_ros2
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle
 
 Pilote constructeur SLAMTEC (version 1.0.1, SDK C++ inclus). Construit `sllidar_node` et `sllidar_client` (exemple). Minos utilise un **RPLIDAR A2M12** via `sllidar_a2m12_launch.py`.
