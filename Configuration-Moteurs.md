@@ -1,9 +1,5 @@
 # Configuration des moteurs
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Architecture du système
 
 Les moteurs CubeMars AK60-6 V1.1 KV80 sont commandés par le PLC de MINOS via le CAN bus. La configuration initiale s'effectue avec le logiciel CubeMars Upper Computer et un adaptateur R-Link.
