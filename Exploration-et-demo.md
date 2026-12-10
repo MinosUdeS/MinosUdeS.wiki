@@ -1,9 +1,5 @@
 # Démonstration aller-retour avec le bras UR
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Principe
 
 Le nœud `aller_retour` (package [minos_demos](Package-minos_demos)) fait la boucle suivante avec Nav2 et un bras Universal Robots :
