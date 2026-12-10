@@ -60,4 +60,4 @@ Après une erreur (service UR indisponible, point invalide…), la démo se verr
 
 ## Vidéo de la démonstration
 
-[![Télécharger la vidéo de démonstration](https://github.com/MinosUdeS/MinosUdeS/blob/main/media/apercu.png?raw=true)](https://github.com/MinosUdeS/MinosUdeS/raw/refs/heads/main/media/Demo_minos_ur.mp4)
+[![Télécharger la vidéo de démonstration](https://github.com/MinosUdeS/MinosUdeS/raw/refs/heads/main/media/Demo_minos_ur.mp4)
