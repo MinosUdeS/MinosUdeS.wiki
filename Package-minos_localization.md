@@ -1,9 +1,5 @@
 # Package — minos_localization
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle
 
 Le package `minos_localization` lance le nœud `ekf_filter_node`, qui fusionne l’odométrie des roues et les mesures de l’IMU. Le nœud démarre automatiquement avec le bringup du robot réel ou de la simulation.
