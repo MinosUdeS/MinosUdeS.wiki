@@ -1,9 +1,5 @@
 # Package — realsense_d415
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle
 
 Launch local (`rs_launch.py`) du pilote externe `realsense2_camera` pour la caméra Intel RealSense D415. Namespace et nom `camera`, d’où les topics `/camera/camera/...`.
