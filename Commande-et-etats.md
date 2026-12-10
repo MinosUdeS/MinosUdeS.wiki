@@ -1,9 +1,5 @@
 # Chaîne des vitesses et machine d’états
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Routage des commandes de vitesse
 
 ```mermaid
