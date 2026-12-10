@@ -51,3 +51,5 @@ ros2 daemon stop; ros2 daemon start
 ros2 node list
 ```
 Utiliser un autre domaine pour une simulation lancée en même temps. Synchroniser les horloges des machines (timedatectl status). Préférer l'Ethernet au Wi-Fi pour les images.
+
+Page suivante : [Connexion au PLC](Connexion-PLC)
