@@ -1,9 +1,5 @@
 # Package — minos_hardware
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle
 
 Communication avec le PLC, machine d’états, odométrie des roues et clavier. `hardware.launch.py` (inclus par `robot.launch.py` si `hardware:=true`) lance `plc_com`, `state_machine` et `motor_to_odom`. Ne pas le lancer une deuxième fois : il ouvre les ports TCP.
