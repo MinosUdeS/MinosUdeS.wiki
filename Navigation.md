@@ -1,9 +1,5 @@
 # Navigation Nav2 et réglages
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Prérequis avant le premier objectif
 
 Carte publiée, robot localisé, TF complètes, scan cohérent et circuit de vitesse vérifié. Le robot doit être en mode **`Autonome`** (panneau RViz, touche O ou bouton A) : sinon les verrous du twist_mux bloquent `/cmd_vel_nav_safe`.
