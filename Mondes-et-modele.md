@@ -1,9 +1,5 @@
 # Modèle du robot, poses des capteurs et mondes Gazebo
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Le modèle
 
 Fichier unique : `src/minos_description/minos_description/description/minos_urdf/robot.urdf.xacro` (généré à partir de onshape puis adapté aux repères ROS). Il sert à la simulation (`display.launch.py`) et au robot réel (`description.launch.py`).
