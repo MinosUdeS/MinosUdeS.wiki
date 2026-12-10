@@ -1,9 +1,5 @@
 # Installer ROS 2 Jazzy depuis zéro
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 Cette procédure prépare Ubuntu 24.04. Si Jazzy est déjà installé et que le test talker/listener fonctionne, passer à [Installer Minos](Installation-Minos). Les commandes d’installation s’exécutent sur la machine Ubuntu cible, avec un accès administrateur et Internet.
 
 ## 1. Préparer Ubuntu
