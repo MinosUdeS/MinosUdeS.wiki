@@ -1,9 +1,5 @@
 # Protocole TCP entre ROS et le PLC
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Connexions et cadence
 
 `plc_com.py` ouvre deux serveurs TCP sur l’IPC `192.168.0.2`. Le PLC s’y connecte comme client :
