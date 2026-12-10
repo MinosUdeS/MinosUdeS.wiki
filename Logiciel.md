@@ -16,7 +16,7 @@ ros2 launch minos_bringup robot.launch.py    # robot réel
 | Installer sur une machine neuve | [Prérequis](Prérequis) → [Installer ROS 2](Installation-ROS2) → [Installer et compiler Minos](Installation-Minos) |
 | Premier démarrage | [Préparer le réseau et le matériel réel](Reseau-et-materiel) → [Connexion au PLC](Connection-PLC) → [Configuration de l'IMU](Configuration-IMU) → [Configuration des moteurs](Configuration-Moteurs) | 
 | Voir et piloter le modèle | [Simulation pas à pas](Simulation) |
-| Démarrer le robot physique | [Réseau et matériel](Reseau-et-materiel) → [Robot réel](Robot-reel) |
+| Démarrer le robot physique | [Robot réel](Robot-reel) |
 | Comprendre le circuit des données | [Architecture](Architecture) → [Topics](Topics-et-interfaces) → [TF et EKF](TF-et-odometrie) |
 | Faire puis conserver une carte | [SLAM et cartes](SLAM-et-cartes) |
 | Reprendre une carte | [Localisation](Localisation) |
