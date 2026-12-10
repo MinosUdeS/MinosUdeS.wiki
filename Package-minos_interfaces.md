@@ -1,9 +1,5 @@
 # Package — minos_interfaces
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle
 
 Définit les deux messages personnalisés du projet.
