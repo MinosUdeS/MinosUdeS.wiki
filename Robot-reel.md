@@ -1,9 +1,5 @@
 # Robot réel — démarrage et validation
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Conditions de départ
 
 Avoir terminé [l’installation](Installation-Minos), [la préparation réseau/matériel](Reseau-et-materiel), [la configuration de l'IMU](Configuration-IMU) et [la mise sous tension](Démarrer-le-robot). Pour les premiers essais, garder les roues hors du sol et rester proche de l'arrêt d'urgence matériel.
