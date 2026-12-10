@@ -1,9 +1,5 @@
 # Se localiser dans une carte enregistrée
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Deux estimations complémentaires
 
 L’EKF (`minos_localization`) estime le mouvement dans `odom`, en cartographie comme en localisation. RTAB-Map situe ce repère dans `map` à partir de la base enregistrée.
