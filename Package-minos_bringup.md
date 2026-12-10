@@ -1,9 +1,5 @@
 # Package — minos_bringup
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle et points d’entrée
 
 Launchs de haut niveau qui assemblent tous les autres packages.
