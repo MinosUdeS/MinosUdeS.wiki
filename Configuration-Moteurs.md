@@ -301,4 +301,3 @@ Ne pas mettre systématiquement à jour un moteur fonctionnel.
 
 - [CubeMars — Logiciels et téléchargements](https://www.cubemars.com/technical-support-and-software-download.html)
 - [CubeMars — Configuration en MIT Mode](https://www.cubemars.com/setup-cubemars-ak60-6-kv80-for-mit-mode.html)
-- [MINOS — Dépôt GitHub](https://github.com/MinosUdeS/MinosUdeS)
