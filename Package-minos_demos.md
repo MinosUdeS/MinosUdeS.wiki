@@ -1,9 +1,5 @@
 # Package — minos_demos
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Rôle
 
 Démonstration aller-retour entre deux points avec Nav2, coordonnée avec un bras Universal Robots. Mode d’emploi : [Démo aller-retour](Exploration-et-demo).
