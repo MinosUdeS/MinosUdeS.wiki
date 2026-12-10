@@ -1,9 +1,5 @@
 # Prérequis et conventions
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Plateforme visée
 
 Le projet est basé sur **ROS 2 Jazzy** sur **Ubuntu 24.04 Noble**, avec **Gazebo Harmonic** pour la simulation. L'installation de ROS peut se faire avec [Installer ROS 2](Installation-ROS2) ou les [instructions officielles](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html).
