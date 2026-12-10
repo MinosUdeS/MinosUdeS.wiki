@@ -1,9 +1,5 @@
 # Dépannage par symptôme
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 Cette page aide à localiser les causes les plus fréquentes avant de modifier la configuration. Commencer par vérifier les données et les états, puis suivre la chaîne concernée étape par étape. Les commandes de diagnostic ci-dessous sont à exécuter dans un terminal où ROS 2 Jazzy et le workspace Minos sont sourcés.
 
 > **Sécurité — robot réel :** lors des premiers essais, garder les roues hors du sol, rester près de l’arrêt d’urgence matériel et tester à vitesse réduite. Ne contournez jamais la machine d’états, le PLC, les verrous du `twist_mux` ou une protection logicielle pour « faire bouger » le robot. En cas de comportement inattendu, arrêter l’essai et diagnostiquer avant de reprendre.
