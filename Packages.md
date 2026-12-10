@@ -1,9 +1,5 @@
 # Index des packages
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Packages ROS présents
 
 | Package | Dossier | Build | Rôle |
