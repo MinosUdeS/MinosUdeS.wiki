@@ -1,9 +1,5 @@
 # Configuration de l'IMU
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 Avec une [IMU TransducerM TM151/TM171](https://www.syd-dynamics.com/transducerm_tm151-tm171/), certaines données ne sont pas publiées par défaut dans ROS 2. Pour configurer l’IMU, installer le logiciel du fabricant à partir du [centre de téléchargements](https://www.syd-dynamics.com/download-center/), sous `GUI Configuration Software IMU Assistant & User Guide`. Le package ROS, déjà inclus dans le dépôt Minos, se trouve sous `C/C++ Communication Example and Library Code`.
 
 ## Utilisation du logiciel
