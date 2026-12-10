@@ -1,9 +1,5 @@
 # Logiciel — Documentation technique
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 La partie logicielle de MINOS est une architecture ROS 2 Jazzy exécutée sur l'IPC du robot. Elle couvre l'acquisition des capteurs, le filtrage de l'odométrie (EKF), la cartographie et la localisation (RTAB-Map), la navigation autonome (Nav2), la simulation Gazebo et la gestion des modes du robot selon l'état du PLC.
 
 Deux points d'entrée suffisent pour démarrer :
