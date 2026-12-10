@@ -1,9 +1,5 @@
 # Référence des paramètres et bridges
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 Fichiers de configuration utilisés selon les composants lancés. Pour consulter les paramètres ROS effectifs d’un nœud : `ros2 param dump /NOEUD`. Les constantes Python et les fichiers lus directement par Xacro ou par un launch doivent être consultés séparément.
 
 | Fichier | Nœud(s) | Détails |
