@@ -22,6 +22,7 @@ ros2 launch minos_bringup robot.launch.py    # robot réel
 | Reprendre une carte | [Localisation](Localisation) |
 | Envoyer un objectif | [Navigation](Navigation) |
 | Lancer la démo avec le bras UR | [Démo aller-retour](Exploration-et-demo) |
+| Consulter les erreurs communes | [Dépannage](Depannage)
 | Vérifier une installation | [Validation progressive](Validation-pas-a-pas) |
-| Modifier le logiciel | [Packages](Packages) → [Développement](Developpement) → [État du code](Etat-du-code) |
+| Modifier le logiciel | [Packages](Packages) → [Développement](Developpement) |
 | Modifier ce wiki | [Publication du wiki](Publication-du-wiki) |
