@@ -1,9 +1,5 @@
 # SLAM RTAB-Map, sauvegarde et nouvelles cartes
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Ce qui entre dans RTAB-Map
 
 | Parcours | Images | Scan | Odométrie |
