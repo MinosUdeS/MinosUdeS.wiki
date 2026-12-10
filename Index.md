@@ -1,9 +1,5 @@
 # Index de la documentation logicielle
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Accueil Logiciel
 
 - [Vue d’ensemble et parcours de lecture](Logiciel)
