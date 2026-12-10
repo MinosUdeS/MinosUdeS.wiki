@@ -1,9 +1,5 @@
 # Modifier ce wiki
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 Le wiki est un dépôt Git séparé du code. Les petites modifications peuvent se faire dans l’interface GitHub (bouton **Edit**); pour plusieurs pages, travailler en local.
 
 ## Organisation
