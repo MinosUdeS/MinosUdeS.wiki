@@ -192,9 +192,3 @@ Pour modifier le nombre de pièces, adapter les emplacements, les séquences, le
 ## Sauvegarde des programmes
 
 Conserver les programmes `.urp`, les fichiers `.installation` associés, les scripts `.script`, les fichiers `.variables` si utilisés, ainsi que la configuration du système de vision, du préhenseur et les versions des URCaps nécessaires. Le fichier `.urp` seul peut être insuffisant pour reproduire l'installation.
-
-## Documentation de référence
-
-- [Wiki MINOS](https://github.com/MinosUdeS/MinosUdeS/wiki)
-- [Dépôt GitHub MINOS](https://github.com/MinosUdeS/MinosUdeS)
-- [Universal Robots — Documentation technique](https://www.universal-robots.com/)
