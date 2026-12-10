@@ -1,9 +1,5 @@
 # RViz, nuages de points et panneau Minos
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Lancer RViz
 
 RViz est lancé par les bringups (`main_rviz:=true` en simulation, défaut; `rviz:=true` en réel). Seul :
