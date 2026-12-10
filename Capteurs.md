@@ -1,9 +1,5 @@
 # Capteurs réels et simulés
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 Chaque capteur peut être désactivé dans le bringup réel (`lidar:=false`, `camera:=false`, `imu:=false`) pour le tester seul.
 
 ## Lidar RPLIDAR A2M12
