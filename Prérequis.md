@@ -34,3 +34,5 @@ echo "$ROS_DISTRO"
 ```
 
 Attendu : Ubuntu 24.04, locale UTF-8 et `jazzy` après sourcing. Ne pas sourcer une autre distribution ROS dans le même terminal.
+
+Une fois les prérequis validés, passer à la page suivante - [Installation de ROS 2](Installation-ROS2)
