@@ -1,9 +1,5 @@
 # Référence des launchs et arguments
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 Pour afficher les arguments déclarés par un launch sur la machine : `ros2 launch PACKAGE FICHIER --show-args`.
 
 ## minos_bringup
@@ -81,7 +77,3 @@ Description : [minos_rtabmap](Package-minos_rtabmap).
 Les bringups ne transmettent pas automatiquement tous les arguments de leurs sous-launchs. Seuls les arguments déclarés par le bringup sont configurables depuis celui-ci; certains paramètres des sous-launchs sont définis directement dans le code du bringup.
 
 Par exemple, `rtabmap_args:=-d` passé à `robot.launch.py` n’a aucun effet : cet argument n’est ni déclaré ni transmis par ce bringup. Pour supprimer la base au démarrage, lancer `minos_rtabmap` seul avec l’argument approprié ou changer `database_path`.
-
-[Home](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-MINOS — Wiki du projet
