@@ -18,7 +18,6 @@
         - [Guide de déverminage](Guide-de-déverminage)
     - **Fabrication & intégration**
         - [Plans électriques](Plans-PDF)
-        - [Branchement](Branchement)
         - [Liste des composantes](Liste-composantes)
 - [Logiciel](Logiciel)
     - **Installation**
