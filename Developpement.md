@@ -1,9 +1,5 @@
 # Développement et maintenance
 
-[Projet](Home) · [Mécanique](Mecanique) · [Électrique](Electrique) · [Logiciel](Logiciel)
-
-[Accueil Logiciel](Logiciel) · [Packages](Packages) · [Dépannage](Depannage) · [Index logiciel](Index)
-
 ## Organisation du travail
 
 Une branche par évolution, une pull request relue avant fusion dans `main`, des commits descriptifs. Le wiki doit suivre le code qu’il décrit.
