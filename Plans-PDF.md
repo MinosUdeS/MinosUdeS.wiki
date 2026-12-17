@@ -13,3 +13,5 @@ Contient les fichiers de conception et la documentation associée aux dessins é
 Version exportée du plan électrique pour consultation rapide et impression.
 
 - **[Ouvrir le plan électrique (PDF)](https://github.com/MinosUdeS/MinosUdeS/tree/main/Hardware/%C3%89lectrique/Minos_Plan_Electrique.pdf)**
+
+[Retour à la table des matières](https://github.com/MinosUdeS/MinosUdeS/wiki/Electrique)
