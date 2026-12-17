@@ -6,9 +6,9 @@ MINOS est un projet majeur de conception en génie robotique et informatique à 
 
 Ce wiki rassemble la présentation du projet MINOS ainsi que la documentation technique pour faciliter la compréhension, l'évolution du projet dans le temps et l'utilisation de plateforme autant par le corps professeural que les étudiants.
 
-Pour faciliter la compréhension, on sépare chaque section en sous section identique selon l'objectif visé par le lecteur.
+Pour faciliter la compréhension, on sépare le projet en sous sections logique pour l'opération et la fabrication d'un Minos.
 
-### Structure du Wiki À AMÉLIORER
+### Structure du Wiki
 
 - **Mécanique**
 - **Électrique**
