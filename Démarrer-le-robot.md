@@ -25,3 +25,5 @@ Voici les étapes de vérification recommandé avant de faire les manipulations 
 - Si une lumière est éteinte ou si un moteur n'affiche pas sa lumière bleue, couper l'alimentation et vérifier les connexions ainsi que les disjoncteurs avant de poursuivre.
 
 Une fois ces vérifications effectuées, le robot est sous tension et prêt à être utilisé.
+
+[Retour à la table des matières](https://github.com/MinosUdeS/MinosUdeS/wiki/Electrique)
