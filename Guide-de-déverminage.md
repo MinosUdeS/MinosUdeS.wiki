@@ -129,3 +129,4 @@ Voici les vérifications à faire suite à la mise sous tension de la plateforme
     - **Tout est correct :** Valider à nouveau la chaine complète de communication.
     - **Ne peut pas se connecter :** Le moteur est peut-être défectueux.
 
+[Retour à la table des matières](https://github.com/MinosUdeS/MinosUdeS/wiki/Electrique)
