@@ -97,3 +97,5 @@ Ce document présente les composantes électriques intégrées au panneau de con
 > **Note**
 >
 > Les borniers présentés dans cette liste sont fournis à titre indicatif. Le type, le format, la série ou le manufacturier des borniers peuvent être modifiés lors de la conception détaillée du panneau. La sélection finale demeure à la discrétion du concepteur selon les contraintes électriques, mécaniques, de câblage et de disponibilité du projet.
+
+[Retour à la table des matières](https://github.com/MinosUdeS/MinosUdeS/wiki/Electrique)
