@@ -27,3 +27,4 @@ Le moteur est piloté à partir de consignes générées par l'ordinateur indust
 
 L'ensemble des composantes logicielles communique à l'aide du middleware ROS2 (Robot Operating System 2). Cette infrastructure permet l'échange de données entre les capteurs, les algorithmes de navigation et les actionneurs. ROS2 facilite également le développement modulaire du projet et l'intégration de nouvelles fonctionnalités.
 
+[Retour à la table des matières](https://github.com/MinosUdeS/MinosUdeS/wiki/Electrique)
