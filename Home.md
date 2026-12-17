@@ -10,12 +10,7 @@ Pour faciliter la compréhension, on sépare le projet en sous sections logique 
 
 ### Structure du Wiki
 
-- **Mécanique**
-- **Électrique**
-- **Logiciel**
-
-## Simulation À CHANGER
-
-En plus d'inclure tout pour bâtir un AMR fonctionnel, ce répertoire inclus une simulation qui permet de préparer les essais, de visualiser les données et d’observer le fonctionnement de la navigation dans un environnement au choix. Ensuite, le robot physique permet ensuite de confronter ces comportements aux capteurs, aux actionneurs et aux conditions réelles d’utilisation.
-
+- [**Mécanique**](https://github.com/MinosUdeS/MinosUdeS/wiki/Mecanique)
+- [**Électrique**](https://github.com/MinosUdeS/MinosUdeS/wiki/Electrique)
+- [**Logiciel**](https://github.com/MinosUdeS/MinosUdeS/wiki/Logiciel)
 
